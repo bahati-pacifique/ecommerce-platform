@@ -8,7 +8,7 @@
     <span class="absolute right-2.5 top-2.5 z-10 inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600 transition group-hover:bg-brand/10 group-hover:text-brand">
       <%= brand.product_count %>
       <span class="font-medium text-slate-400 group-hover:text-brand/70 flex items-center gap-1">
-        <%= brand.product_count === 1 ? 'item' : 'items+' %> registered
+        <%= brand.product_count === 1 ? 'item' : 'items+' %>
       </span>
     </span>
   <% } else { %>
@@ -24,7 +24,7 @@
         alt="<%= brand.title %> logo"
         loading="lazy"
         decoding="async"
-        class="max-h-16 max-w-[80%] object-contain opacity-90 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+        class="max-h-16 max-w-[80%] mt-8 object-contain opacity-90 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" >
       <span class="hidden h-14 w-14 items-center justify-center rounded-xl bg-slate-100 text-xl font-black text-slate-400">
         <%= brand.title.charAt(0).toUpperCase() %>
@@ -39,9 +39,6 @@
   <div class="relative z-[1] min-w-0">
     <span class="block truncate text-base font-bold tracking-tight text-slate-800 transition group-hover:text-brand">
       <%= brand.title %>
-    </span>
-    <span class="mt-0.5 block truncate text-[11px] font-medium text-slate-400">
-      <%= brand.description ? brand.description.slice(0, 40) + (brand.description.length > 40 ? '…' : '') : 'View products' %>
     </span>
   </div>
 

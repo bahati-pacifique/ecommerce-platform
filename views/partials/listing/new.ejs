@@ -478,6 +478,99 @@
   </form>
 </div>
 
+<!-- Success modal -->
+<div id="listingSuccessModal"
+     class="fixed inset-0 z-[80] hidden items-center justify-center p-4"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="successModalTitle"
+     aria-describedby="successModalDesc"
+     data-success-modal>
+
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm opacity-0 transition-opacity duration-300"
+       data-success-backdrop></div>
+
+  <!-- Panel -->
+  <div class="relative w-full max-w-md scale-95 opacity-0 transition-all duration-300"
+       data-success-panel>
+
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+
+      <!-- Brand accent -->
+      <div class="h-1 w-full bg-gradient-to-r from-emerald-400 via-emerald-500 to-emerald-400"></div>
+
+      <div class="p-6 sm:p-7">
+
+        <!-- Success icon -->
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 ring-8 ring-emerald-50/50">
+          <svg class="h-8 w-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+
+        <!-- Text -->
+        <div class="mt-5 text-center">
+          <h2 id="successModalTitle" class="text-lg font-bold text-slate-900">
+            Listing created
+          </h2>
+          <p id="successModalDesc" class="mt-1.5 text-sm leading-relaxed text-slate-500">
+            <span id="successListingTitle" class="font-semibold text-slate-700"></span>
+            is now live in your store. Customers can find it in search and browse it on your storefront.
+          </p>
+        </div>
+
+        <!-- Summary strip -->
+        <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-500">Status</span>
+            <span id="successListingStatus" class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 font-bold text-emerald-700">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              Active
+            </span>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-xs">
+            <span class="text-slate-500">Variants</span>
+            <span id="successVariantCount" class="font-semibold text-slate-700">—</span>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-xs">
+            <span class="text-slate-500">Listing ID</span>
+            <span id="successListingId" class="font-mono text-[11px] text-slate-500">—</span>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="mt-6 flex flex-col gap-2 sm:flex-row">
+          <a id="successViewBtn"
+             href="#"
+             class="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--color-brand)] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--color-brand-dark)] active:scale-[.98]">
+            <i data-lucide="external-link" class="h-4 w-4"></i>
+            View listing
+          </a>
+          <button type="button" id="successNewBtn"
+                  class="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50">
+            <i data-lucide="plus" class="h-4 w-4"></i>
+            Create another
+          </button>
+        </div>
+
+        <button type="button" id="successCloseBtn"
+                class="mt-3 block w-full text-center text-xs font-medium text-slate-400 hover:text-slate-700">
+          Close
+        </button>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.__CREATE_LISTING__ = {
+    storeId: "<%= store.id %>",
+    currency: "<%= store.currency || 'RWF' %>",
+  };
+</script>
+
 <script>
   window.__LISTING__ = {
     storeId: "<%= store.id %>",

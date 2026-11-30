@@ -22,16 +22,14 @@
     </button>
 
     <div class="px-4 pb-6 sm:px-6 lg:px-8 mt-3">
-      <!-- Category list — grid, hidden until data arrives -->
+      
       <ul id="globalCategoryList" class="hidden grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"></ul>
 
-      <!-- Error state -->
       <div class="hidden text-2xl text-brand flex flex-col items-center justify-center gap-3 py-6" id="categoryPanelError">
         <i data-lucide="triangle-alert" class="w-6 h-6"></i>
         <span id="categoryPanelErrorMsg" class="text-sm"></span>
       </div>
 
-      <!-- Loader -->
       <div class="flex items-center justify-center p-3" id="categoryPanelLoader">
         <%- include('../components/square-dots-loader')%>
       </div>
@@ -47,7 +45,7 @@
   const closeBtn = document.querySelector('[categories-close-panel]');
   const listEl = document.getElementById('globalCategoryList');
 
-  let loaded = false; // cache so we don't refetch every open
+  let loaded = false;
 
   const open = () => {
     panel.classList.remove('invisible', 'opacity-0');
@@ -59,6 +57,7 @@
     panel.classList.add('invisible', 'opacity-0');
     panel.classList.remove('opacity-100');
   };
+
   const toggle = () => panel.classList.contains('invisible') ? open() : close();
 
   trigger.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
@@ -80,10 +79,11 @@
     }
 
     listEl.innerHTML = items.map(cat => `
-      <li>
+      <li class="min-h-8">
         <a href="/shop-by-categories/${encodeURIComponent(cat.title)}"
            target="_blank"
            class="group flex items-center justify-between rounded-lg border border-gray-100 bg-gray-50 px-4 py-3 text-sm font-medium text-gray-800 transition hover:border-brand hover:bg-white hover:text-brand">
+          <img src="https://cdn.cococe.rw/${cat.media_key}" class="w-6 h-8 object-contain ${cat.media_key ? '' : 'hidden'}">
           <span class="truncate">${cat.title}</span>
           <i data-lucide="chevron-right" class="h-4 w-4 shrink-0 text-gray-400 transition group-hover:translate-x-0.5 group-hover:text-brand"></i>
         </a>
@@ -102,6 +102,7 @@
       });
 
       const items = response.data || [];
+      
       renderCategories(items);
 
       $('#globalCategoryList').removeClass('hidden');

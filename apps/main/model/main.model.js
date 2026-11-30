@@ -10,7 +10,21 @@ class MainModel {
             SELECT
                 c.id,
                 c.title,
-                COUNT(DISTINCT p.id)::INTEGER AS product_count
+                COUNT(DISTINCT p.id)::INTEGER AS product_count,
+                (
+                    SELECT pm.storage_key
+                    FROM product_media pm
+                    JOIN products p2 ON p2.id = pm.product_id
+                    JOIN families f2 ON f2.id = p2.family_id
+                    JOIN listings l2 ON l2.product_id = p2.id
+                    WHERE f2.category_id = c.id
+                    AND p2.status = 'active'
+                    AND l2.status = 'active'
+                    AND pm.is_primary
+                    AND pm.media_type = 'image'
+                    ORDER BY p2.created_at DESC NULLS LAST
+                    LIMIT 1
+                ) AS media_key
             FROM categories c
             JOIN families f
                 ON f.category_id = c.id
@@ -21,12 +35,8 @@ class MainModel {
             WHERE c.status = 'active'
             AND p.status = 'active'
             AND l.status = 'active'
-            GROUP BY
-                c.id,
-                c.title
-            ORDER BY
-                product_count DESC,
-                c.title ASC
+            GROUP BY c.id, c.title
+            ORDER BY product_count DESC, c.title ASC
             LIMIT 15;
         `;
 

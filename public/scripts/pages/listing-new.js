@@ -1048,7 +1048,7 @@ document.addEventListener('DOMContentLoaded', () => {
     `).join('');
 
     // reviewSummary.innerHTML = `
-      
+
 
     //   <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
     //     <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Listing</div>
@@ -1236,15 +1236,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     logFormData(fd, 'Listing submit');
 
-    // ═══ SUBMIT ═══
     state.submitting = true;
     setSubmitState('creating');
 
     try {
+      showSnackbar({
+        message: 'This might take longer...',
+        type: 'warning'
+      });
       const res = await axios.post(`/cataloging/listing/${storeId}/`, fd, {
         withCredentials: true,
         headers: { 'Content-Type': 'multipart/form-data' },
-        // Long timeout for large payloads
         timeout: 180000,
         onUploadProgress: (progressEvent) => {
           if (progressEvent.total) {
@@ -1254,8 +1256,16 @@ document.addEventListener('DOMContentLoaded', () => {
         },
       });
 
+
       setSubmitState('done');
-      window.location.href = `/stores/${storeId}/listings/`;
+      openSuccessModal({
+        listingId: res.data?.data?.listing.id,
+        title: state.details.title,
+        status: state.details.status,
+        variantCount: state.variants.length,
+      });
+
+      state.submitting = false;
 
     } catch (err) {
       console.error('[submit] failed:', err);
@@ -1378,6 +1388,96 @@ document.addEventListener('DOMContentLoaded', () => {
       state.details.status = statusInput.value;
     }
   }
+
+  // ═══════════════════════════════════════════════════════════
+  // SUCCESS MODAL
+  // ═══════════════════════════════════════════════════════════
+  const successModal = document.getElementById('listingSuccessModal');
+  const successBackdrop = successModal?.querySelector('[data-success-backdrop]');
+  const successPanel = successModal?.querySelector('[data-success-panel]');
+  const successTitleEl = document.getElementById('successListingTitle');
+  const successStatusEl = document.getElementById('successListingStatus');
+  const successVariantsEl = document.getElementById('successVariantCount');
+  const successIdEl = document.getElementById('successListingId');
+  const successViewBtn = document.getElementById('successViewBtn');
+  const successNewBtn = document.getElementById('successNewBtn');
+  const successCloseBtn = document.getElementById('successCloseBtn');
+
+  let lastFocusedEl = null;
+
+  function openSuccessModal({ listingId, title, status, variantCount }) {
+    if (!successModal) return;
+
+    lastFocusedEl = document.activeElement;
+
+    successTitleEl.textContent = title || 'Your listing';
+    successVariantsEl.textContent = `${variantCount} variant${variantCount === 1 ? '' : 's'}`;
+    successIdEl.textContent = listingId ? listingId.slice(0, 8) + '…' : '—';
+
+    const isDraft = status === 'draft';
+    successStatusEl.innerHTML = isDraft
+      ? `<span class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 font-bold text-amber-700"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>Draft</span>`
+      : `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 font-bold text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Active</span>`;
+
+    successViewBtn.href = `/stores/${storeId}/listings/${listingId}/review`;
+
+    successModal.classList.remove('hidden');
+    successModal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+
+    requestAnimationFrame(() => {
+      successBackdrop?.classList.remove('opacity-0');
+      successPanel?.classList.remove('scale-95', 'opacity-0');
+    });
+
+    setTimeout(() => successViewBtn?.focus(), 150);
+  }
+
+  function closeSuccessModal() {
+    if (!successModal) return;
+
+    successBackdrop?.classList.add('opacity-0');
+    successPanel?.classList.add('scale-95', 'opacity-0');
+    document.body.style.overflow = '';
+
+    successModal.classList.add('hidden');
+    successModal.classList.remove('flex');
+    lastFocusedEl?.focus?.();
+    
+    setTimeout(() => {
+      window.location.reload();
+    }, 300);
+  }
+
+  successCloseBtn?.addEventListener('click', closeSuccessModal);
+  successBackdrop?.addEventListener('click', closeSuccessModal);
+
+  // Esc to close
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && successModal && !successModal.classList.contains('hidden')) {
+      closeSuccessModal();
+    }
+  });
+
+  // Focus trap (simple)
+  successModal?.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const focusables = successModal.querySelectorAll(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  // "Create another" → reset the form
+  successNewBtn?.addEventListener('click', () => {
+    closeSuccessModal();
+    // Reset state + navigate fresh (simplest reliable reset)
+    window.location.href = `/stores/${storeId}/listings/new`;
+  });
 
   // ═══════════════════════════════════════════════════════════
   // INIT

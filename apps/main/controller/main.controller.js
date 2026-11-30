@@ -57,13 +57,12 @@ async function renderMain(req, res) {
     const { listingPage = 1, listingLimit = 100, brandsPage = 1, brandsLimit = 21, onSalePage= 1, onSaleLimit= 35 } = req.query;
     
     const categories = await MainService.getCategories();
+    console.log(categories);
     const heroProducts = await MainService.getLatestHeroProductCatalog();
     const productCategoriesImages = await MainService.getProductCategoryImages();
     const homeListings = await MainService.getLandingListingsPaginated({page: listingPage, limit: listingLimit});
     const homeBrands = await MainService.getLandingPaginatedBrands({page: brandsPage, limit: brandsLimit});
     const homeListingsOnSale = await MainService.getHomeListingsOnSale({page: onSalePage, limit: onSaleLimit});
-
-    console.log(homeListingsOnSale);
 
     return res.render('partials/main/home', {
         layout: 'main',

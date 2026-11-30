@@ -315,15 +315,33 @@ class ProductMetaModel {
      * @returns categories with minimal data
      */
     static async getActiveCategories() {
-        const { rows } = await db.query(`SELECT 
-            id, 
-            title, 
-            COALESCE(updated_at, created_at) 
-            AS last_updates 
-            FROM categories WHERE status = 'active' 
-            ORDER BY title ASC LIMIT 100`);
+        const query = `
+            SELECT
+                c.id,
+                c.title,
+                COALESCE(c.updated_at, c.created_at) AS last_updates,
+                (
+                    SELECT pm.storage_key
+                    FROM product_media pm
+                    JOIN products p2   ON p2.id = pm.product_id
+                    JOIN families f2   ON f2.id = p2.family_id
+                    JOIN listings l2   ON l2.product_id = p2.id
+                    WHERE f2.category_id = c.id
+                    AND p2.status = 'active'
+                    AND l2.status = 'active'
+                    AND pm.is_primary
+                    AND pm.media_type = 'image'
+                    ORDER BY p2.created_at DESC NULLS LAST
+                    LIMIT 1
+                ) AS media_key
+            FROM categories c
+            WHERE c.status = 'active'
+            ORDER BY c.title ASC
+            LIMIT 100;
+        `;
 
-        return rows;
+        const { rows } = await db.query(query);
+        return rows || [];
     }
 
 
@@ -2103,7 +2121,7 @@ class ProductMetaModel {
         return rows[0] || null;
     }
 
-    
+
 }
 
 module.exports = ProductMetaModel
