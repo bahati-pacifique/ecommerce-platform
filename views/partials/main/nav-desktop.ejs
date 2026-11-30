@@ -9,7 +9,7 @@
 
     <div class="flex min-w-0 items-center overflow-x-auto scrollbar-hide">
       <% categories.forEach(cat => { %>
-      <a href="/shop-by-categories/<%= cat.title %>" target="_blank" class="whitespace-nowrap px-4 py-4 text-sm font-medium transition hover:text-brand">
+      <a href="/categories?n=<%=cat.title%>&i=<%=cat.id%>" target="_blank" class="whitespace-nowrap px-4 py-4 text-sm font-medium transition hover:text-brand">
         <%= cat.title %>
       </a>
       <% }) %>
@@ -80,10 +80,10 @@
 
     listEl.innerHTML = items.map(cat => `
       <li class="min-h-8">
-        <a href="/shop-by-categories/${encodeURIComponent(cat.title)}"
+        <a href="/categories?n=${encodeURIComponent(cat.title)}&i=${encodeURIComponent(cat.id)}"
            target="_blank"
-           class="group flex items-center justify-between rounded-lg border border-gray-100 bg-gray-50 px-4 py-3 text-sm font-medium text-gray-800 transition hover:border-brand hover:bg-white hover:text-brand">
-          <img src="https://cdn.cococe.rw/${cat.media_key}" class="w-6 h-8 object-contain ${cat.media_key ? '' : 'hidden'}">
+           class="group flex items-center justify-between gap-1 rounded-lg border border-gray-100 bg-gray-50 rounded px-4 py-3 text-sm font-medium text-gray-800 transition hover:border-brand hover:bg-white hover:text-brand">
+          <img src="${cat.media_key ? `https://cdn.cococe.rw/${cat.media_key}` : `https://ui-avatars.com/api/?name=${cat.title}&background=D3D3D3&color=000`}" class="object-contain max-h-[48px] md:max-h-[56px] ${cat.media_key ? 'p-1' : ''} max-w-[112px] bg-gray-200 rounded">
           <span class="truncate">${cat.title}</span>
           <i data-lucide="chevron-right" class="h-4 w-4 shrink-0 text-gray-400 transition group-hover:translate-x-0.5 group-hover:text-brand"></i>
         </a>

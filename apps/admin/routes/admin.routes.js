@@ -65,7 +65,7 @@ router.patch('/attribute-values/remove/:id', administration, ProductMetaControll
 router.delete('/attribute-values/:id', administration, ProductMetaController.hardDeleteAttributeValue);
 
 //Products routes
-router.get('/product/catalog', administration, adminController.renderProductCatalog)
+router.get('/products/catalog', administration, adminController.renderProductCatalog)
 router.patch('/products/:productId/activate', administration, activateProduct);
 
 //Vendors functionalities

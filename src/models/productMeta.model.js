@@ -441,7 +441,7 @@ class ProductMetaModel {
      * @param {number} id system category unique identifier
      * @returns {object|null} object of the updated category or null
      */
-    static async updateProductCategory(id, { title, slug, description }) {
+    static async updateProductCategory(id, { title, slug, description, status }) {
         const updates = [];
         const values = [];
         let index = 1;
@@ -459,6 +459,11 @@ class ProductMetaModel {
         if (description) {
             updates.push(`description = $${index++}`);
             values.push(description);
+        }
+
+        if (status) {
+            updates.push(`status = $${index++}`);
+            values.push(status);
         }
 
         if (updates.length === 0) {

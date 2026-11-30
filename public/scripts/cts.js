@@ -5,12 +5,14 @@ let allCategories = [];
 let filteredCategories = [];
 let currentSearchTerm = '';
 let currentStatusFilter = 'all';
+
 let paginationData = {
     counts: 0,
     totalPages: 0,
     page: 1,
     limit: 5
 };
+
 let isFetching = false;
 
 const $tableBody = $('#tableBody');
@@ -234,8 +236,6 @@ async function fetchCategories(page = 1, isRefesh = false) {
             withCredentials: true
         });
 
-
-
         allCategories = response.data.categories || [];
         paginationData = response.data.pagination || {
             counts: 0,
@@ -243,8 +243,6 @@ async function fetchCategories(page = 1, isRefesh = false) {
             currentPage: 1,
             limit: 5
         };
-
-        console.log(allCategories)
 
         if (currentSearchTerm && currentSearchTerm !== '') {
             filteredCategories = allCategories.filter(cat => {
@@ -327,7 +325,7 @@ async function createCategory(data) {
 async function updateCategory(id, data) {
 
     try {
-        const response = await axios.put(`/product-categories/${id}`, {
+        await axios.put(`/product-categories/${id}`, {
             id,
             ...data
         }, {
@@ -529,7 +527,14 @@ async function handleFormSubmit(e) {
 
     if (id) {
         const payload = getChangedAttributes(originalEditing, formData);
-        await updateCategory(parseInt(id), payload);
+
+        const updates = Object.fromEntries(
+            Object.entries(payload).filter(([_, value]) => value !== null && value !== undefined && value !== '')
+        );
+
+        await updateCategory(parseInt(id), updates);
+
+        closeFormModal();
     } else {
         await createCategory(formData);
     }
