@@ -1,3 +1,59 @@
+<style>
+  .hero-text {
+    --hero-anim-duration: 650ms;
+    --hero-anim-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-text .hero-title,
+  .hero-text .hero-subtitle,
+  .hero-text .hero-cta {
+    transition:
+      opacity var(--hero-anim-duration) var(--hero-anim-ease),
+      transform var(--hero-anim-duration) var(--hero-anim-ease);
+    will-change: opacity, transform;
+  }
+
+  .hero-text .hero-subtitle { transition-delay: 60ms; }
+  .hero-text .hero-cta      { transition-delay: 120ms; }
+
+  .hero-text[data-state="out"] .hero-title,
+  .hero-text[data-state="out"] .hero-subtitle,
+  .hero-text[data-state="out"] .hero-cta {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  .hero-text[data-state="in"] .hero-title,
+  .hero-text[data-state="in"] .hero-subtitle,
+  .hero-text[data-state="in"] .hero-cta {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  .hero-text[data-state="idle"] .hero-title,
+  .hero-text[data-state="idle"] .hero-subtitle,
+  .hero-text[data-state="idle"] .hero-cta {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-text .hero-title    { min-height: calc(1.05em * 2); }
+  .hero-text .hero-subtitle { min-height: calc(1.7em * 2); }
+
+  @media (min-width: 1024px) {
+    .hero-text .hero-title { min-height: calc(1.05em * 2.2); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-text .hero-title,
+    .hero-text .hero-subtitle,
+    .hero-text .hero-cta {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+</style>
+
 <section aria-labelledby="hero-heading" class="overflow-hidden bg-white">
   <div class="mx-auto w-full max-w-cococe px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
     <div class="relative overflow-hidden rounded-2xl hero-gradient-bg">
@@ -6,33 +62,41 @@
       <div aria-hidden="true" class="absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-black/10 blur-3xl"></div>
 
       <div class="relative flex flex-col lg:min-h-[500px] lg:flex-row max-md:flex-col-reverse">
+
         <div class="flex w-full flex-col justify-center px-6 pb-8 pt-10 sm:px-10 sm:pb-10 sm:pt-12 lg:w-[48%] lg:px-12 lg:py-16 xl:px-16">
           <div class="mb-5">
             <span class="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-white backdrop-blur">
-              COCOCE Electronics
+              COCOCE — Your own digital electronics market
             </span>
           </div>
-          <h1 id="hero-heading"
-              class="max-w-xl text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-5xl xl:text-6xl">
-            Technology for the
-            <span class="text-white underline decoration-white/40 decoration-4 underline-offset-4">way you live.</span>
-          </h1>
-          <p class="mt-5 max-w-lg text-sm leading-6 text-white/90 sm:text-base sm:leading-7">
-            Discover laptops, computers, gaming gear, accessories and more — all in one place.
-          </p>
-          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a href="#featured-products"
-               class="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-bold text-gray-950 shadow-lg transition hover:bg-gray-100">
-              Shop Now
-              <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6" />
-              </svg>
-            </a>
-            <a href="#categories"
-               class="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20">
-              Explore Categories
-            </a>
+
+          <div id="hero-text" class="hero-text" data-hero-text>
+            <h1 id="hero-heading"
+                class="hero-title max-w-xl text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-5xl xl:text-6xl">
+              <%= (locals.heroMessages && heroMessages[0]?.title) || 'Technology for the way you live.' %>
+            </h1>
+
+            <p class="hero-subtitle mt-5 max-w-lg text-sm leading-6 text-white/90 sm:text-base sm:leading-7">
+              <%= (locals.heroMessages && heroMessages[0]?.subtitle) || 'Discover laptops, computers, gaming gear, accessories and more — all in one place.' %>
+            </p>
+
+            <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a href="/s?featured=latest"
+                 class="hero-cta inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-bold text-gray-950 shadow-lg transition hover:bg-gray-100">
+                <span class="hero-cta-label">
+                  <%= (locals.heroMessages && heroMessages[0]?.cta) || 'Shop Now' %>
+                </span>
+                <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </a>
+              <a href="#categories"
+                 class="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20">
+                Explore Categories
+              </a>
+            </div>
           </div>
+
           <div class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/80">
             <span class="flex items-center gap-1.5"><span class="text-white">✓</span> Genuine products</span>
             <span class="flex items-center gap-1.5"><span class="text-white">✓</span> Secure checkout</span>
@@ -41,6 +105,7 @@
         </div>
 
         <div class="relative flex min-h-[360px] max-md:mt-3 w-full items-center justify-center px-5 pb-12 sm:min-h-[380px] sm:px-8 lg:min-h-0 lg:w-[52%] lg:px-10 lg:py-10">
+
           <div aria-hidden="true" class="absolute h-64 w-64 rounded-full border border-white/15 sm:h-80 sm:w-80 lg:h-[420px] lg:w-[420px]"></div>
           <div aria-hidden="true" class="absolute h-48 w-48 rounded-full border border-white/25 sm:h-64 sm:w-64 lg:h-80 lg:w-80"></div>
 
@@ -52,6 +117,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18-6-6 6-6" />
             </svg>
           </button>
+
           <button id="hero-next" type="button" aria-label="Next hero slide"
                   class="absolute right-3 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white shadow-lg backdrop-blur transition hover:bg-black/50 sm:right-5 lg:right-4">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -59,14 +125,20 @@
             </svg>
           </button>
 
-          <div id="hero-dots" class="absolute bottom-3 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2"
+          <div id="hero-dots"
+               class="absolute bottom-3 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2"
                role="tablist" aria-label="Hero slides"></div>
 
           <div id="hero-badge"
                class="absolute top-10 left-5 z-20 hidden rounded-xl border border-white/20 bg-black/20 px-4 py-3 shadow-xl backdrop-blur sm:block lg:top-10 lg:left-6">
             <p class="text-[10px] font-semibold uppercase tracking-wider text-white/70">Featured</p>
-            <a target="_blank" href="/shop?s=latest-arrival" id="hero-badge-text" class="mt-1 text-sm font-semibold text-white hover:underline flex items-center gap-1">Latest Arrivals<i data-lucide="move-right"></i></a>
+            <a target="_blank" href="/s?s=latest-arrival" id="hero-badge-text"
+               class="mt-1 flex items-center gap-1 text-sm font-semibold text-white hover:underline">
+              Latest Arrivals
+              <i data-lucide="move-right"></i>
+            </a>
           </div>
+
         </div>
       </div>
     </div>
@@ -74,5 +146,140 @@
 </section>
 
 <script>
-  window.__HERO_SLIDES__ = <%- JSON.stringify(slides) %>;
+  window.__HERO_MESSAGES__ = <%- JSON.stringify(locals.heroMessages || []) %>;
+  window.__HERO_SLIDES__   = <%- JSON.stringify(locals.slides || slides || []) %>;
+</script>
+
+<script type="module">
+  
+  (function () {
+    const messages = window.__HERO_MESSAGES__ || [];
+    const root = document.querySelector('[data-hero-text]');
+    if (!root || messages.length < 2) return;
+
+    const titleEl = root.querySelector('.hero-title');
+    const subEl   = root.querySelector('.hero-subtitle');
+    const ctaEl   = root.querySelector('.hero-cta-label');
+
+    const ANIM_MS = 650;
+    const HOLD_MS = 5000;
+
+    let index = 0, timer = null, paused = false;
+    root.dataset.state = 'idle';
+
+    function setContent(msg) {
+      if (titleEl) titleEl.textContent = msg.title ?? '';
+      if (subEl)   subEl.textContent   = msg.subtitle ?? '';
+      if (ctaEl)   ctaEl.textContent   = msg.cta ?? 'Shop Now';
+    }
+
+    function show(nextIndex) {
+      root.dataset.state = 'out';
+      setTimeout(() => {
+        index = nextIndex;
+        setContent(messages[index]);
+        root.style.setProperty('--hero-anim-duration', '0ms');
+        root.dataset.state = 'in';
+        void root.offsetWidth;
+        root.style.setProperty('--hero-anim-duration', '');
+        root.dataset.state = 'idle';
+      }, ANIM_MS);
+    }
+
+    function next() { if (!paused) show((index + 1) % messages.length); }
+    function start() { stop(); timer = setInterval(next, HOLD_MS); }
+    function stop()  { if (timer) clearInterval(timer); timer = null; }
+
+    const heroSection = root.closest('section') || root;
+    heroSection.addEventListener('mouseenter', () => { paused = true; });
+    heroSection.addEventListener('mouseleave', () => { paused = false; });
+    heroSection.addEventListener('focusin',    () => { paused = true; });
+    heroSection.addEventListener('focusout',   () => { paused = false; });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop(); else start();
+    });
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+  })();
+
+  (function () {
+    const slides = window.__HERO_SLIDES__ || [];
+    const mount  = document.getElementById('hero-slider');
+    const prevBtn = document.getElementById('hero-prev');
+    const nextBtn = document.getElementById('hero-next');
+    const dotsEl  = document.getElementById('hero-dots');
+
+    if (!mount || slides.length === 0) {
+      if (mount && slides.length === 0) {
+        mount.innerHTML = '';
+      }
+      return;
+    }
+
+    const CDN = 'https://cdn.cococe.rw/';
+    const imgUrl = (p) => !p ? '' : (/^https?:\/\//i.test(p) ? p : CDN + p.replace(/^\//, ''));
+
+    let current = 0;
+
+    mount.innerHTML = slides.map((s, i) => {
+      const src = imgUrl(s.product_image || s.image || s.media_key || '');
+      const title = s.listing_title || s.product_title || s.title || '';
+      const href = s.listing_id
+        ? `/l?l=${encodeURIComponent(s.listing_id)}&v=${encodeURIComponent(s.listing_variant_id || '')}`
+        : '#';
+
+      return `
+        <a href="${href}" target="_blank"
+           class="hero-slide absolute inset-0 flex items-center justify-center transition-opacity duration-500 ${i === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'}"
+           data-slide-index="${i}">
+          ${src
+            ? `<img src="${src}" alt="${title.replace(/"/g, '&quot;')}"
+                    class="max-h-[320px] w-auto max-w-full rounded-xl object-contain drop-shadow-2xl" loading="${i === 0 ? 'eager' : 'lazy'}">`
+            : `<div class="flex h-48 w-48 items-center justify-center rounded-xl bg-white/10 text-4xl">🖼️</div>`}
+        </a>`;
+    }).join('');
+
+    // Dots
+    if (dotsEl) {
+      dotsEl.innerHTML = slides.map((_, i) => `
+        <button type="button" role="tab" aria-selected="${i === 0}" data-dot="${i}"
+                class="h-2 w-2 rounded-full transition-all ${i === 0 ? 'w-6 bg-white' : 'bg-white/40 hover:bg-white/70'}"></button>
+      `).join('');
+
+      dotsEl.querySelectorAll('[data-dot]').forEach(btn => {
+        btn.addEventListener('click', () => goTo(Number(btn.dataset.dot)));
+      });
+    }
+
+    function goTo(n) {
+      const slideEls = mount.querySelectorAll('[data-slide-index]');
+      const dotEls   = dotsEl ? dotsEl.querySelectorAll('[data-dot]') : [];
+
+      slideEls.forEach((el, i) => {
+        const active = i === n;
+        el.classList.toggle('opacity-100', active);
+        el.classList.toggle('opacity-0', !active);
+        el.classList.toggle('pointer-events-none', !active);
+      });
+
+      dotEls.forEach((el, i) => {
+        el.classList.toggle('w-6', i === n);
+        el.classList.toggle('bg-white', i === n);
+        el.classList.toggle('bg-white/40', i !== n);
+        el.setAttribute('aria-selected', i === n ? 'true' : 'false');
+      });
+
+      current = n;
+    }
+
+    prevBtn?.addEventListener('click', () => goTo((current - 1 + slides.length) % slides.length));
+    nextBtn?.addEventListener('click', () => goTo((current + 1) % slides.length));
+
+    let autoId = setInterval(() => goTo((current + 1) % slides.length), 6000);
+    mount.addEventListener('mouseenter', () => clearInterval(autoId));
+    mount.addEventListener('mouseleave', () => {
+      autoId = setInterval(() => goTo((current + 1) % slides.length), 6000);
+    });
+  })();
 </script>

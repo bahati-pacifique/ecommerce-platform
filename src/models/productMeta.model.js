@@ -314,34 +314,79 @@ class ProductMetaModel {
      * Get active categories
      * @returns categories with minimal data
      */
-    static async getActiveCategories() {
-        const query = `
-            SELECT
-                c.id,
-                c.title,
-                COALESCE(c.updated_at, c.created_at) AS last_updates,
-                (
-                    SELECT pm.storage_key
-                    FROM product_media pm
-                    JOIN products p2   ON p2.id = pm.product_id
-                    JOIN families f2   ON f2.id = p2.family_id
-                    JOIN listings l2   ON l2.product_id = p2.id
-                    WHERE f2.category_id = c.id
-                    AND p2.status = 'active'
-                    AND l2.status = 'active'
-                    AND pm.is_primary
-                    AND pm.media_type = 'image'
-                    ORDER BY p2.created_at DESC NULLS LAST
-                    LIMIT 1
-                ) AS media_key
-            FROM categories c
-            WHERE c.status = 'active'
-            ORDER BY c.title ASC
-            LIMIT 100;
-        `;
+    static async getActiveCategories({ page = 1, limit = 3 } = {}) {
+        const safePage = Math.max(1, Number(page) || 1);
+        const safeLimit = Math.max(1, Number(limit) || 3);
+        const offset = (safePage - 1) * safeLimit;
 
-        const { rows } = await db.query(query);
-        return rows || [];
+        const query = `
+    WITH filtered AS (
+      SELECT
+        c.id,
+        c.title,
+        COALESCE(c.updated_at, c.created_at) AS last_updates
+      FROM categories c
+      WHERE c.status = 'active'
+    ),
+    counted AS (
+      SELECT *, COUNT(*) OVER() AS total_count
+      FROM filtered
+    )
+    SELECT
+      k.id,
+      k.title,
+      k.last_updates,
+      k.total_count,
+      media.storage_key AS media_key
+    FROM counted k
+    LEFT JOIN LATERAL (
+      SELECT pm.storage_key
+      FROM product_media pm
+      JOIN products p2 ON p2.id = pm.product_id
+      JOIN families f2 ON f2.id = p2.family_id
+      JOIN listings l2 ON l2.product_id = p2.id
+      WHERE f2.category_id = k.id
+        AND p2.status = 'active'
+        AND l2.status = 'active'
+        AND pm.is_primary
+        AND pm.media_type = 'image'
+      ORDER BY p2.created_at DESC NULLS LAST, pm.id ASC
+      LIMIT 1
+    ) media ON TRUE
+    ORDER BY k.title ASC, k.id ASC
+    LIMIT $2
+    OFFSET $1;
+  `;
+
+        const { rows } = await db.query(query, [offset, safeLimit]);
+
+        // total_count is on every row; fall back to 0 when the page is empty
+        const totalCategories = rows.length > 0 ? Number(rows[0].total_count) : 0;
+        const totalPages = totalCategories === 0 ? 0 : Math.ceil(totalCategories / safeLimit);
+
+        // If the page is out of range, we need one extra query to know the true total.
+        // (COUNT(*) OVER() can't see rows that weren't returned.)
+        let total = totalCategories;
+        if (rows.length === 0 && safePage > 1) {
+            const { rows: countRows } = await db.query(
+                `SELECT COUNT(*)::int AS total FROM categories WHERE status = 'active'`
+            );
+            total = countRows[0]?.total || 0;
+        }
+
+        const pages = total === 0 ? 0 : Math.ceil(total / safeLimit);
+
+        return {
+            categories: rows.map(({ total_count, ...r }) => r), // strip the helper column
+            pagination: {
+                page: safePage,
+                limit: safeLimit,
+                totalCategories: total,
+                totalPages: pages,
+                hasPrevPage: safePage > 1 && total > 0,
+                hasNextPage: safePage < pages,
+            },
+        };
     }
 
 

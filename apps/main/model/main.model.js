@@ -498,6 +498,113 @@ class MainModel {
             }
         };
     }
+
+    /**
+     * Get the most expensive active listing variant in the marketplace.
+    */
+    static async getMostListing() {
+        const query = `
+                SELECT
+                l.id AS listing_id,
+                COALESCE(l.title, p.title) AS listing_title,
+                l.description AS listing_description,
+                l.condition,
+
+                p.id AS product_id,
+                p.title AS product_title,
+
+                f.id AS family_id,
+                f.title AS family_title,
+
+                lv.id AS listing_variant_id,
+                lv.sku,
+                lv.options AS variant_options,
+
+                c.id AS currency_id,
+                c.code AS currency_code,
+                c.symbol AS currency_symbol,
+
+                cp.regular_price,
+                cp.sale_price,
+                cp.current_price,
+                cp.is_on_sale,
+                cp.discount_percentage,
+                cp.regular_price_starts_at,
+                cp.regular_price_ends_at,
+                cp.promotion_starts_at,
+                cp.promotion_ends_at,
+
+                media.storage_key AS product_image
+
+                FROM listings l
+                JOIN products p
+                    ON p.id = l.product_id
+                JOIN families f
+                    ON f.id = p.family_id
+                JOIN listing_variants lv
+                    ON lv.listing_id = l.id
+
+                JOIN currencies c
+                    ON c.is_base = TRUE
+                AND c.status = 'active'
+
+                JOIN listing_variant_current_prices cp
+                    ON cp.listing_variant_id = lv.id
+                AND cp.currency_id = c.id
+
+                LEFT JOIN LATERAL (
+                    SELECT m.storage_key
+                    FROM listing_variants_media m
+                    WHERE m.listing_variant_id = lv.id
+                    AND m.media_type = 'image'
+                    AND m.is_primary = TRUE
+                    ORDER BY m.created_at DESC, m.id DESC
+                    LIMIT 1
+                ) media ON TRUE
+
+                WHERE l.status = 'active'
+                AND lv.status = 'active'
+                AND p.status = 'active'
+
+                ORDER BY
+                    cp.current_price DESC,
+                    l.id ASC,
+                    lv.id ASC
+                LIMIT 1;
+            `;
+
+        const { rows } = await db.query(query);
+        return rows[0] ?? null;
+    }
+
+    /**
+    * Returns the first 18 product families ordered by the number
+    * of products that have at least one active listing.
+    */
+    static async getLandingFamilies() {
+        const query = `
+            SELECT
+                pf.id,
+                pf.title,
+                COUNT(p.id)::INTEGER AS product_count
+            FROM families pf
+            JOIN products p
+                ON p.family_id = pf.id
+            AND p.status = 'active'
+            WHERE EXISTS (
+                SELECT 1
+                FROM listings l
+                WHERE l.product_id = p.id
+                AND l.status = 'active'
+            )
+            GROUP BY pf.id, pf.title
+            ORDER BY product_count DESC, pf.title ASC
+            LIMIT 19;
+        `;
+
+        const { rows } = await db.query(query);
+        return rows;
+    }
 }
 
 module.exports = MainModel;

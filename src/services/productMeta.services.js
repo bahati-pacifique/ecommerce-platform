@@ -42,8 +42,8 @@ class ProductMetaService {
         return await ProductMetaModel.activateProductCategory(id)
     }
 
-    static async getActiveCategories() {
-        return await ProductMetaModel.getActiveCategories();
+    static async getActiveCategories(opts) {
+        return await ProductMetaModel.getActiveCategories(opts);
     }
 
     static async getCategoriesPaginated(page, limit, status = 'active', reqId) {

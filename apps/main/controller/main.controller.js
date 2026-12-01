@@ -54,26 +54,83 @@ function renderLaunchPage(req, res) {
 
 async function renderMain(req, res) {
 
-    const { listingPage = 1, listingLimit = 100, brandsPage = 1, brandsLimit = 21, onSalePage= 1, onSaleLimit= 35 } = req.query;
-    
+    const { listingPage = 1, listingLimit = 100, brandsPage = 1, brandsLimit = 21, onSalePage = 1, onSaleLimit = 35 } = req.query;
+
     const categories = await MainService.getCategories();
-    console.log(categories);
     const heroProducts = await MainService.getLatestHeroProductCatalog();
     const productCategoriesImages = await MainService.getProductCategoryImages();
-    const homeListings = await MainService.getLandingListingsPaginated({page: listingPage, limit: listingLimit});
-    const homeBrands = await MainService.getLandingPaginatedBrands({page: brandsPage, limit: brandsLimit});
-    const homeListingsOnSale = await MainService.getHomeListingsOnSale({page: onSalePage, limit: onSaleLimit});
+    const homeListings = await MainService.getLandingListingsPaginated({ page: listingPage, limit: listingLimit });
+    const homeBrands = await MainService.getLandingPaginatedBrands({ page: brandsPage, limit: brandsLimit });
+    const homeListingsOnSale = await MainService.getHomeListingsOnSale({ page: onSalePage, limit: onSaleLimit });
+    const mostListing = await MainService.getMostListing();
+    const families = await MainService.getLandingFamilies();
+
+    const heroMessages = [
+        {
+            "title": "Electronics built for the way you live.",
+            "subtitle": "From pocket-sized gadgets to high-performance computing, find your pick.",
+            "cta": "Explore our marketplace"
+        },
+        {
+            "title": "Next-gen electronics for modern life.",
+            "subtitle": "Shop verified sellers across smartphones, laptops, and smart home gear.",
+            "cta": "Browse electronics"
+        },
+        {
+            "title": "Smart devices crafted for your daily grind.",
+            "subtitle": "Discover essential accessories and flagship hardware in one digital hub.",
+            "cta": "Shop the marketplace"
+        },
+        {
+            "title": "Powering every screen and space in your life.",
+            "subtitle": "Compare top-rated consumer electronics, audio gear, and workstations.",
+            "cta": "Start exploring"
+        },
+        {
+            "title": "Digital gear that moves at your speed.",
+            "subtitle": "From everyday chargers to pro-level setups, upgrade with confidence.",
+            "cta": "Find your gear"
+        },
+        {
+            "title": "Reliable electronics for work, play, and home.",
+            "subtitle": "Explore thousands of authentic devices with transparent specs and deals.",
+            "cta": "Explore products"
+        },
+        {
+            "title": "Connected hardware for a smarter lifestyle.",
+            "subtitle": "Browse wearables, displays, and smart appliances from trusted brands.",
+            "cta": "Shop now"
+        },
+        {
+            "title": "Precision electronics for the way you create.",
+            "subtitle": "Find cameras, studio audio, and custom PC gear built for performance.",
+            "cta": "Browse all categories"
+        },
+        {
+            "title": "Your digital hub for everyday electronics.",
+            "subtitle": "Whether you need a quick replacement or a major tech upgrade, we have it.",
+            "cta": "Explore our marketplace"
+        },
+        {
+            "title": "Better electronics for simpler living.",
+            "subtitle": "Shop quality-checked devices with fast delivery and buyer protection.",
+            "cta": "Discover deals"
+        }
+    ]
 
     return res.render('partials/main/home', {
         layout: 'main',
-        title: 'COCOCE — Technology for the Way You Live',
+        title: 'COCOCE — Technology for the Way You Live, Number 1 Digital Market in Rwanda',
         description: 'Shop laptops, computers, gaming products, accessories and more at COCOCE.',
+        heroMessages,
         cartCount: 0,
         categories,
+        families,
         productCategoriesImages,
         heroProducts,
         homeListings,
         homeListingsOnSale,
+        mostListing,
         dealProducts,
         homeBrands,
         benefits,

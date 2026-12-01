@@ -1,6 +1,7 @@
 <nav id="desktop-navigation" class="relative hidden border-b border-gray-200 bg-white md:block">
   <div class="mx-auto flex w-full max-w-cococe items-center px-4 sm:px-6 lg:px-8">
-    <button type="button" categories-trigger-panel class="flex h-12 shrink-0 items-center gap-2 border-r border-gray-200 pr-5 text-sm font-semibold transition hover:text-brand">
+    <button type="button" categories-trigger-panel
+            class="flex h-12 shrink-0 items-center gap-2 border-r border-gray-200 pr-5 text-sm font-semibold transition hover:text-brand">
       <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
       </svg>
@@ -9,114 +10,307 @@
 
     <div class="flex min-w-0 items-center overflow-x-auto scrollbar-hide">
       <% categories.forEach(cat => { %>
-      <a href="/categories?n=<%=cat.title%>&i=<%=cat.id%>" target="_blank" class="whitespace-nowrap px-4 py-4 text-sm font-medium transition hover:text-brand">
+      <a href="/categories?n=<%=encodeURIComponent(cat.title)%>&i=<%=encodeURIComponent(cat.id)%>"
+         target="_blank"
+         class="whitespace-nowrap px-4 py-4 text-sm font-medium transition hover:text-brand">
         <%= cat.title %>
       </a>
       <% }) %>
     </div>
   </div>
 
-  <div id="categoryPanel" class="invisible absolute left-0 right-0 top-full z-[1000] flex max-h-[70vh] flex-col overflow-y-auto rounded-b-lg bg-white opacity-0 shadow-lg transition-all duration-200">
-    <button type="button" categories-close-panel class="ml-auto p-3 hover:text-brand">
-      <i data-lucide="x"></i>
-    </button>
+  <!-- Panel -->
+  <div id="categoryPanel"
+       class="invisible absolute left-0 right-0 top-full z-[1000] flex max-h-[70vh] flex-col overflow-y-auto rounded-b-lg bg-white opacity-0 shadow-lg transition-all duration-200">
 
-    <div class="px-4 pb-6 sm:px-6 lg:px-8 mt-3">
-      
-      <ul id="globalCategoryList" class="hidden grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"></ul>
+    <div class="sticky top-0 z-10 flex items-center justify-between border-b border-gray-100 bg-white px-4 py-2 sm:px-6 lg:px-8">
+      <span class="text-xs font-bold uppercase tracking-wider text-gray-500">All categories</span>
+      <button type="button" categories-close-panel class="p-2 hover:text-brand" aria-label="Close">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+    </div>
 
-      <div class="hidden text-2xl text-brand flex flex-col items-center justify-center gap-3 py-6" id="categoryPanelError">
-        <i data-lucide="triangle-alert" class="w-6 h-6"></i>
+    <div class="px-4 pb-6 pt-4 sm:px-6 lg:px-8">
+
+      <!-- List -->
+      <ul id="globalCategoryList"
+          class="hidden grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"></ul>
+
+      <!-- Empty state -->
+      <div id="categoryPanelEmpty"
+           class="hidden flex-col items-center justify-center gap-2 py-10 text-center">
+        <i data-lucide="folder-open" class="h-8 w-8 text-gray-300"></i>
+        <p class="text-sm font-medium text-gray-700">No categories yet</p>
+        <p class="text-xs text-gray-500">Check back soon.</p>
+      </div>
+
+      <!-- Error -->
+      <div id="categoryPanelError"
+           class="hidden flex-col items-center justify-center gap-3 py-10 text-center text-brand">
+        <i data-lucide="triangle-alert" class="h-7 w-7"></i>
         <span id="categoryPanelErrorMsg" class="text-sm"></span>
+        <button type="button" id="categoryPanelRetry"
+                class="mt-1 inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50">
+          <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
+          Retry
+        </button>
       </div>
 
+      <!-- Loader -->
       <div class="flex items-center justify-center p-3" id="categoryPanelLoader">
-        <%- include('../components/square-dots-loader')%>
+        <%- include('../components/square-dots-loader') %>
       </div>
+
+      <!-- Pagination -->
+      <div id="categoryPanelPagination"
+           class="mt-5 hidden items-center justify-between gap-3 border-t border-gray-100 pt-4">
+
+        <button type="button" id="categoryPrevBtn"
+                class="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 text-xs font-bold text-gray-700 transition hover:border-gray-300 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40">
+          <i data-lucide="chevron-left" class="h-4 w-4"></i>
+          Prev
+        </button>
+
+        <div class="flex items-center gap-3 text-xs">
+          <span id="categoryPageInfo" class="font-semibold text-gray-700">Page 1</span>
+          <span class="text-gray-300">·</span>
+          <span id="categoryTotalInfo" class="text-gray-500">— categories</span>
+        </div>
+
+        <button type="button" id="categoryNextBtn"
+                class="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 text-xs font-bold text-gray-700 transition hover:border-gray-300 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40">
+          Next
+          <i data-lucide="chevron-right" class="h-4 w-4"></i>
+        </button>
+      </div>
+
     </div>
   </div>
 </nav>
 
 <script type="module">
-  lucide?.createIcons();
+  (function () {
+    // ── Boot guards ─────────────────────────────────────────────
+    if (window.__categoryPanelWired) return;
+    window.__categoryPanelWired = true;
 
-  const panel = document.getElementById('categoryPanel');
-  const trigger = document.querySelector('[categories-trigger-panel]');
-  const closeBtn = document.querySelector('[categories-close-panel]');
-  const listEl = document.getElementById('globalCategoryList');
+    const API_BASE = `<%= protocal %>api.<%= domainName %>`;
+    if (!API_BASE || API_BASE.includes('undefined')) {
+      console.error('[category-panel] API base missing — check protocal/domainName locals');
+    }
 
-  let loaded = false;
+    // ── DOM refs ────────────────────────────────────────────────
+    const panel      = document.getElementById('categoryPanel');
+    const trigger    = document.querySelector('[categories-trigger-panel]');
+    const closeBtn   = document.querySelector('[categories-close-panel]');
+    const listEl     = document.getElementById('globalCategoryList');
+    const emptyEl    = document.getElementById('categoryPanelEmpty');
+    const loaderEl   = document.getElementById('categoryPanelLoader');
+    const errorEl    = document.getElementById('categoryPanelError');
+    const errorMsgEl = document.getElementById('categoryPanelErrorMsg');
+    const retryBtn   = document.getElementById('categoryPanelRetry');
 
-  const open = () => {
-    panel.classList.remove('invisible', 'opacity-0');
-    panel.classList.add('opacity-100');
-    if (!loaded) getGlobalCategory();
-  };
+    const pagEl      = document.getElementById('categoryPanelPagination');
+    const prevBtn    = document.getElementById('categoryPrevBtn');
+    const nextBtn    = document.getElementById('categoryNextBtn');
+    const pageInfoEl = document.getElementById('categoryPageInfo');
+    const totalInfoEl= document.getElementById('categoryTotalInfo');
 
-  const close = () => {
-    panel.classList.add('invisible', 'opacity-0');
-    panel.classList.remove('opacity-100');
-  };
-
-  const toggle = () => panel.classList.contains('invisible') ? open() : close();
-
-  trigger.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
-  closeBtn.addEventListener('click', close);
-
-  document.addEventListener('click', (e) => {
-    if (!panel.contains(e.target) && !trigger.contains(e.target)) close();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') close();
-  });
-
-  function renderCategories(items) {
-    listEl.innerHTML = '';
-
-    if (!items || items.length === 0) {
-      listEl.innerHTML = `<li class="col-span-full text-center text-sm text-gray-500">No categories found.</li>`;
+    if (!panel || !trigger || !listEl) {
+      console.warn('[category-panel] required DOM missing — skipping init');
       return;
     }
 
-    listEl.innerHTML = items.map(cat => `
-      <li class="min-h-8">
-        <a href="/categories?n=${encodeURIComponent(cat.title)}&i=${encodeURIComponent(cat.id)}"
-           target="_blank"
-           class="group flex items-center justify-between gap-1 rounded-lg border border-gray-100 bg-gray-50 rounded px-4 py-3 text-sm font-medium text-gray-800 transition hover:border-brand hover:bg-white hover:text-brand">
-          <img src="${cat.media_key ? `https://cdn.cococe.rw/${cat.media_key}` : `https://ui-avatars.com/api/?name=${cat.title}&background=D3D3D3&color=000`}" class="object-contain max-h-[48px] md:max-h-[56px] ${cat.media_key ? 'p-1' : ''} max-w-[112px] bg-gray-200 rounded">
-          <span class="truncate">${cat.title}</span>
-          <i data-lucide="chevron-right" class="h-4 w-4 shrink-0 text-gray-400 transition group-hover:translate-x-0.5 group-hover:text-brand"></i>
-        </a>
-      </li>
-    `).join('');
-  }
+    // ── State ───────────────────────────────────────────────────
+    const state = {
+      loaded: false,
+      loading: false,
+      categories: [],
+      pagination: {
+        page: 1,
+        limit: 17,
+        totalCategories: 0,
+        totalPages: 0,
+        hasPrevPage: false,
+        hasNextPage: false,
+      },
+    };
 
-  async function getGlobalCategory() {
-    try {
-      $('#categoryPanelError').addClass('hidden');
-      $('#globalCategoryList').addClass('hidden');
-      $('#categoryPanelLoader').removeClass('hidden');
+    // ── Visibility ──────────────────────────────────────────────
+    const open = () => {
+      panel.classList.remove('invisible', 'opacity-0');
+      panel.classList.add('opacity-100');
+      if (!state.loaded) fetchCategories(1);
+    };
+    const close = () => {
+      panel.classList.add('invisible', 'opacity-0');
+      panel.classList.remove('opacity-100');
+    };
+    const toggle = () => panel.classList.contains('invisible') ? open() : close();
 
-      const response = await axios.get('<%=protocal%>api.<%=domainName%>/categories', {
-        withCredentials: true
-      });
+    // ── Named handlers (so they can be removed if ever needed) ──
+    const onTriggerClick = (e) => { e.stopPropagation(); toggle(); };
+    const onCloseClick   = () => close();
+    const onDocClick     = (e) => {
+      if (!panel.contains(e.target) && !trigger.contains(e.target)) close();
+    };
+    const onDocKey       = (e) => { if (e.key === 'Escape') close(); };
 
-      const items = response.data || [];
-      
-      renderCategories(items);
+    trigger.addEventListener('click', onTriggerClick);
+    closeBtn?.addEventListener('click', onCloseClick);
+    document.addEventListener('click', onDocClick);
+    document.addEventListener('keydown', onDocKey);
 
-      $('#globalCategoryList').removeClass('hidden');
-      loaded = true;
+    retryBtn?.addEventListener('click', () => fetchCategories(state.pagination.page));
+    prevBtn?.addEventListener('click', () => {
+      if (!state.pagination.hasPrevPage) return;
+      fetchCategories(state.pagination.page - 1);
+    });
+    nextBtn?.addEventListener('click', () => {
+      if (!state.pagination.hasNextPage) return;
+      fetchCategories(state.pagination.page + 1);
+    });
 
-    } catch (error) {
-      console.error(error);
-      $('#categoryPanelErrorMsg').text(
-        error.response?.data?.message || 'Unable to load categories — Internal Server Error'
-      );
-      $('#categoryPanelError').removeClass('hidden');
-    } finally {
-      $('#categoryPanelLoader').addClass('hidden');
-      lucide?.createIcons();
+    // ── UI helpers ──────────────────────────────────────────────
+    const showLoader = () => {
+      loaderEl?.classList.remove('hidden');
+      listEl.classList.add('hidden');
+      emptyEl?.classList.add('hidden');
+      pagEl?.classList.add('hidden');
+      errorEl?.classList.add('hidden');
+      errorEl?.classList.remove('flex');
+    };
+    const hideLoader = () => loaderEl?.classList.add('hidden');
+
+    const showList = () => {
+      listEl.classList.remove('hidden');
+      emptyEl?.classList.add('hidden');
+      errorEl?.classList.add('hidden');
+      errorEl?.classList.remove('flex');
+    };
+
+    const showEmpty = () => {
+      listEl.classList.add('hidden');
+      emptyEl?.classList.remove('hidden');
+      emptyEl?.classList.add('flex');
+      pagEl?.classList.add('hidden');
+    };
+
+    const showError = (msg) => {
+      listEl.classList.add('hidden');
+      emptyEl?.classList.add('hidden');
+      pagEl?.classList.add('hidden');
+      if (errorMsgEl) errorMsgEl.textContent = msg;
+      errorEl?.classList.remove('hidden');
+      errorEl?.classList.add('flex');
+    };
+
+    const escapeHtml = (s) => {
+      const d = document.createElement('div');
+      d.textContent = s ?? '';
+      return d.innerHTML;
+    };
+
+    // ── Render list ─────────────────────────────────────────────
+    function renderCategories(items) {
+      if (!items || items.length === 0) {
+        listEl.innerHTML = '';
+        return;
+      }
+
+      listEl.innerHTML = items.map(cat => {
+        const href   = `/categories?n=${encodeURIComponent(cat.title)}&i=${encodeURIComponent(cat.id)}`;
+        const imgSrc = cat.media_key
+          ? `https://cdn.cococe.rw/${cat.media_key}`
+          : `https://ui-avatars.com/api/?name=${encodeURIComponent(cat.title)}&background=D3D3D3&color=000`;
+
+        return `
+          <li class="min-h-8">
+            <a href="${href}" target="_blank"
+               class="group flex items-center justify-between gap-2 rounded-lg border border-gray-100 bg-gray-50 px-3 py-2.5 text-sm font-medium text-gray-800 transition hover:border-brand hover:bg-white hover:text-brand">
+              <img src="${imgSrc}" alt=""
+                   class="object-contain max-h-[44px] md:max-h-[52px] ${cat.media_key ? 'p-1' : ''} max-w-[92px] rounded bg-gray-200">
+              <span class="truncate">${escapeHtml(cat.title)}</span>
+              <i data-lucide="chevron-right"
+                 class="h-4 w-4 shrink-0 text-gray-400 transition group-hover:translate-x-0.5 group-hover:text-brand"></i>
+            </a>
+          </li>`;
+      }).join('');
     }
-  }
+
+    // ── Render pagination ───────────────────────────────────────
+    function renderPagination(p) {
+      const total = Number(p.totalCategories) || 0;
+      const page  = Number(p.page) || 1;
+      const pages = Number(p.totalPages) || (total === 0 ? 0 : Math.ceil(total / (p.limit || 17)));
+
+      // Nothing to paginate → hide bar
+      if (total === 0 || pages <= 1) {
+        pagEl?.classList.add('hidden');
+        return;
+      }
+
+      pagEl?.classList.remove('hidden');
+      pagEl?.classList.add('flex');
+
+      if (pageInfoEl)  pageInfoEl.textContent  = `Page ${page} of ${pages}`;
+      if (totalInfoEl) totalInfoEl.textContent = `${total} categor${total === 1 ? 'y' : 'ies'}`;
+
+      if (prevBtn) prevBtn.disabled = !p.hasNextPage && page <= 1 ? true : !p.hasPrevPage;
+      if (nextBtn) nextBtn.disabled = !p.hasNextPage;
+
+      if (prevBtn && typeof p.hasPrevPage !== 'boolean') prevBtn.disabled = page <= 1;
+      if (nextBtn && typeof p.hasNextPage !== 'boolean') nextBtn.disabled = page >= pages;
+    }
+
+    async function fetchCategories(page = 1) {
+      if (state.loading) return;
+      state.loading = true;
+
+      showLoader();
+
+      try {
+        const { data } = await axios.get(`${API_BASE}/categories`, {
+          withCredentials: true,
+          params: { page, limit: state.pagination.limit },
+        });
+
+        const categories = data?.categories ?? [];
+        const pagination = data?.pagination ?? {
+          ...state.pagination,
+          page,
+          totalCategories: categories.length,
+          totalPages: 1,
+          hasPrevPage: false,
+          hasNextPage: false,
+        };
+
+        state.categories = categories;
+        state.pagination = pagination;
+        state.loaded = true;
+
+        if (categories.length === 0) {
+          showEmpty();
+        } else {
+          renderCategories(categories);
+          showList();
+          renderPagination(pagination);
+        }
+      } catch (err) {
+        console.error('[category-panel] fetch failed:', err);
+        showError(
+          err?.response?.data?.message ||
+          err?.message ||
+          'Unable to load categories — Internal Server Error'
+        );
+      } finally {
+        state.loading = false;
+        hideLoader();
+        window.lucide?.createIcons();
+      }
+    }
+
+    // ── Init ────────────────────────────────────────────────────
+    window.lucide?.createIcons();
+  })();
 </script>

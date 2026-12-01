@@ -23,7 +23,7 @@
       eyebrow: 'Handpicked for you',
       title: 'Hundreds of Picks',
       subtitle: 'From different sellers.',
-      viewAllHref: '/shopping?limit=100'
+      viewAllHref: '/s?limit=500'
     }) %>
 
     <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
@@ -84,7 +84,7 @@
       eyebrow: 'Trusted technology',
       title: 'Shop by verified Brand',
       subtitle: 'Discover products from brands you know and trust.',
-      viewAllHref: '/shopping/brands'
+      viewAllHref: '/b'
     }) %>
 
     <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
@@ -95,41 +95,158 @@
   </div>
 </section>
 
-<!-- PROMOTION -->
+<% if (locals.mostListing) {
+     const l = mostListing;
+
+     const price = Number(l.current_price);
+     const regular = Number(l.regular_price);
+     const onSale = l.is_on_sale === true && price < regular;
+     const discount = l.discount_percentage ? Math.round(Number(l.discount_percentage)) : 0;
+     const title = l.listing_title || l.product_title;
+     const subtitle = l.product_title || '';
+     const descPlain = (l.listing_description || '')
+                            .replace(/\r\n/g, '\n')
+                            .replace(/\n{2,}/g, '\n')
+                            .trim();
+     const descSnippet = descPlain.split('\n').slice(0, 2).join(' ').slice(0, 180);
+     const imageSrc = l.product_image
+                          ? (/^https?:\/\//i.test(l.product_image)
+                              ? l.product_image
+                              : 'https://cdn.cococe.rw/' + l.product_image.replace(/^\//, ''))
+                          : null;
+     const href = '/l?l=' + encodeURIComponent(l.listing_id)
+                              + '&v=' + encodeURIComponent(l.listing_variant_id);
+     const fmt = n => Number(n).toLocaleString('en-RW');
+%>
 <section id="promotion" class="bg-gray-950">
   <div class="mx-auto w-full max-w-cococe px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-    <div class="relative overflow-hidden rounded-2xl bg-brand px-6 py-10 sm:px-10 sm:py-14 lg:px-16 lg:py-16">
-      <div aria-hidden="true" class="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10"></div>
-      <div aria-hidden="true" class="absolute -bottom-32 right-24 h-80 w-80 rounded-full bg-black/10"></div>
-      <div class="relative max-w-2xl">
-        <p class="text-xs font-bold uppercase tracking-[0.18em] text-white/80">COCOCE special offer</p>
-        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Upgrade your technology.
-        </h2>
-        <p class="mt-4 max-w-xl text-sm leading-6 text-white/80 sm:text-base">
-          Find laptops, gaming devices, accessories and more—all in one place.
-        </p>
-        <div class="mt-7">
-          <a href="#" class="inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-bold text-gray-950 transition hover:bg-gray-100">
-            Shop now
-            <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6" />
-            </svg>
+    <div class="relative overflow-hidden rounded-2xl bg-brand">
+
+      <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-white/10 blur-2xl"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-black/10 blur-2xl"></div>
+
+      <div class="relative grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-2 lg:gap-12 lg:p-14">
+
+        <div class="order-2 lg:order-1">
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur">
+              <svg class="h-3 w-3" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2l2.9 6.26L21.5 9.3l-4.9 4.6 1.2 6.8L12 17.8 6.2 20.7l1.2-6.8L2.5 9.3l6.6-1.04L12 2z" />
+              </svg>
+              Featured
+            </span>
+            <% if (l.family_title) { %>
+            <span class="inline-flex items-center rounded-full bg-black/20 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white/90">
+              <%= l.family_title %>
+            </span>
+            <% } %>
+            <% if (onSale && discount > 0) { %>
+            <span class="inline-flex items-center rounded-full bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand">
+              −<%= discount %>% off
+            </span>
+            <% } else if (l.condition === 'new') { %>
+            <span class="inline-flex items-center rounded-full bg-black/20 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white/90">
+              New arrival
+            </span>
+            <% } %>
+          </div>
+
+          <h2 class="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">
+            <%= title %>
+          </h2>
+
+          <% if (subtitle && subtitle !== title) { %>
+          <p class="mt-1.5 text-sm font-medium text-white/70"><%= subtitle %></p>
+          <% } %>
+
+          <% if (descSnippet) { %>
+          <p class="mt-4 max-w-xl text-sm leading-6 text-white/80 sm:text-base">
+            <%= descSnippet %><% if (descPlain.length > 180) { %>…<% } %>
+          </p>
+          <% } %>
+
+          <div class="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span class="text-3xl font-extrabold text-white sm:text-4xl">
+              <%= l.currency_symbol %> <%= fmt(price) %>
+            </span>
+            <% if (onSale) { %>
+            <span class="text-base font-medium text-white/60 line-through">
+              <%= l.currency_symbol %> <%= fmt(regular) %>
+            </span>
+            <% } %>
+            <span class="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-white/90">
+              <%= l.condition === 'new' ? 'Brand new' : l.condition %>
+            </span>
+          </div>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="<%= href %>" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-bold text-gray-950 transition hover:bg-gray-100 active:scale-[.98]">
+              View this offer
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+            <a href="/shopping" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/5 px-5 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/10">
+              Browse all products
+            </a>
+          </div>
+
+          <ul class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-medium text-white/70">
+            <li class="inline-flex items-center gap-1.5">
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              Verified seller
+            </li>
+            <li class="inline-flex items-center gap-1.5">
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h13v10H3zM16 10h3l2 3v4h-5z" />
+              </svg>
+              Fast delivery in Kigali
+            </li>
+            <li class="inline-flex items-center gap-1.5">
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2M12 21a9 9 0 110-18 9 9 0 010 18z" />
+              </svg>
+              Support available
+            </li>
+          </ul>
+
+        </div>
+
+        <div class="order-1 lg:order-2">
+          <a href="<%= href %>" class="group relative block aspect-[4/3] overflow-hidden rounded-xl bg-white/10 ring-1 ring-white/20 sm:aspect-square lg:aspect-[4/5]">
+            <% if (imageSrc) { %>
+            <img src="<%= imageSrc %>" alt="<%= title %>" class="h-full w-full object-contain p-6 transition duration-500 group-hover:scale-105" loading="lazy" decoding="async">
+            <% } else { %>
+            <div class="flex h-full w-full items-center justify-center text-6xl text-white/30">🖼️</div>
+            <% } %>
+
+            <div class="absolute bottom-3 left-3 rounded-lg bg-white/95 px-3 py-1.5 shadow-lg backdrop-blur">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500">Now</div>
+              <div class="text-base font-extrabold text-gray-900">
+                <%= l.currency_symbol %> <%= fmt(price) %>
+              </div>
+            </div>
           </a>
         </div>
+
       </div>
     </div>
   </div>
 </section>
+<% } %>
 
-<!-- WHY COCOCE -->
+<%- include('home-families', { families }) %>
+
 <section id="why-cococe" class="bg-white">
   <div class="mx-auto w-full max-w-cococe px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
     <div class="mx-auto max-w-2xl text-center">
-      <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">The COCOCE difference</p>
-      <h2 class="mt-2 text-2xl font-bold tracking-tight text-gray-950 sm:text-3xl">Shopping made simple</h2>
+      <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">Explore our marketplace</p>
+      <h2 class="mt-2 text-2xl font-bold tracking-tight text-gray-950 sm:text-3xl">All in one Place</h2>
       <p class="mt-3 text-sm leading-6 text-gray-500 sm:text-base">
-        Everything you need for your technology journey, backed by a simple and reliable shopping experience.
+        From everyday gadgets to advanced flagship gear, find your perfect pick
       </p>
     </div>
 

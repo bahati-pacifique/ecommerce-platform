@@ -7,11 +7,12 @@ const FileServices = require('../../../src/services/file.service');
 
 const { convertToWebp } = require('../../../src/services/media.service');
 
-const qs = require('qs');
+//const qs = require('qs');
 
 async function getProductActiveCategories(req, res) {
     try {
-        const result = await ProductMetaServices.getActiveCategories();
+        const { page, limit } = req.query;
+        const result = await ProductMetaServices.getActiveCategories({ page, limit });
 
         return res.json(result);
     } catch (error) {

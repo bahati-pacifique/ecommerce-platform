@@ -1,0 +1,54 @@
+<% if (locals.families && families.length) { %>
+<section id="families" class="bg-white">
+  <div class="mx-auto w-full max-w-cococe px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-brand-ultralight)] text-[var(--color-brand)]">
+            <i data-lucide="grid-2x2" class="h-4 w-4"></i>
+          </span>
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">Browse by family</p>
+        </div>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight text-gray-950 sm:text-3xl">Popular families</h2>
+        <p class="mt-2 max-w-xl text-sm text-gray-500 sm:text-base">
+          Jump straight to the kind of product you're looking for.
+        </p>
+      </div>
+      <a href="/shopping/families" class="hidden shrink-0 items-center gap-1 text-sm font-bold text-[var(--color-brand)] transition hover:gap-2 sm:inline-flex">
+        View all
+        <i data-lucide="arrow-right" class="h-4 w-4"></i>
+      </a>
+    </div>
+
+    <!-- Grid -->
+    <div class="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 xl:grid-cols-5">
+      <% families.forEach(fam => { %>
+      <a href="/shopping/family?i=<%= encodeURIComponent(fam.id) %>&t=<%= encodeURIComponent(fam.title) %>" class="group relative flex items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white px-3.5 py-3 transition hover:-translate-y-0.5 hover:border-[var(--color-brand)]/40 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] focus-visible:ring-offset-2" aria-label="<%= fam.title %> — <%= fam.product_count %> products">
+
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-sm font-semibold text-gray-900 transition group-hover:text-[var(--color-brand)]" title="<%= fam.title %>">
+            <%= fam.title %>
+          </p>
+          <p class="mt-0.5 text-[11px] font-medium text-gray-400">
+            <%= fam.product_count %> product<%= fam.product_count === 1 ? '' : 's' %>
+          </p>
+        </div>
+
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-50 text-gray-400 transition group-hover:bg-[var(--color-brand)]/10 group-hover:text-[var(--color-brand)]">
+          <i data-lucide="chevron-right" class="h-4 w-4"></i>
+        </span>
+      </a>
+      <% }) %>
+    </div>
+
+    <div class="mt-5 flex justify-center sm:hidden">
+      <a href="/shopping/families" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-4 py-2 text-xs font-bold text-gray-700 hover:bg-gray-50">
+        View all families
+        <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+      </a>
+    </div>
+
+  </div>
+</section>
+<% } %>

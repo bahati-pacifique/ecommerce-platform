@@ -74,6 +74,26 @@ class MainService {
         }
     }
 
+    static async getMostListing(){
+        try {
+            const mostListing = await MainModel.getMostListing();
+            return mostListing;
+        } catch (error) {
+            console.log('[getMostListing]', error);
+            return null;
+        }
+    }
+
+    static async getLandingFamilies(){
+        try {
+            const families = await MainModel.getLandingFamilies();
+            return families;
+        } catch (error) {
+            console.log('[getLandingFamilies]', error);
+            return null;
+        }
+    }
+
 }
 
 module.exports = MainService;

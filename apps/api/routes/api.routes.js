@@ -14,7 +14,7 @@ const { administration, dashboard, business } = require('../../../middlewares/au
 
 router.get('/users/user-account', apiController.getRandomUserByAccountCategory);
 
-router.get('/categories/', apiController.getProductActiveCategories);
+router.get('/categories', apiController.getProductActiveCategories);
 router.get('/categories/p', dashboard, apiController.getProductActiveCategoriesPaginated);
 router.get('/categories/s', dashboard, apiController.searchCategories);
 router.get('/categories/:status', dashboard, apiController.getProductCategoriesPaginated);
