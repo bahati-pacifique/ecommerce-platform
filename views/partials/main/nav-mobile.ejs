@@ -3,7 +3,7 @@
     <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-gray-500">Shop</p>
     <div class="grid grid-cols-2 gap-2">
       <% categories.forEach(cat => { %>
-        <a href="/shop-by-categories/<%= cat.title %>" target="_blank"
+        <a href="/c?n=<%= cat.title %>" target="_blank"
            class="whitespace-nowrap px-4 py-4 text-sm font-medium transition hover:text-brand">
           <%= cat.title %>
         </a>

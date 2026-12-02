@@ -10,7 +10,7 @@
 
     <div class="flex min-w-0 items-center overflow-x-auto scrollbar-hide">
       <% categories.forEach(cat => { %>
-      <a href="/categories?n=<%=encodeURIComponent(cat.title)%>&i=<%=encodeURIComponent(cat.id)%>"
+      <a href="/c?n=<%=encodeURIComponent(cat.title)%>"
          target="_blank"
          class="whitespace-nowrap px-4 py-4 text-sm font-medium transition hover:text-brand">
         <%= cat.title %>
@@ -219,7 +219,7 @@
       }
 
       listEl.innerHTML = items.map(cat => {
-        const href   = `/categories?n=${encodeURIComponent(cat.title)}&i=${encodeURIComponent(cat.id)}`;
+        const href   = `/c?n=${encodeURIComponent(cat.title)}`;
         const imgSrc = cat.media_key
           ? `https://cdn.cococe.rw/${cat.media_key}`
           : `https://ui-avatars.com/api/?name=${encodeURIComponent(cat.title)}&background=D3D3D3&color=000`;

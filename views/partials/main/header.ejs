@@ -1,11 +1,11 @@
-<header id="site-header" class="relative">
-  <!-- decorative blobs unchanged -->
+<header id="site-header" class="relative z-[68]">
+  <!-- decorative blobs -->
   <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
     <div class="absolute -left-16 -top-20 h-64 w-64 rounded-full bg-brand/10 blur-3xl"></div>
     <div class="absolute -right-12 -top-16 h-56 w-56 rounded-full bg-brand/8 blur-2xl"></div>
   </div>
 
-  <!-- top strip unchanged -->
+  <!-- top strip -->
   <div class="relative hidden border-b border-gray-100 bg-white md:block">
     <div class="mx-auto flex h-9 w-full max-w-cococe items-center justify-between px-4 sm:px-6 lg:px-8">
       <p class="text-xs font-semibold tracking-wide text-brand">Your one-stop marketplace</p>
@@ -32,28 +32,25 @@
           <img src="/images/logos/cococe.png" alt="COCOCE" class="max-w-[120px]">
         </a>
 
+        <!-- Desktop search -->
         <div class="relative ml-auto hidden min-w-0 flex-1 md:block md:max-w-3xl lg:mx-6" data-search-wrapper="desktop">
           <label for="desktop-search" class="sr-only">Search products</label>
-
           <div class="flex h-11 w-full overflow-hidden rounded-lg border border-gray-200 bg-white transition
-              focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/30 focus-within:ring-offset-0">
-            <input id="desktop-search" type="search" autocomplete="off" data-search-input placeholder="Search products, brands & categories..." class="min-w-0 flex-1 border-0 bg-transparent px-4 text-sm text-gray-900 outline-none ring-0 placeholder:text-gray-400 focus:outline-none focus:ring-0">
-
+                      focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/30 focus-within:ring-offset-0">
+            <input id="desktop-search" type="search" autocomplete="off" data-search-input placeholder="Search products, brands & categories..." class="min-w-0 flex-1 appearance-none border-0 bg-transparent px-4 text-sm text-gray-900 outline-none ring-0 placeholder:text-gray-400 focus:outline-none focus:ring-0">
             <button type="button" data-image-search-btn aria-label="Search by image" class="flex w-11 shrink-0 items-center justify-center border-l border-gray-200 text-gray-400 transition hover:bg-gray-50 hover:text-brand focus:outline-none focus-visible:bg-gray-50">
               <i data-lucide="camera" class="h-5 w-5"></i>
             </button>
-
             <button type="button" data-search-submit aria-label="Search" class="flex w-12 shrink-0 items-center justify-center bg-brand text-white transition hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
               <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" />
               </svg>
             </button>
           </div>
-
           <input type="file" data-image-search-input accept="image/*" class="hidden">
         </div>
 
-        <!-- Account (unchanged) -->
+        <!-- Account -->
         <a href="#" class="hidden shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-gray-800 transition hover:bg-brand-light hover:text-brand lg:flex">
           <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.75 6.75a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0" />
@@ -61,7 +58,7 @@
           <span class="text-sm">Account</span>
         </a>
 
-        <!-- Cart (unchanged) -->
+        <!-- Cart -->
         <a href="#" class="relative flex h-10 shrink-0 items-center gap-2 rounded-lg px-2 text-gray-800 transition hover:bg-brand-light hover:text-brand sm:px-3">
           <div class="relative">
             <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -75,111 +72,176 @@
           </div>
           <span class="hidden text-sm transition sm:inline">Cart</span>
         </a>
-
       </div>
 
-      <!-- ── Mobile search ──────────────────────────── -->
+      <!-- Mobile search -->
       <div class="pb-3 md:hidden" data-search-wrapper="mobile">
         <label for="mobile-search" class="sr-only">Search products</label>
-
         <div class="flex h-11 w-full overflow-hidden rounded-lg border border-gray-200 bg-white transition
-              focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/30 focus-within:ring-offset-0">
-          <input id="mobile-search" type="search" autocomplete="off" data-search-input placeholder="Search products..." class="min-w-0 flex-1 border-0 bg-transparent px-4 text-sm text-gray-900 outline-none ring-0 placeholder:text-gray-400 focus:outline-none focus:ring-0">
-
+                    focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/30 focus-within:ring-offset-0">
+          <input id="mobile-search" type="search" autocomplete="off" data-search-input placeholder="Search products..." class="min-w-0 flex-1 appearance-none border-0 bg-transparent px-4 text-sm text-gray-900 outline-none ring-0 placeholder:text-gray-400 focus:outline-none focus:ring-0">
           <button type="button" data-image-search-btn aria-label="Search by image" class="flex w-11 shrink-0 items-center justify-center border-l border-gray-200 text-gray-400 transition hover:bg-gray-50 hover:text-brand focus:outline-none focus-visible:bg-gray-50">
             <i data-lucide="camera" class="h-5 w-5"></i>
           </button>
-
           <button type="button" data-search-submit aria-label="Search" class="flex w-12 shrink-0 items-center justify-center bg-brand text-white transition hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" />
             </svg>
           </button>
         </div>
-
         <input type="file" data-image-search-input accept="image/*" class="hidden">
       </div>
     </div>
   </div>
-
-  <div id="search-results-panel" role="listbox" aria-label="Search results" class="fixed z-[70] hidden overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl" style="max-height: min(70vh, 520px);">
-
-    <div data-search-loading class="hidden items-center gap-2 px-4 py-6 text-sm text-gray-500">
-      <span class="h-4 w-4 animate-spin rounded-full border-2 border-gray-200 border-t-brand"></span>
-      Searching…
-    </div>
-
-    <div data-search-empty class="hidden flex-col items-center gap-1 px-4 py-10 text-center">
-      <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-400">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" />
-        </svg>
-      </div>
-      <p class="mt-1 text-sm font-semibold text-gray-700">No results</p>
-      <p class="text-xs text-gray-500" data-search-empty-text>Try a different keyword or image.</p>
-    </div>
-
-    <div data-search-error class="hidden flex-col items-center gap-1 px-4 py-8 text-center">
-      <p class="text-sm font-semibold text-rose-700">Search failed</p>
-      <p class="mt-0.5 text-xs text-gray-500" data-search-error-text>Please try again.</p>
-    </div>
-
-    <ul data-search-list class="hidden divide-y divide-gray-100 overflow-y-auto" style="max-height: inherit;"></ul>
-
-    <a data-search-see-all href="/p" target="_blank" class="hidden items-center justify-center gap-1 border-t border-gray-100 bg-gray-50 px-4 py-3 text-xs font-bold text-brand hover:bg-gray-100">
-      See all results
-      <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6" />
-      </svg>
-    </a>
-  </div>
 </header>
+
+<!-- Scrim (mobile only, behind panel) -->
+<div id="search-scrim" class="fixed inset-x-0 bottom-0 z-[65] hidden bg-black/30 backdrop-blur-[1px] sm:hidden" data-search-scrim></div>
+
+<!-- Shared results panel -->
+<div id="search-results-panel" role="listbox" aria-label="Search results" class="fixed z-[70] hidden flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl">
+
+  <div data-search-loading class="hidden items-center gap-2.5 px-4 py-6 text-sm text-gray-500">
+    <span class="inline-block h-4 w-4 shrink-0 rounded-full border-2 border-gray-200" style="border-top-color: var(--color-brand, #ED1B24);
+                 animation: cococe-spin 0.8s linear infinite;" aria-hidden="true"></span>
+    Searching…
+  </div>
+
+  <div data-search-empty class="hidden flex-col items-center gap-1 px-4 py-10 text-center">
+    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-400">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" />
+      </svg>
+    </div>
+    <p class="mt-1 text-sm font-semibold text-gray-700">No results</p>
+    <p class="text-xs text-gray-500" data-search-empty-text>Try a different keyword or image.</p>
+  </div>
+
+  <div data-search-error class="hidden flex-col items-center gap-1 px-4 py-8 text-center">
+    <p class="text-sm font-semibold text-rose-700">Search failed</p>
+    <p class="mt-0.5 text-xs text-gray-500" data-search-error-text>Please try again.</p>
+  </div>
+
+  <ul data-search-list class="hidden divide-y divide-gray-100 overflow-y-auto" style="max-height: inherit;"></ul>
+
+  <a data-search-see-all href="/p" target="_blank" class="hidden items-center justify-center gap-1 border-t border-gray-100 bg-gray-50 px-4 py-3 text-xs font-bold text-brand hover:bg-gray-100">
+    See all results
+    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6" />
+    </svg>
+  </a>
+</div>
+
+<style>
+  @keyframes cococe-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+</style>
 
 <script type="module">
   (function() {
     const API_BASE = `<%= protocal %>api.<%= domainName %>`;
     const CDN = 'https://cdn.cococe.rw/';
+    const MOBILE_BP = 640; // Tailwind sm
 
     const panel = document.getElementById('search-results-panel');
-    const loadingEl = panel.querySelector('[data-search-loading]');
-    const emptyEl = panel.querySelector('[data-search-empty]');
-    const errorEl = panel.querySelector('[data-search-error]');
-    const listEl = panel.querySelector('[data-search-list]');
-    const seeAllEl = panel.querySelector('[data-search-see-all]');
-    const emptyText = panel.querySelector('[data-search-empty-text]');
-    const errorText = panel.querySelector('[data-search-error-text]');
+    const scrim = document.getElementById('search-scrim');
+    const loadingEl = panel?.querySelector('[data-search-loading]');
+    const emptyEl = panel?.querySelector('[data-search-empty]');
+    const errorEl = panel?.querySelector('[data-search-error]');
+    const listEl = panel?.querySelector('[data-search-list]');
+    const seeAllEl = panel?.querySelector('[data-search-see-all]');
+    const emptyText = panel?.querySelector('[data-search-empty-text]');
+    const errorText = panel?.querySelector('[data-search-error-text]');
 
     const wrappers = Array.from(document.querySelectorAll('[data-search-wrapper]'));
     if (!panel || wrappers.length === 0) return;
 
-    // Track which input is active (desktop or mobile)
+    // ── State ───────────────────────────────────────────────
     let activeWrapper = null;
     let activeInput = null;
     let activeQuery = '';
     let debounceId = null;
     let abortCtrl = null;
+    let lastFocusedEl = null;
 
     const imgUrl = (p) => !p ? '' : (/^https?:\/\//i.test(p) ? p : CDN + p.replace(/^\//, ''));
 
-    // ── Positioning ────────────────────────────────────────
+    // ── Positioning (mobile = full bleed, desktop = input-width) ──
     function positionPanel() {
       if (!activeWrapper) return;
-      const anchor = activeWrapper.querySelector('input[type="search"]');
-      if (!anchor) return;
 
-      const rect = anchor.getBoundingClientRect();
+      const isMobile = window.innerWidth < MOBILE_BP;
+
+      if (isMobile) {
+        const header = document.getElementById('site-header');
+        const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+
+        const M = 12; // ← side margin (px)
+        const GAP = 8; // ← gap between header and panel (px)
+
+        panel.style.left = M + 'px';
+        panel.style.right = M + 'px';
+        panel.style.width = 'auto'; // left+right define width
+        panel.style.top = (headerBottom + GAP) + 'px';
+        panel.style.maxHeight = 'calc(100vh - ' + (headerBottom + GAP) + 'px - ' + M + 'px)';
+        panel.style.borderRadius = '12px'; // rounded again since we have margins
+        panel.style.borderLeftWidth = '';
+        panel.style.borderRightWidth = '';
+        return;
+      }
+
+      const input = activeWrapper.querySelector('input[type="search"]');
+      if (!input) return;
+
+      const rect = input.getBoundingClientRect();
       const margin = 8;
-
-      // Width matches the input, clamped to viewport
       const width = Math.min(rect.width, window.innerWidth - 24);
-      panel.style.width = width + 'px';
+
       panel.style.left = Math.max(12, rect.left) + 'px';
+      panel.style.right = 'auto';
+      panel.style.width = width + 'px';
       panel.style.top = (rect.bottom + margin) + 'px';
+      panel.style.maxHeight = 'min(70vh, 520px)';
+      panel.style.borderRadius = '';
+      panel.style.borderLeftWidth = '';
+      panel.style.borderRightWidth = '';
+    }
+
+    // ── Panel visibility (single source of truth) ───────────
+    function showPanel() {
+      panel.classList.remove('hidden');
+      panel.classList.add('flex');
+
+      if (window.innerWidth < MOBILE_BP) {
+        const header = document.getElementById('site-header');
+        const top = header ? header.getBoundingClientRect().bottom : 0;
+        if (scrim) scrim.style.top = top + 'px';
+        scrim?.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      positionPanel();
+    }
+
+    function hidePanel() {
+      panel.classList.add('hidden');
+      panel.classList.remove('flex');
+      scrim?.classList.add('hidden');
+      document.body.style.overflow = '';
+      if (listEl) listEl.scrollTop = 0;
     }
 
     // ── State rendering ────────────────────────────────────
     function hideAll() {
       [loadingEl, emptyEl, errorEl, listEl, seeAllEl].forEach(el => {
+        if (!el) return;
         el.classList.add('hidden');
         el.classList.remove('flex');
       });
@@ -187,43 +249,50 @@
 
     function showLoading() {
       hideAll();
-      loadingEl.classList.remove('hidden');
-      loadingEl.classList.add('flex');
-      panel.classList.remove('hidden');
-      positionPanel();
+      if (loadingEl) {
+        loadingEl.classList.remove('hidden');
+        loadingEl.classList.add('flex');
+      }
+      showPanel();
     }
 
     function showEmpty(msg = 'No matches found.') {
       hideAll();
-      emptyText.textContent = msg;
-      emptyEl.classList.remove('hidden');
-      emptyEl.classList.add('flex');
+      if (emptyText) emptyText.textContent = msg;
+      if (emptyEl) {
+        emptyEl.classList.remove('hidden');
+        emptyEl.classList.add('flex');
+      }
+      showPanel();
     }
 
     function showError(msg = 'Please try again.') {
       hideAll();
-      errorText.textContent = msg;
-      errorEl.classList.remove('hidden');
-      errorEl.classList.add('flex');
+      if (errorText) errorText.textContent = msg;
+      if (errorEl) {
+        errorEl.classList.remove('hidden');
+        errorEl.classList.add('flex');
+      }
+      showPanel();
     }
 
     function showList(items, query) {
       hideAll();
-      listEl.innerHTML = items.map(renderItem).join('');
-      listEl.classList.remove('hidden');
-      panel.classList.remove('hidden');
-      positionPanel();
-
-      if (query) {
-        seeAllEl.href = `/shopping/search?q=${encodeURIComponent(query)}`;
+      if (listEl) {
+        listEl.innerHTML = items.map(renderItem).join('');
+        listEl.classList.remove('hidden');
+      }
+      if (query && seeAllEl) {
+        seeAllEl.href = `/p/s?q=${encodeURIComponent(query)}`;
         seeAllEl.classList.remove('hidden');
         seeAllEl.classList.add('flex');
       }
+      showPanel();
     }
 
+    // ── Similarity tiers ───────────────────────────────────
     function getSimilarityTier(similarity) {
       if (typeof similarity !== 'number' || isNaN(similarity)) return null;
-
       const s = similarity > 1 ? similarity / 100 : similarity;
 
       if (s >= 0.90) return {
@@ -250,49 +319,50 @@
         classes: 'bg-amber-50 text-amber-700 ring-amber-200',
         dot: 'bg-amber-500',
       };
-      return null; // too weak to tag
+      return null;
     }
 
+    // ── Render one result row ──────────────────────────────
     function renderItem(p) {
       const src = imgUrl(p.primary_image || p.product_image || p.media_key);
       const title = p.title || p.listing_title || p.product_title || 'Product';
       const meta = [p.brand_title, p.category_title, p.family_title].filter(Boolean);
       const price = p.current_price ?? p.price;
-      const href = p.listing_id ?
-        `/l?l=${encodeURIComponent(p.listing_id)}&v=${encodeURIComponent(p.listing_variant_id || '')}` :
-        (p.id ? `/shopping/product/${encodeURIComponent(p.id)}` : '#');
+      const href = p.id ? `/p/${encodeURIComponent(p.id)}?n=${encodeURIComponent(title)}` : '#';
 
       const tier = getSimilarityTier(p.similarity);
 
       return `
-        <li>
-          <a href="/p/${p.id}?n=${p.title}" target="_blank" class="group flex items-center gap-3 px-3 py-2.5 transition hover:bg-gray-50">
-            ${src
-              ? `<img src="${src}" alt="" class="h-12 w-12 md:h-18 md:w-18 shrink-0 rounded-lg bg-gray-100 object-cover ring-1 ring-gray-200">`
-              : `<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-400">
-                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2m2-2 3-3a2 2 0 0 1 3 0l3 3m0 0 2-2a2 2 0 0 1 3 0l1 1"/></svg>
-                </div>`}
+      <li>
+        <a href="${href}" target="_blank"
+           class="group flex items-center gap-3 px-3 py-2.5 transition hover:bg-gray-50">
+          ${src
+            ? `<img src="${src}" alt="" loading="lazy" decoding="async"
+                    class="h-12 w-12 md:h-16 md:w-16 shrink-0 rounded-lg bg-gray-100 object-cover ring-1 ring-gray-200">`
+            : `<div class="flex h-12 w-12 md:h-16 md:w-16 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-400">
+                 <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2m2-2 3-3a2 2 0 0 1 3 0l3 3m0 0 2-2a2 2 0 0 1 3 0l1 1"/></svg>
+               </div>`}
 
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2">
-                <p class="truncate text-sm font-semibold text-gray-900 group-hover:text-brand">${escapeHtml(title)}</p>
-                ${tier ? `
-                  <span class="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ring-1 ${tier.classes}">
-                    <span class="h-1.5 w-1.5 rounded-full ${tier.dot}"></span>
-                    ${tier.label}
-                  </span>
-                ` : ''}
-              </div>
-              <p class="mt-0.5 truncate text-xs text-gray-500">
-                ${meta.length ? meta.map(escapeHtml).join(' · ') : 'Product'}
-              </p>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <p class="truncate text-sm font-semibold text-gray-900 group-hover:text-brand">${escapeHtml(title)}</p>
+              ${tier ? `
+                <span class="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ring-1 ${tier.classes}">
+                  <span class="h-1.5 w-1.5 rounded-full ${tier.dot}"></span>
+                  ${tier.label}
+                </span>
+              ` : ''}
             </div>
+            <p class="mt-0.5 truncate text-xs text-gray-500">
+              ${meta.length ? meta.map(escapeHtml).join(' · ') : 'Product'}
+            </p>
+          </div>
 
-            ${price != null
-              ? `<span class="shrink-0 text-xs font-bold text-gray-900">${formatPrice(price)}</span>`
-              : ''}
-          </a>
-        </li>`;
+          ${price != null
+            ? `<span class="shrink-0 text-xs font-bold text-gray-900">${formatPrice(price)}</span>`
+            : ''}
+        </a>
+      </li>`;
     }
 
     function formatPrice(v) {
@@ -315,17 +385,15 @@
       const fileInput = wrapper.querySelector('[data-image-search-input]');
       if (!input) return;
 
-      // Focus → remember active wrapper
       input.addEventListener('focus', () => {
         activeWrapper = wrapper;
         activeInput = input;
-        if (activeQuery && listEl.children.length) {
-          panel.classList.remove('hidden');
-          positionPanel();
+        lastFocusedEl = input;
+        if (activeQuery && listEl?.children.length) {
+          showPanel();
         }
       });
 
-      // Typing → debounce text search
       input.addEventListener('input', () => {
         activeWrapper = wrapper;
         activeInput = input;
@@ -333,14 +401,13 @@
         clearTimeout(debounceId);
 
         if (activeQuery.length < 2) {
-          panel.classList.add('hidden');
+          hidePanel();
           return;
         }
         showLoading();
         debounceId = setTimeout(() => searchText(activeQuery), 300);
       });
 
-      // Enter → search immediately
       input.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
@@ -349,7 +416,7 @@
           if (q.length >= 2) searchText(q);
         }
         if (e.key === 'Escape') {
-          panel.classList.add('hidden');
+          hidePanel();
           input.blur();
         }
       });
@@ -361,8 +428,8 @@
         if (q.length >= 2) searchText(q);
       });
 
-      // Image search
       imgBtn?.addEventListener('click', () => fileInput?.click());
+
       fileInput?.addEventListener('change', async (e) => {
         const file = e.target.files?.[0];
         fileInput.value = '';
@@ -371,18 +438,8 @@
         activeWrapper = wrapper;
         activeInput = input;
 
-        if (!file.type.startsWith('image/')) {
-          showError('Please choose an image file.');
-          panel.classList.remove('hidden');
-          positionPanel();
-          return;
-        }
-        if (file.size > 10 * 1024 * 1024) {
-          showError('Image is too large (max 10 MB).');
-          panel.classList.remove('hidden');
-          positionPanel();
-          return;
-        }
+        if (!file.type.startsWith('image/')) return showError('Please choose an image file.');
+        if (file.size > 10 * 1024 * 1024) return showError('Image is too large (max 10 MB).');
 
         input.value = '';
         activeQuery = '';
@@ -428,7 +485,12 @@
             'Content-Type': 'multipart/form-data'
           },
         });
-        const items = res.data?.data || [];
+
+        let items = res.data?.data || [];
+        items = items
+          .filter(p => typeof p.similarity === 'number')
+          .sort((a, b) => b.similarity - a.similarity);
+
         if (!items.length) return showEmpty('No products match this image.');
         showList(items, '');
       } catch (err) {
@@ -437,18 +499,24 @@
       }
     }
 
-    // ── Dismiss on outside click / Escape / scroll ─────────
+    // ── Dismiss ────────────────────────────────────────────
     document.addEventListener('click', (e) => {
       if (panel.contains(e.target)) return;
       if (wrappers.some(w => w.contains(e.target))) return;
-      panel.classList.add('hidden');
+      if (panel.classList.contains('hidden')) return;
+      hidePanel();
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') panel.classList.add('hidden');
+      if (e.key === 'Escape' && !panel.classList.contains('hidden')) {
+        hidePanel();
+        lastFocusedEl?.focus?.();
+      }
     });
 
-    // Reposition on resize/scroll while visible
+    scrim?.addEventListener('click', hidePanel);
+
+    // ── Reposition on resize/scroll ───────────────────────
     const reposition = () => {
       if (!panel.classList.contains('hidden')) positionPanel();
     };
@@ -458,8 +526,12 @@
     window.addEventListener('scroll', reposition, {
       passive: true
     });
+    window.addEventListener('orientationchange', () => setTimeout(reposition, 200));
 
-    // Clicking a result → hide panel
-    listEl.addEventListener('click', () => panel.classList.add('hidden'));
+    // ── Result click closes panel ─────────────────────────
+    listEl?.addEventListener('click', () => hidePanel());
+
+    // ── Init icons ────────────────────────────────────────
+    window.lucide?.createIcons();
   })();
 </script>
