@@ -2,15 +2,15 @@ const express = require('express');
 const router = express.Router();
 
 const ProductMetaController = require('../../../controllers/ProductMetaController');
-//const VendorController = require('../../../controllers/vendors.controller')
+
 const apiController = require('../controller/api.controller');
+const catalogController = require('../controller/catalog.controller');
+
 const StoreController = require('../../../controllers/store.controller');
 const InventoryController = require('../../../controllers/inventory.controller');
 const BusinessController = require('../../business/controller/business.controller');
-//const BusinessController = require('../../business/controller/business.controller')
 
-const { administration, dashboard, business } = require('../../../middlewares/authGuards');
-//const VendorService = require('../../../src/services/vendor.services');
+const { administration, dashboard, business, session } = require('../../../middlewares/authGuards');
 
 router.get('/users/user-account', apiController.getRandomUserByAccountCategory);
 
@@ -84,11 +84,11 @@ router.get('/vendor/data/orders/', business, BusinessController.getVendorOrderDa
 router.get('/vendor/data/analytics/', business, BusinessController.getAnalyticVendorDashboardData);
 router.get('/vendor/data/overview/', business, BusinessController.getVendorOverviewData);
 
-//router.post('/cataloging/product', business, apiController.insertProductCatalog);
-
-//router.delete('/business/inventories/:id', business, InventoryController.deleteInventory);
-
 router.put('/business/profile', business, apiController.updateVendorProfile);
 
+/** Catalog routes —————————————————————————————— */
+
+router.get('/catalog/s', session, catalogController.searchCatalogByKey);
+router.post('/catalog/s', session, catalogController.searchCatatlogByImage);
 
 module.exports = router;
