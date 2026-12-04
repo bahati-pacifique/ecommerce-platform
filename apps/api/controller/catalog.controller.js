@@ -1,19 +1,50 @@
 const { deepSearchProductsCatalog, searchProductByImage } = require('../../../src/services/product.service');
+const { attachRequestSearchQueries } = require('../../../util/helpers');
+const { recordImpressions } = require('../../../src/services/search.impression.services');
+const { clientHash } = require('../../../util/authTokens');
+
+const crypto = require('crypto');
 
 async function searchCatalogByKey(req, res) {
     try {
         const searchKey = req.query.key;
         const status = req.query.status;
-        const limit = req.query.limit;
-        const offset = req.query.offset;
+        const limit = Number(req.query.limit) || 11;
+        const offset = Number(req.query.offset) || 0;
 
         const result = await deepSearchProductsCatalog({ searchKey, limit, offset, status });
 
+        attachRequestSearchQueries(searchKey, req, res);
+
+        const visitorHash = clientHash(req, res);
+
+        const products = Array.isArray(result?.data) ? result.data : [];
+
+        const searchId = crypto.randomUUID();
+
+        recordImpressions({
+            searchId,
+            userId: req.user?.id || req.user?.userId || req.user?.user_id || null,
+            visitorHash,
+            searchQuery: searchKey,
+            source: 'search',
+            offset,
+            items: products.map((item) => ({
+                productId: item.id,
+            })),
+        })
+            .then(({ searchId, impressions }) => {
+                //console.log(searchId, impressions)
+            })
+            .catch((error) => {
+                console.error('Unable to save impression', error);
+            });
+
         return res.json(result);
     } catch (error) {
-        console.error(`[searchCatalogByKey]`, error);
-        res.status(500).json({
-            message: 'Failed — Internal Error'
+        console.error('[searchCatalogByKey]', error);
+        return res.status(500).json({
+            message: 'Failed — Internal Error',
         });
     }
 }

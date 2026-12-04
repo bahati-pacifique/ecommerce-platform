@@ -1,5 +1,5 @@
 <%- include('hero', { slides: heroProducts }) %>
-
+<%- include('./recommendations', { recommendations }) %>
 <section id="categories" class="bg-bg-soft">
   <div class="mx-auto w-full max-w-cococe px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
     <%- include('section-heading', {
@@ -118,23 +118,55 @@
                               + '&v=' + encodeURIComponent(l.listing_variant_id);
      const fmt = n => Number(n).toLocaleString('en-RW');
 %>
-<section id="promotion" class="bg-gray-950">
+<section id="market-sale" class="bg-gradient-to-b from-amber-50 via-white to-rose-50">
   <div class="mx-auto w-full max-w-cococe px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-    <div class="relative overflow-hidden rounded-2xl bg-brand">
+    <div class="relative overflow-hidden rounded-2xl bg-brand shadow-2xl shadow-brand/30">
 
-      <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-white/10 blur-2xl"></div>
-      <div aria-hidden="true" class="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-black/10 blur-2xl"></div>
+      <!-- animated sale glow blobs -->
+      <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-yellow-300/30 blur-3xl animate-pulse"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-rose-400/30 blur-3xl animate-pulse" style="animation-delay:1.5s"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-[0.08]" style="background-image:repeating-linear-gradient(45deg,#fff 0 10px,transparent 10px 20px);"></div>
+
+      <!-- market-wide banner ribbon -->
+      <div class="pointer-events-none absolute right-4 top-4 z-10 rotate-12">
+        <div class="animate-bounce-slow flex h-20 w-20 flex-col items-center justify-center rounded-full bg-yellow-400 text-brand shadow-xl ring-4 ring-yellow-300/50">
+          <span class="text-[9px] font-black uppercase leading-none tracking-widest">Market</span>
+          <span class="text-lg font-black leading-none">SALE</span>
+        </div>
+      </div>
 
       <div class="relative grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-2 lg:gap-12 lg:p-14">
 
+        <!-- LEFT: market-wide copy -->
         <div class="order-2 lg:order-1">
 
           <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 px-3 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-brand shadow-lg animate-pulse">
               <svg class="h-3 w-3" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M3 3h2l.4 2H21l-2 11H6.4L5.6 8H3V3zm5 16a1.5 1.5 0 103 0 1.5 1.5 0 00-3 0zm9 0a1.5 1.5 0 103 0 1.5 1.5 0 00-3 0z" />
+              </svg>
+              Mega Market Sale
+            </span>
+            <span class="inline-flex items-center rounded-full bg-black/20 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white/90">
+              Across all categories
+            </span>
+          </div>
+
+          <h2 class="mt-4 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+            The whole market is on sale.
+          </h2>
+
+          <p class="mt-3 max-w-xl text-sm leading-6 text-white/85 sm:text-base">
+            Thousands of listings across every category — fashion, electronics, home, and more — with real markdowns from verified sellers across Rwanda.
+          </p>
+
+          <!-- featured deal label -->
+          <div class="mt-5 flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur">
+              <svg class="h-3 w-3 text-yellow-300" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 2l2.9 6.26L21.5 9.3l-4.9 4.6 1.2 6.8L12 17.8 6.2 20.7l1.2-6.8L2.5 9.3l6.6-1.04L12 2z" />
               </svg>
-              Featured
+              Today's top deal
             </span>
             <% if (l.family_title) { %>
             <span class="inline-flex items-center rounded-full bg-black/20 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white/90">
@@ -142,37 +174,38 @@
             </span>
             <% } %>
             <% if (onSale && discount > 0) { %>
-            <span class="inline-flex items-center rounded-full bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand">
-              −<%= discount %>% off
-            </span>
-            <% } else if (l.condition === 'new') { %>
-            <span class="inline-flex items-center rounded-full bg-black/20 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white/90">
-              New arrival
+            <span class="inline-flex items-center rounded-full bg-white px-3 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-rose-600 shadow-md">
+              −<%= discount %>% OFF
             </span>
             <% } %>
           </div>
 
-          <h2 class="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">
+          <!-- featured product title -->
+          <h3 class="mt-4 text-xl font-extrabold leading-tight tracking-tight text-white sm:text-2xl">
             <%= title %>
-          </h2>
+          </h3>
 
           <% if (subtitle && subtitle !== title) { %>
-          <p class="mt-1.5 text-sm font-medium text-white/70"><%= subtitle %></p>
+          <p class="mt-1 text-sm font-medium text-white/70"><%= subtitle %></p>
           <% } %>
 
           <% if (descSnippet) { %>
-          <p class="mt-4 max-w-xl text-sm leading-6 text-white/80 sm:text-base">
+          <p class="mt-3 max-w-xl text-sm leading-6 text-white/80 sm:text-base">
             <%= descSnippet %><% if (descPlain.length > 180) { %>…<% } %>
           </p>
           <% } %>
 
-          <div class="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span class="text-3xl font-extrabold text-white sm:text-4xl">
-              <%= l.currency_symbol %> <%= fmt(price) %>
+          <!-- price block with strike + big save -->
+          <div class="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span class="text-4xl font-black text-white sm:text-5xl drop-shadow-lg">
+              <%= l.currency_symbol %> <span class="tabular-nums"><%= fmt(price) %></span>
             </span>
             <% if (onSale) { %>
-            <span class="text-base font-medium text-white/60 line-through">
-              <%= l.currency_symbol %> <%= fmt(regular) %>
+            <span class="relative text-base font-medium text-white/60">
+              <span class="relative">
+                <%= l.currency_symbol %> <%= fmt(regular) %>
+                <span aria-hidden="true" class="absolute left-0 top-1/2 h-[2px] w-full -translate-y-1/2 bg-rose-400 origin-left animate-strike"></span>
+              </span>
             </span>
             <% } %>
             <span class="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-white/90">
@@ -181,32 +214,33 @@
           </div>
 
           <div class="mt-7 flex flex-wrap items-center gap-3">
-            <a href="<%= href %>" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-bold text-gray-950 transition hover:bg-gray-100 active:scale-[.98]">
-              View this offer
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6-6 6 6-6 6" />
+            <a href="/s" class="group/btn relative inline-flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-lg bg-yellow-400 px-6 py-3 text-sm font-black uppercase tracking-wider text-brand shadow-lg shadow-yellow-400/40 transition hover:bg-yellow-300 active:scale-[.98]">
+              <span class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/60 to-transparent group-hover/btn:animate-shimmer"></span>
+              <span class="relative">Shop the market sale</span>
+              <svg class="relative h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
             </a>
-            <a href="/shopping" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/5 px-5 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/10">
-              Browse all products
+            <a href="<%= href %>" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/5 px-5 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/10">
+              View this deal
             </a>
           </div>
 
           <ul class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-medium text-white/70">
             <li class="inline-flex items-center gap-1.5">
-              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="h-3.5 w-3.5 text-yellow-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
               </svg>
-              Verified seller
+              Verified sellers
             </li>
             <li class="inline-flex items-center gap-1.5">
-              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="h-3.5 w-3.5 text-yellow-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h13v10H3zM16 10h3l2 3v4h-5z" />
               </svg>
               Fast delivery in Kigali
             </li>
             <li class="inline-flex items-center gap-1.5">
-              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="h-3.5 w-3.5 text-yellow-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2M12 21a9 9 0 110-18 9 9 0 010 18z" />
               </svg>
               Support available
@@ -216,26 +250,81 @@
         </div>
 
         <div class="order-1 lg:order-2">
-          <a href="<%= href %>" class="group relative block aspect-[4/3] overflow-hidden rounded-xl bg-white/10 ring-1 ring-white/20 sm:aspect-square lg:aspect-[4/5]">
-            <% if (imageSrc) { %>
-            <img src="<%= imageSrc %>" alt="<%= title %>" class="h-full w-full object-contain p-6 transition duration-500 group-hover:scale-105" loading="lazy" decoding="async">
-            <% } else { %>
-            <div class="flex h-full w-full items-center justify-center text-6xl text-white/30">🖼️</div>
-            <% } %>
-
-            <div class="absolute bottom-3 left-3 rounded-lg bg-white/95 px-3 py-1.5 shadow-lg backdrop-blur">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500">Now</div>
-              <div class="text-base font-extrabold text-gray-900">
-                <%= l.currency_symbol %> <%= fmt(price) %>
-              </div>
+          <div class="relative">
+            
+            <div class="absolute -top-2 -left-2 z-10 rotate-[-8deg] rounded-lg bg-yellow-400 px-2.5 py-1 text-[9px] font-black uppercase tracking-widest text-brand shadow-lg">
+              Featured deal
             </div>
-          </a>
+
+            <a href="<%= href %>" class="zoom-container group relative flex h-64 w-full items-center justify-center overflow-hidden rounded-xl bg-white/10 p-6 ring-1 ring-white/20 sm:h-72 lg:h-[400px]">
+              <% if (imageSrc) { %>
+              <img src="<%= imageSrc %>" alt="<%= title %>"
+                   class="zoom-img h-full w-full object-contain transition-transform duration-300 ease-out will-change-transform"
+                   loading="lazy" decoding="async">
+              <% } else { %>
+              <div class="flex h-full w-full items-center justify-center text-6xl text-white/30">
+                <i data-lucide="box"></i>
+              </div>
+              <% } %>
+
+              <div class="absolute bottom-3 left-3 rounded-lg bg-white/95 px-3 py-1.5 shadow-lg backdrop-blur">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500">Now</div>
+                <div class="text-base font-extrabold text-gray-900">
+                  <%= l.currency_symbol %> <%= fmt(price) %>
+                </div>
+              </div>
+            </a>
+          </div>
         </div>
 
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  @keyframes strike {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+  .animate-strike {
+    animation: strike .9s ease-out .4s both;
+    transform-origin: left center;
+  }
+
+  @keyframes shimmer {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(100%); }
+  }
+  .animate-shimmer { animation: shimmer .9s ease-out; }
+
+  @keyframes bounceSlow {
+    0%,100% { transform: translateY(0) rotate(12deg); }
+    50%     { transform: translateY(-8px) rotate(12deg); }
+  }
+  .animate-bounce-slow { animation: bounceSlow 2.4s ease-in-out infinite; }
+</style>
+
+<script>
+  (function () {
+    // ---- image cursor-zoom ----
+    document.querySelectorAll('.zoom-container').forEach(function (container) {
+      var img = container.querySelector('.zoom-img');
+      if (!img) return;
+      container.addEventListener('mousemove', function (e) {
+        var r = container.getBoundingClientRect();
+        var x = ((e.clientX - r.left) / r.width) * 100;
+        var y = ((e.clientY - r.top) / r.height) * 100;
+        img.style.transformOrigin = x + '% ' + y + '%';
+        img.style.transform = 'scale(2)';
+      });
+      container.addEventListener('mouseleave', function () {
+        img.style.transform = 'scale(1)';
+        img.style.transformOrigin = 'center center';
+      });
+    });
+  })();
+</script>
 <% } %>
 
 <%- include('home-families', { families }) %>

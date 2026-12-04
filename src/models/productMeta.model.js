@@ -1,5 +1,5 @@
 const db = require('../configs/db');
-const bcrypt = require('bcrypt');
+//const bcrypt = require('bcrypt');
 
 class ProductMetaModel {
 

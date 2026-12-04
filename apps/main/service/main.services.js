@@ -44,9 +44,9 @@ class MainService {
         }
     }
 
-    static async getLandingListingsPaginated({page, limit}) {
+    static async getLandingListingsPaginated({ page, limit }) {
         try {
-            const currentHomeListings = await MainModel.getLandingListingsPaginated({page, limit});
+            const currentHomeListings = await MainModel.getLandingListingsPaginated({ page, limit });
             return currentHomeListings;
         } catch (error) {
             console.log('[getLandingListings]', error);
@@ -54,9 +54,9 @@ class MainService {
         }
     }
 
-    static async getLandingPaginatedBrands({page, limit}) {
+    static async getLandingPaginatedBrands({ page, limit }) {
         try {
-            const homeBrands = await MainModel.getLandingPaginatedBrands({page, limit});
+            const homeBrands = await MainModel.getLandingPaginatedBrands({ page, limit });
             return homeBrands;
         } catch (error) {
             console.log('[getLandingPaginatedBrands]', error);
@@ -64,9 +64,9 @@ class MainService {
         }
     }
 
-    static async getHomeListingsOnSale({page, limit}){
+    static async getHomeListingsOnSale({ page, limit }) {
         try {
-            const onSaleListings = await MainModel.getPaginatedListingsOnSale({page, limit});
+            const onSaleListings = await MainModel.getPaginatedListingsOnSale({ page, limit });
             return onSaleListings;
         } catch (error) {
             console.log('[getHomeListingsOnSale]', error);
@@ -74,7 +74,7 @@ class MainService {
         }
     }
 
-    static async getMostListing(){
+    static async getMostListing() {
         try {
             const mostListing = await MainModel.getMostListing();
             return mostListing;
@@ -84,13 +84,31 @@ class MainService {
         }
     }
 
-    static async getLandingFamilies(){
+    static async getLandingFamilies() {
         try {
             const families = await MainModel.getLandingFamilies();
             return families;
         } catch (error) {
             console.log('[getLandingFamilies]', error);
             return null;
+        }
+    }
+
+    /**
+     * 
+     * @param {*} opts 
+     * userId,
+     * visitorHash,
+     * limit,
+     * excludeListingIds,
+     * @returns 
+     */
+    static async getPersonalizedListings(opts) {
+        try {
+            return await MainModel.getPersonalizedListings(opts)
+        } catch (error) {
+            console.log('[getPersonalizedListings]', error);
+            return [];
         }
     }
 

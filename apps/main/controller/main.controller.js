@@ -5,6 +5,9 @@ const { logout } = require('../../../src/services/auth.services');
 const { clearAuthentication, acceptsHtml } = require('../../../util/helpers');
 const authServices = require('../../../src/services/auth.services');
 
+const { getCustomerLatestSearches } = require('../../../util/helpers');
+const { clientHash } = require('../../../util/authTokens');
+
 const MainService = require('../service/main.services');
 
 const {
@@ -16,6 +19,59 @@ const {
     brands,
     benefits
 } = require('../../../src/configs/mockups-data');
+
+const heroMessages = [
+    {
+        "title": "Electronics built for the way you live.",
+        "subtitle": "From pocket-sized gadgets to high-performance computing, find your pick.",
+        "cta": "Explore our marketplace"
+    },
+    {
+        "title": "Next-gen electronics for modern life.",
+        "subtitle": "Shop verified sellers across smartphones, laptops, and smart home gear.",
+        "cta": "Browse electronics"
+    },
+    {
+        "title": "Smart devices crafted for your daily grind.",
+        "subtitle": "Discover essential accessories and flagship hardware in one digital hub.",
+        "cta": "Shop the marketplace"
+    },
+    {
+        "title": "Powering every screen and space in your life.",
+        "subtitle": "Compare top-rated consumer electronics, audio gear, and workstations.",
+        "cta": "Start exploring"
+    },
+    {
+        "title": "Digital gear that moves at your speed.",
+        "subtitle": "From everyday chargers to pro-level setups, upgrade with confidence.",
+        "cta": "Find your gear"
+    },
+    {
+        "title": "Reliable electronics for work, play, and home.",
+        "subtitle": "Explore thousands of authentic devices with transparent specs and deals.",
+        "cta": "Explore products"
+    },
+    {
+        "title": "Connected hardware for a smarter lifestyle.",
+        "subtitle": "Browse wearables, displays, and smart appliances from trusted brands.",
+        "cta": "Shop now"
+    },
+    {
+        "title": "Precision electronics for the way you create.",
+        "subtitle": "Find cameras, studio audio, and custom PC gear built for performance.",
+        "cta": "Browse all categories"
+    },
+    {
+        "title": "Your digital hub for everyday electronics.",
+        "subtitle": "Whether you need a quick replacement or a major tech upgrade, we have it.",
+        "cta": "Explore our marketplace"
+    },
+    {
+        "title": "Better electronics for simpler living.",
+        "subtitle": "Shop quality-checked devices with fast delivery and buyer protection.",
+        "cta": "Discover deals"
+    }
+]
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -65,58 +121,17 @@ async function renderMain(req, res) {
     const mostListing = await MainService.getMostListing();
     const families = await MainService.getLandingFamilies();
 
-    const heroMessages = [
-        {
-            "title": "Electronics built for the way you live.",
-            "subtitle": "From pocket-sized gadgets to high-performance computing, find your pick.",
-            "cta": "Explore our marketplace"
-        },
-        {
-            "title": "Next-gen electronics for modern life.",
-            "subtitle": "Shop verified sellers across smartphones, laptops, and smart home gear.",
-            "cta": "Browse electronics"
-        },
-        {
-            "title": "Smart devices crafted for your daily grind.",
-            "subtitle": "Discover essential accessories and flagship hardware in one digital hub.",
-            "cta": "Shop the marketplace"
-        },
-        {
-            "title": "Powering every screen and space in your life.",
-            "subtitle": "Compare top-rated consumer electronics, audio gear, and workstations.",
-            "cta": "Start exploring"
-        },
-        {
-            "title": "Digital gear that moves at your speed.",
-            "subtitle": "From everyday chargers to pro-level setups, upgrade with confidence.",
-            "cta": "Find your gear"
-        },
-        {
-            "title": "Reliable electronics for work, play, and home.",
-            "subtitle": "Explore thousands of authentic devices with transparent specs and deals.",
-            "cta": "Explore products"
-        },
-        {
-            "title": "Connected hardware for a smarter lifestyle.",
-            "subtitle": "Browse wearables, displays, and smart appliances from trusted brands.",
-            "cta": "Shop now"
-        },
-        {
-            "title": "Precision electronics for the way you create.",
-            "subtitle": "Find cameras, studio audio, and custom PC gear built for performance.",
-            "cta": "Browse all categories"
-        },
-        {
-            "title": "Your digital hub for everyday electronics.",
-            "subtitle": "Whether you need a quick replacement or a major tech upgrade, we have it.",
-            "cta": "Explore our marketplace"
-        },
-        {
-            "title": "Better electronics for simpler living.",
-            "subtitle": "Shop quality-checked devices with fast delivery and buyer protection.",
-            "cta": "Discover deals"
-        }
-    ]
+    const customerSearchHistory = getCustomerLatestSearches(req);
+    const uHash = clientHash(req, res);
+    const personalizedListings = await MainService.getPersonalizedListings({userId: req.user?.userId, visitorHash: uHash});
+
+    //console.log("searches", customerSearchHistory)
+
+    let clientId;
+    if (!req.user) {
+        clientId = clientHash(req, res);
+        console.log(clientId);
+    }
 
     return res.render('partials/main/home', {
         layout: 'main',
@@ -127,6 +142,7 @@ async function renderMain(req, res) {
         categories,
         families,
         productCategoriesImages,
+        recommendations: personalizedListings,
         heroProducts,
         homeListings,
         homeListingsOnSale,

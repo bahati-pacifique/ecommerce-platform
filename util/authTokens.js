@@ -4,6 +4,16 @@ const crypto = require("crypto");
 const { v4: uuidv4 } = require("uuid");
 const UAParser = require('ua-parser-js');
 
+const ENCRYPTION_KEY = Buffer.from(
+    process.env.COOKIE_ENCRYPTION_KEY,
+    'hex'
+);
+
+if (ENCRYPTION_KEY.length !== 32) {
+    throw new Error('Invalid cookie encryption key');
+}
+
+
 function hashToken(token) {
     return crypto.createHash("sha256").update(token).digest("hex");
 }
@@ -152,7 +162,7 @@ function clearAuthCookies(res) {
     res.clearCookie('p_auth');
 }
 
-function clearAuthCookie(res, key = 'r'){
+function clearAuthCookie(res, key = 'r') {
     res.cookie(`${key}`, '', { maxAge: 0, path: '/' });
     res.clearCookie(`${key}`);
 }
@@ -217,6 +227,149 @@ function allowRedirect(redirect) {
     }
 }
 
+function encryptCookieData(data) {
+    const iv = crypto.randomBytes(12);
+
+    const cipher = crypto.createCipheriv(
+        'aes-256-gcm',
+        ENCRYPTION_KEY,
+        iv
+    );
+
+    const encrypted = Buffer.concat([
+        cipher.update(JSON.stringify(data), 'utf8'),
+        cipher.final()
+    ]);
+
+    const authTag = cipher.getAuthTag();
+
+    return Buffer.concat([
+        iv,
+        authTag,
+        encrypted
+    ]).toString('base64url');
+}
+
+function decryptCookieData(encryptedData) {
+    try {
+        const buffer = Buffer.from(encryptedData, 'base64url');
+
+        if (buffer.length < 29) return null;
+
+        const iv = buffer.subarray(0, 12);
+        const authTag = buffer.subarray(12, 28);
+        const encrypted = buffer.subarray(28);
+
+        const decipher = crypto.createDecipheriv(
+            'aes-256-gcm',
+            ENCRYPTION_KEY,
+            iv
+        );
+
+        decipher.setAuthTag(authTag);
+
+        const decrypted = Buffer.concat([
+            decipher.update(encrypted),
+            decipher.final()
+        ]);
+
+        return JSON.parse(decrypted.toString('utf8'));
+    } catch {
+        return null;
+    }
+}
+
+function attachRequestSearchQueries(searchKey, req, res) {
+    const key = searchKey?.trim();
+
+    if (!key) return;
+
+    const cookieName = 'recent_searches';
+    const maxSearches = 10;
+
+    let searches = [];
+
+    try {
+        const stored = req.cookies?.[cookieName];
+
+        if (stored) {
+            const parsed = JSON.parse(stored);
+
+            if (Array.isArray(parsed)) {
+                searches = parsed.filter(
+                    item => typeof item === 'string'
+                );
+            }
+        }
+    } catch {
+        // Ignore invalid cookie data
+    }
+
+    // Avoid duplicate searches (case-insensitive)
+    searches = searches.filter(
+        item => item.toLowerCase() !== key.toLowerCase()
+    );
+
+    searches.unshift(key);
+
+    searches = searches.slice(0, maxSearches);
+
+    res.cookie(cookieName, JSON.stringify(searches), {
+        maxAge: 30 * 24 * 60 * 60 * 1000,
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "Lax",
+        domain: process.env.DOMAIN,
+        path: '/'
+    });
+}
+
+/**
+ * Returns the customer's recent search queries.
+ * @param {import('express').Request} req HTTP request
+ * @returns {string[]} Array of search queries
+ */
+function getCustomerLatestSearches(req) {
+    const cookieName = 'recent_searches';
+
+    try {
+        const stored = req.cookies?.[cookieName];
+
+        if (!stored) return [];
+
+        const searches = JSON.parse(stored);
+
+        return Array.isArray(searches)
+            ? searches.filter(item => typeof item === 'string')
+            : [];
+    } catch {
+        return [];
+    }
+}
+
+function clientHash(req, res) {
+    const COOKIE_NAME = '_u';
+    let visitorId = decryptCookieData(req.cookies?.[COOKIE_NAME]);
+
+    if (
+        typeof visitorId !== 'string' ||
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(visitorId)
+    ) {
+        visitorId = crypto.randomUUID();
+
+        res.cookie(COOKIE_NAME, encryptCookieData(visitorId), {
+            maxAge: 180 * 24 * 60 * 60 * 1000,
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "Lax",
+            domain: process.env.DOMAIN,
+            path: '/'
+        });
+    }
+
+    return visitorId;
+}
+
 module.exports = {
     hashToken,
     signAccessToken,
@@ -234,5 +387,10 @@ module.exports = {
     clearAuthCookie,
     normalizeUA,
     allowRedirect,
-    sameNetwork
+    sameNetwork,
+
+    encryptCookieData,
+    decryptCookieData,
+
+    clientHash,
 };

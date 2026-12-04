@@ -1,0 +1,44 @@
+<% if (locals.recommendations && recommendations.length) { %>
+<section id="recommendations" class="bg-white">
+  <div class="mx-auto w-full max-w-cococe px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+
+    <!-- Header -->
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-brand-ultralight)] text-[var(--color-brand)]">
+            <i data-lucide="sparkles" class="h-4 w-4"></i>
+          </span>
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">Picked for you</p>
+        </div>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight text-gray-950 sm:text-3xl">
+          <%= locals.recommendationTitle || 'You might also like' %>
+        </h2>
+        <p class="mt-2 max-w-xl text-sm text-gray-500 sm:text-base">
+          <%= locals.recommendationSubtitle || 'Based on what you have been browsing.' %>
+        </p>
+      </div>
+      <a href="/shopping/recommended" class="hidden shrink-0 items-center gap-1 text-sm font-bold text-[var(--color-brand)] transition hover:gap-2 sm:inline-flex">
+        View all
+        <i data-lucide="arrow-right" class="h-4 w-4"></i>
+      </a>
+    </div>
+
+    <!-- Grid -->
+    <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+      <% recommendations.forEach(item => { %>
+      <%- include('./recommendation-card', { item }) %>
+      <% }) %>
+    </div>
+
+    <!-- Mobile view-all -->
+    <div class="mt-6 flex justify-center sm:hidden">
+      <a href="/shopping/recommended" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-4 py-2 text-xs font-bold text-gray-700 hover:bg-gray-50">
+        View all recommendations
+        <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+      </a>
+    </div>
+
+  </div>
+</section>
+<% } %>

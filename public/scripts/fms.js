@@ -601,8 +601,9 @@ const fetchCategoriesForSelector = async () => {
             </div>
         `);
 
-        const response = await axios.get(`${protocal}api.${domainName}/categories`, { withCredentials: true });
-        allCategoriesForSelector = response.data || [];
+        const response = await axios.get(`${protocal}api.${domainName}/categories`, { params: {limit: 500}, withCredentials: true });
+        
+        allCategoriesForSelector = response.data.categories || [];
         renderCategoryList(allCategoriesForSelector);
 
     } catch (error) {
