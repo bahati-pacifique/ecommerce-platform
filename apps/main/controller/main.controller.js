@@ -124,8 +124,7 @@ async function renderMain(req, res) {
     const customerSearchHistory = getCustomerLatestSearches(req);
     const uHash = clientHash(req, res);
     const personalizedListings = await MainService.getPersonalizedListings({userId: req.user?.userId, visitorHash: uHash});
-
-    //console.log("searches", customerSearchHistory)
+    console.log(personalizedListings)
 
     let clientId;
     if (!req.user) {
@@ -142,6 +141,7 @@ async function renderMain(req, res) {
         categories,
         families,
         productCategoriesImages,
+        recommendationSubtitle: 'Based on your recent interests ',
         recommendations: personalizedListings,
         heroProducts,
         homeListings,
