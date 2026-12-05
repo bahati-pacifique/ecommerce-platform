@@ -19,7 +19,6 @@
     </div>
   </div>
 
-  <!-- Panel -->
   <div id="categoryPanel"
        class="invisible absolute left-0 right-0 top-full z-[1000] flex max-h-[70vh] flex-col overflow-y-auto rounded-b-lg bg-white opacity-0 shadow-lg transition-all duration-200">
 
@@ -32,11 +31,9 @@
 
     <div class="px-4 pb-6 pt-4 sm:px-6 lg:px-8">
 
-      <!-- List -->
       <ul id="globalCategoryList"
           class="hidden grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"></ul>
 
-      <!-- Empty state -->
       <div id="categoryPanelEmpty"
            class="hidden flex-col items-center justify-center gap-2 py-10 text-center">
         <i data-lucide="folder-open" class="h-8 w-8 text-gray-300"></i>
@@ -44,7 +41,6 @@
         <p class="text-xs text-gray-500">Check back soon.</p>
       </div>
 
-      <!-- Error -->
       <div id="categoryPanelError"
            class="hidden flex-col items-center justify-center gap-3 py-10 text-center text-brand">
         <i data-lucide="triangle-alert" class="h-7 w-7"></i>
@@ -56,12 +52,10 @@
         </button>
       </div>
 
-      <!-- Loader -->
       <div class="flex items-center justify-center p-3" id="categoryPanelLoader">
         <%- include('../components/square-dots-loader') %>
       </div>
 
-      <!-- Pagination -->
       <div id="categoryPanelPagination"
            class="mt-5 hidden items-center justify-between gap-3 border-t border-gray-100 pt-4">
 
@@ -90,7 +84,6 @@
 
 <script type="module">
   (function () {
-    // ── Boot guards ─────────────────────────────────────────────
     if (window.__categoryPanelWired) return;
     window.__categoryPanelWired = true;
 
@@ -99,7 +92,6 @@
       console.error('[category-panel] API base missing — check protocal/domainName locals');
     }
 
-    // ── DOM refs ────────────────────────────────────────────────
     const panel      = document.getElementById('categoryPanel');
     const trigger    = document.querySelector('[categories-trigger-panel]');
     const closeBtn   = document.querySelector('[categories-close-panel]');
@@ -120,8 +112,7 @@
       console.warn('[category-panel] required DOM missing — skipping init');
       return;
     }
-
-    // ── State ───────────────────────────────────────────────────
+    
     const state = {
       loaded: false,
       loading: false,
@@ -136,7 +127,6 @@
       },
     };
 
-    // ── Visibility ──────────────────────────────────────────────
     const open = () => {
       panel.classList.remove('invisible', 'opacity-0');
       panel.classList.add('opacity-100');
@@ -147,8 +137,7 @@
       panel.classList.remove('opacity-100');
     };
     const toggle = () => panel.classList.contains('invisible') ? open() : close();
-
-    // ── Named handlers (so they can be removed if ever needed) ──
+    
     const onTriggerClick = (e) => { e.stopPropagation(); toggle(); };
     const onCloseClick   = () => close();
     const onDocClick     = (e) => {
@@ -170,8 +159,7 @@
       if (!state.pagination.hasNextPage) return;
       fetchCategories(state.pagination.page + 1);
     });
-
-    // ── UI helpers ──────────────────────────────────────────────
+    
     const showLoader = () => {
       loaderEl?.classList.remove('hidden');
       listEl.classList.add('hidden');
@@ -210,8 +198,7 @@
       d.textContent = s ?? '';
       return d.innerHTML;
     };
-
-    // ── Render list ─────────────────────────────────────────────
+    
     function renderCategories(items) {
       if (!items || items.length === 0) {
         listEl.innerHTML = '';
@@ -229,7 +216,7 @@
             <a href="${href}" target="_blank"
                class="group flex items-center justify-between gap-2 rounded-lg border border-gray-100 bg-gray-50 px-3 py-2.5 text-sm font-medium text-gray-800 transition hover:border-brand hover:bg-white hover:text-brand">
               <img src="${imgSrc}" alt=""
-                   class="object-contain max-h-[44px] md:max-h-[52px] ${cat.media_key ? 'p-1' : ''} max-w-[92px] rounded bg-gray-200">
+                   class="object-contain max-h-[44px] md:max-h-[52px] ${cat.media_key ? 'p-1' : ''} max-w-[92px]">
               <span class="truncate">${escapeHtml(cat.title)}</span>
               <i data-lucide="chevron-right"
                  class="h-4 w-4 shrink-0 text-gray-400 transition group-hover:translate-x-0.5 group-hover:text-brand"></i>
@@ -237,14 +224,12 @@
           </li>`;
       }).join('');
     }
-
-    // ── Render pagination ───────────────────────────────────────
+    
     function renderPagination(p) {
       const total = Number(p.totalCategories) || 0;
       const page  = Number(p.page) || 1;
       const pages = Number(p.totalPages) || (total === 0 ? 0 : Math.ceil(total / (p.limit || 17)));
-
-      // Nothing to paginate → hide bar
+      
       if (total === 0 || pages <= 1) {
         pagEl?.classList.add('hidden');
         return;
@@ -309,8 +294,7 @@
         window.lucide?.createIcons();
       }
     }
-
-    // ── Init ────────────────────────────────────────────────────
+    
     window.lucide?.createIcons();
   })();
 </script>

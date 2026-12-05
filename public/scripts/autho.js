@@ -1,11 +1,9 @@
 let accounts = userAccounts;
 
-// State
 let currentSlide = 0;
 let selectedAccountId = null;
 let cardsPerView = getCardsPerView();
 
-// DOM elements
 const slider = document.getElementById('cardSlider');
 const dotsContainer = document.getElementById('dotsContainer');
 const prevBtn = document.getElementById('prevBtn');
@@ -13,7 +11,6 @@ const nextBtn = document.getElementById('nextBtn');
 const continueBtn = document.getElementById('continueBtn');
 const selectionHint = document.getElementById('selectionHint');
 
-// Get cards per view based on screen size
 function getCardsPerView() {
     if (window.innerWidth >= 1024) return 3;
     if (window.innerWidth >= 768) return 2;
@@ -196,6 +193,7 @@ async function handleContinue() {
         });
 
         if (response.data?.success && response.data?.authenticated) {
+            continueBtn.innerHTML = 'Redirecting...'
             window.location.href = (response.data?.redirectTo && !response.data.redirectTo.includes('/accounts')) ? response.data?.redirectTo : '/console';
         } else {
             window.location.href = '/';
@@ -212,7 +210,6 @@ async function handleContinue() {
             title: '',
             message: error.response?.data?.message || 'Internal server error'
         });
-    } finally {
         continueBtn.innerHTML =
             `<span class="flex items-center gap-3">
                 Continue <i class="bi bi-arrow-right"></i>

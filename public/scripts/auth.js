@@ -80,6 +80,7 @@ form.addEventListener('submit', async function (e) {
         }, { withCredentials: true });
 
         if (response.data.success && response.data.redirectTo) {
+            signinBtn.textContent = 'Redirectig...';
             window.location.href = response.data.redirectTo;
         } else {
             Notification.showNotification({
