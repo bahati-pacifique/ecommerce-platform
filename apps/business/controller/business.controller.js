@@ -1876,17 +1876,17 @@ async function renderListingcataloging(req, res) {
 
 async function renderMarketplacePolicy(req, res) {
     const user = req.user;
-    res.render('marketplace-terms', { layout: false, user, protocal, domainName })
+    res.render('marketplace-terms', { layout: false, user, protocal, domainName });
 }
 
 async function renderCatalogPolicy(req, res) {
     const user = req.user;
-    res.render('catalog-policy', { layout: false, user, protocal, domainName })
+    res.render('catalog-policy', { layout: false, user, protocal, domainName });
 }
 
 async function renderCatalogTerms(req, res) {
     const user = req.user;
-    res.render('catalog-terms', { layout: false, user, protocal, domainName })
+    res.render('catalog-terms', { layout: false, user, protocal, domainName });
 }
 
 async function insertProductCatalog(req, res) {

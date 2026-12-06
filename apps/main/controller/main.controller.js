@@ -85,6 +85,11 @@ const authDomain = `${sslUrlPrefix}auth.${process.env.DOMAIN}${portSuffix}?r=${d
 const protocal = sslUrlPrefix;
 const domainName = `${process.env.DOMAIN}${portSuffix}`;
 
+async function renderMarketplacePolicy(req, res) {
+    const user = req.user;
+    res.render('marketplace-terms', { layout: false, user, protocal, domainName });
+}
+
 function renderLaunchPage(req, res) {
 
     const isProduction = process.env.NODE_ENV === 'production';
@@ -221,6 +226,7 @@ const signout = async (req, res) => {
 
 module.exports = {
     renderLaunchPage,
+    renderMarketplacePolicy,
     renderCookieTerms,
     renderMain,
     renderFaqs,

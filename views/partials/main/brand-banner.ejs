@@ -1,0 +1,514 @@
+<%
+  const {
+    variant        = 'default',
+    brandLogoSrc   = '/images/logos/cococe.png', 
+    slogan         = 'Shop here & leave satisfied',
+    subtext        = 'Discover laptops, phones, accessories, printers & more — all in one trusted marketplace.',
+    ctaLabel       = 'Start shopping',
+    ctaHref        = '/shopping',
+    secondaryLabel = null,
+    secondaryHref  = null,
+    eyebrow        = 'Your Marketplace',
+    productImages  = [],     
+    priceTag       = null,
+    liveCount      = null,
+    tickerItems    = null,
+    mascotSrc      = '/images/mscs/marketplace-mascot-brand.svg'
+  } = locals;
+
+  const sizeClass = {
+    default: 'px-6 py-6 sm:px-10 sm:py-8',
+    compact: 'px-5 py-5 sm:px-6 sm:py-6',
+    sidebar: 'px-5 py-6',
+  }[variant] || 'px-6 py-6 sm:px-10 sm:py-8';
+
+  const uid = 'bb' + Math.random().toString(36).slice(2, 8);
+
+  const defaultTicker = [
+    '<i data-lucide="flame"></i> Flash deals every hour',
+    '<i data-lucide="truck-electric"></i> Safe & quicker delivery',
+    '<i data-lucide="list-plus"></i> New arrivals weekly',
+    '<i data-lucide="user-check"></i> Verified sellers',
+    '<i data-lucide="shield-check"></i> Secure checkout',
+    '<i data-lucide="headset"></i> 24/7 Support',
+  ];
+  const ticker = tickerItems || defaultTicker;
+
+  const imgs = (productImages || [])
+    .map(x => typeof x === 'string' ? { src: x, alt: '' } : x)
+    .filter(x => x && x.src)
+    .slice(0, 5);
+
+  const collageCount = imgs.length;
+  const showCollage  = variant === 'default' && collageCount > 0;
+%>
+
+<div id="<%= uid %>" class="brand-banner group relative overflow-hidden border border-gray-200 bg-white shadow-sm transition-all duration-500 ease-out" style="
+       background-color: #fafbfc;
+       background-image: 
+         radial-gradient(circle at 100% 0%, rgba(237, 27, 36, 0.03) 0%, transparent 40%),
+         radial-gradient(circle at 0% 100%, rgba(237, 27, 36, 0.02) 0%, transparent 40%),
+         url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ED1B24\' fill-opacity=\'0.025\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+     ">
+
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+    <div class="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-red-100/60 blur-3xl" style="animation: bb-float-a 14s ease-in-out infinite;"></div>
+    <div class="absolute -bottom-20 -left-12 h-64 w-64 rounded-full bg-slate-200/60 blur-3xl" style="animation: bb-float-b 18s ease-in-out infinite;"></div>
+  </div>
+
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="animation: bb-shimmer 6s ease-in-out 2s infinite;">
+    <div class="h-full w-1/3" style="background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+                transform: skewX(-20deg);"></div>
+  </div>
+
+  <% if (variant === 'default' && priceTag) { %>
+  <div class="bb-price-tag absolute right-6 top-6 z-20 hidden rotate-3 rounded-lg bg-white px-3 py-2 shadow-lg border border-gray-100 sm:block">
+    <p class="text-sm font-medium" style="color: var(--color-brand, #ED1B24);"><%= priceTag %></p>
+  </div>
+  <% } %>
+
+  <div class="relative <%= sizeClass %>">
+    <div class="<%= showCollage ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-8' : '' %>">
+
+      <div>
+
+        <% if (variant === 'sidebar') { %>
+        <div class="flex flex-col items-start gap-3 bb-reveal">
+          <img src="<%= mascotSrc %>" alt="COCOCE Mascot" width="150" height="38" class="mb-1 h-8 w-auto" style="animation: bb-float-mascot 4s ease-in-out infinite;">
+          <div class="bb-fade-2">
+            <img src="<%= brandLogoSrc %>" alt="COCOCE Logo" class="h-7 w-auto mb-1 object-contain">
+            <p class="bb-slogan mt-1 text-sm font-semibold text-gray-600"><%= slogan %></p>
+            <% if (subtext) { %>
+            <p class="mt-2 text-xs leading-relaxed text-gray-500"><%= subtext %></p>
+            <% } %>
+          </div>
+
+          <a href="<%= ctaHref %>" class="bb-cta group/btn bb-fade-3 inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg text-white px-4 text-xs font-bold shadow-sm transition hover:-translate-y-0.5 hover:shadow-md mt-1" style="background-color: var(--color-brand, #ED1B24);">
+            <svg class="bb-bag h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7zM9 7V5a3 3 0 016 0v2" />
+            </svg>
+            <%= ctaLabel %>
+          </a>
+        </div>
+
+        <% } else if (variant === 'compact') { %>
+        <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+
+          <div class="flex items-center gap-4 bb-fade-1">
+            <img src="<%= mascotSrc %>" alt="COCOCE Mascot" width="140" height="36" class="h-8 w-auto">
+            <div>
+              <div class="mt-0.5 flex items-center gap-2">
+                <img src="<%= brandLogoSrc %>" alt="COCOCE Logo" class="h-6 w-auto object-contain">
+                <span class="bb-slogan font-semibold text-gray-600 text-lg">— <%= slogan %></span>
+              </div>
+            </div>
+          </div>
+          <a href="<%= ctaHref %>" class="bb-cta group/btn bb-fade-2 inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg text-white px-5 text-xs font-bold shadow-sm transition hover:-translate-y-0.5 hover:shadow-md" style="background-color: var(--color-brand, #ED1B24);">
+            <svg class="bb-bag h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7zM9 7V5a3 3 0 016 0v2" />
+            </svg>
+            <%= ctaLabel %>
+          </a>
+        </div>
+
+        <% } else { %>
+        <div class="max-w-xl flex flex-col items-start">
+          <div class="bb-fade-1 mb-3 flex flex-wrap items-center gap-4 sm:gap-5">
+            <img src="<%= mascotSrc %>" alt="COCOCE Mascot" width="220" height="55" class="h-10 w-auto sm:h-12 object-contain drop-shadow-sm" style="animation: bb-float-mascot 4s ease-in-out infinite;">
+            <div class="h-8 w-px bg-gray-300 hidden sm:block"></div>
+            <img src="<%= brandLogoSrc %>" alt="COCOCE Logo" class="h-7 sm:h-9 w-auto object-contain">
+          </div>
+
+          <p class="bb-slogan bb-fade-2 mt-3 flex flex-wrap gap-x-1.5 text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl lg:text-4xl">
+            <% slogan.split(' ').forEach((word, i) => { %>
+            <span class="bb-word" style="--i: <%= i %>;"><%= word %></span>
+            <% }) %>
+          </p>
+
+          <% if (subtext) { %>
+          <p class="bb-fade-2 mt-2 text-sm leading-5 text-gray-500"><%= subtext %></p>
+          <% } %>
+
+          <div class="bb-fade-3 mt-5 flex flex-wrap items-center gap-3">
+            <a href="<%= ctaHref %>" class="bb-cta group/btn inline-flex min-h-10 items-center justify-center gap-2 rounded-lg text-white px-5 text-sm font-bold shadow-md transition hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0" style="background-color: var(--color-brand, #ED1B24);">
+              <svg class="bb-bag h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7zM9 7V5a3 3 0 016 0v2" />
+              </svg>
+              <%= ctaLabel %>
+              <svg class="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+
+            <% if (secondaryLabel && secondaryHref) { %>
+            <a href="<%= secondaryHref %>" class="inline-flex min-h-10 items-center justify-center rounded-lg border border-gray-300 bg-white px-4 text-sm font-bold text-gray-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-gray-50">
+              <%= secondaryLabel %>
+            </a>
+            <% } %>
+          </div>
+
+          <% if (liveCount) { %>
+          <div class="bb-fade-3 mt-4 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-[11px] font-semibold text-gray-600 shadow-sm">
+            <span class="relative flex h-1.5 w-1.5">
+              <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" style="animation: bb-ping 2s cubic-bezier(0,0,0.2,1) infinite;"></span>
+              <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+            </span>
+            <%= liveCount %> shoppers browsing now
+          </div>
+          <% } %>
+        </div>
+        <% } %>
+      </div>
+
+      <% if (showCollage) { %>
+      <div class="bb-collage-wrap mt-6 w-full lg:mt-0 flex justify-center lg:justify-end">
+        <div class="bb-collage grid w-full max-w-[520px] gap-1.5 sm:gap-2 
+                      aspect-[4/3] lg:aspect-[16/10]
+                      grid-cols-2 grid-rows-[2fr_1.5fr_1.5fr]" style="animation: bb-collage-in 700ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;">
+
+          <!-- 1. Main Hero Image -->
+          <figure class="bb-collage-tile relative overflow-hidden rounded-xl border border-gray-200 bg-gray-50 shadow-sm col-span-2 row-span-1" style="--tile-i: 0;">
+            <img src="<%= imgs[0].src %>" alt="<%= imgs[0].alt || '' %>" class="h-full w-full object-cover transition duration-500 hover:scale-105" loading="eager">
+          </figure>
+
+          <!-- 2. Left Tall Image -->
+          <% if (collageCount >= 2) { %>
+          <figure class="bb-collage-tile relative overflow-hidden rounded-xl border border-gray-200 bg-gray-50 shadow-sm 
+                             col-start-1 row-start-2 row-span-2" style="--tile-i: 1;">
+            <img src="<%= imgs[1].src %>" alt="<%= imgs[1].alt || '' %>" class="h-full w-full object-cover transition duration-500 hover:scale-105" loading="lazy">
+          </figure>
+          <% } %>
+
+          <!-- 3. Right Top Image -->
+          <% if (collageCount >= 3) { %>
+          <figure class="bb-collage-tile relative overflow-hidden rounded-xl border border-gray-200 bg-gray-50 shadow-sm 
+                             col-start-2 row-start-2 <%= collageCount === 3 ? 'row-span-2' : '' %>" style="--tile-i: 2;">
+            <img src="<%= imgs[2].src %>" alt="<%= imgs[2].alt || '' %>" class="h-full w-full object-cover transition duration-500 hover:scale-105" loading="lazy">
+          </figure>
+          <% } %>
+
+          <!-- 4. Right Bottom Image -->
+          <% if (collageCount >= 4) { %>
+          <figure class="bb-collage-tile relative overflow-hidden rounded-xl border border-gray-200 bg-gray-50 shadow-sm 
+                             col-start-2 row-start-3" style="--tile-i: 3;">
+            <img src="<%= imgs[3].src %>" alt="<%= imgs[3].alt || '' %>" class="h-full w-full object-cover transition duration-500 hover:scale-105" loading="lazy">
+          </figure>
+          <% } %>
+
+        </div>
+      </div>
+      <% } %>
+
+    </div>
+  </div>
+
+  <% if (variant !== 'sidebar') { %>
+  <div class="relative mt-4 overflow-hidden border-t border-gray-200 bg-white/60 backdrop-blur-sm py-2.5">
+    <div class="bb-marquee flex whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-500">
+      <% for (let r = 0; r < 2; r++) { %>
+      <% ticker.forEach(item => { %>
+      <span class="mx-6 inline-flex items-center gap-2">
+        <%- item %>
+        <span class="text-red-300">•</span>
+      </span>
+      <% }) %>
+      <% } %>
+    </div>
+  </div>
+  <% } %>
+
+  <span class="bb-fade-1 inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-sm absolute top-2 left-2 md:top-5 md:left-6 z-[100]" style="background-color: var(--color-brand, #ED1B24);">
+    <span class="h-1.5 w-1.5 rounded-full bg-white" style="animation: bb-pulse 2s ease-in-out infinite;"></span>
+    <%= eyebrow %>
+  </span>
+
+</div>
+
+<style>
+  @keyframes bb-gradient {
+
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes bb-float-a {
+
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+      transform: translate(-12px, 16px) scale(1.06);
+    }
+  }
+
+  @keyframes bb-float-b {
+
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+      transform: translate(14px, -12px) scale(1.04);
+    }
+  }
+
+  @keyframes bb-shimmer {
+    0% {
+      transform: translateX(-120%);
+      opacity: 0;
+    }
+
+    15% {
+      opacity: 1;
+    }
+
+    50% {
+      transform: translateX(120%);
+      opacity: 0;
+    }
+
+    100% {
+      transform: translateX(120%);
+      opacity: 0;
+    }
+  }
+
+  @keyframes bb-pulse {
+
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: .5;
+      transform: scale(1.3);
+    }
+  }
+
+  @keyframes bb-ping {
+
+    75%,
+    100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+
+  @keyframes bb-bounce {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    30% {
+      transform: translateY(-4px);
+    }
+
+    60% {
+      transform: translateY(-2px);
+    }
+  }
+
+  @keyframes bb-marquee {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes bb-float-mascot {
+
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+      transform: translateY(-6px) rotate(1deg);
+    }
+  }
+
+  @keyframes bb-collage-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .bb-collage .bb-collage-tile {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+    transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) calc(200ms + var(--tile-i) * 70ms),
+      transform 500ms cubic-bezier(0.22, 1, 0.36, 1) calc(200ms + var(--tile-i) * 70ms);
+  }
+
+  .brand-banner.bb-in .bb-collage .bb-collage-tile {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .bb-marquee {
+    animation: bb-marquee 28s linear infinite;
+  }
+
+  .bb-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .brand-banner.bb-in .bb-word {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: calc(150ms + var(--i) * 80ms);
+  }
+
+  .bb-cta:hover .bb-bag {
+    animation: bb-bounce 0.6s ease-in-out;
+  }
+
+  .bb-price-tag {
+    opacity: 0;
+    transform: rotate(3deg) scale(0.8) translateY(-8px);
+    transition: opacity 400ms, transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .brand-banner.bb-in .bb-price-tag {
+    opacity: 1;
+    transform: rotate(3deg) scale(1) translateY(0);
+    transition-delay: 500ms;
+  }
+
+  .bb-slogan {
+    position: relative;
+  }
+
+  .bb-slogan::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 2px;
+    width: 0;
+    background: var(--color-brand, #ED1B24);
+    opacity: 0.3;
+    border-radius: 2px;
+    transition: width 900ms cubic-bezier(0.22, 1, 0.36, 1) 600ms;
+  }
+
+  .brand-banner.bb-in .bb-slogan::after {
+    width: 100%;
+  }
+
+  .bb-slogan.flex::after {
+    display: none;
+  }
+
+  .bb-fade-1,
+  .bb-fade-2,
+  .bb-fade-3,
+  .bb-reveal>* {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .brand-banner.bb-in .bb-fade-1,
+  .brand-banner.bb-in .bb-reveal>*:nth-child(1) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 80ms;
+  }
+
+  .brand-banner.bb-in .bb-fade-2,
+  .brand-banner.bb-in .bb-reveal>*:nth-child(2) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 200ms;
+  }
+
+  .brand-banner.bb-in .bb-fade-3,
+  .brand-banner.bb-in .bb-reveal>*:nth-child(3) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 320ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .brand-banner,
+    .brand-banner *,
+    .brand-banner *::before,
+    .brand-banner *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .bb-fade-1,
+    .bb-fade-2,
+    .bb-fade-3,
+    .bb-reveal>*,
+    .bb-word,
+    .bb-price-tag,
+    .bb-collage-tile {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    .brand-banner .bb-slogan::after {
+      display: none;
+    }
+
+    .bb-marquee {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    const el = document.getElementById('<%= uid %>');
+    if (!el) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.classList.add('bb-in');
+      return;
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          el.classList.add('bb-in');
+          io.disconnect();
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    io.observe(el);
+  })();
+</script>
