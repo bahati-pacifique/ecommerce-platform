@@ -834,6 +834,121 @@ class MainModel {
 
         return rows;
     }
+
+    /**
+     * Returns up to 5 random product images for the landing-page collage.
+     * Prioritizes Gaming, Laptop, and Smartphone products.
+     */
+    static async getLandingCollageImages() {
+        const query = `
+        WITH eligible_products AS (
+            SELECT DISTINCT
+                p.id AS product_id,
+                p.title AS product_title,
+                c.id AS category_id,
+                c.title AS category_title,
+                f.title AS family_title,
+
+                CASE
+                    WHEN CONCAT_WS(
+                        ' ',
+                        p.title,
+                        f.title,
+                        c.title
+                    ) ~* '(gaming|laptop|smartphone|printer|tools)'
+                    THEN 0
+                    ELSE 1
+                END AS priority
+
+            FROM products p
+
+            JOIN families f
+                ON f.id = p.family_id
+
+            JOIN categories c
+                ON c.id = f.category_id
+
+            JOIN listings l
+                ON l.product_id = p.id
+               AND l.status = 'active'
+
+            JOIN listing_variants lv
+                ON lv.listing_id = l.id
+               AND lv.status = 'active'
+
+            WHERE p.status = 'active'
+        ),
+
+        product_images AS (
+            SELECT
+                ep.product_id,
+                ep.product_title,
+                ep.category_id,
+                ep.category_title,
+                ep.priority,
+
+                media.storage_key,
+                media.width,
+                media.height,
+                media.is_primary,
+                media.display_order
+
+            FROM eligible_products ep
+
+            JOIN LATERAL (
+                SELECT
+                    m.storage_key,
+                    m.width,
+                    m.height,
+                    m.is_primary,
+                    m.display_order
+
+                FROM listings l
+
+                JOIN listing_variants lv
+                    ON lv.listing_id = l.id
+
+                JOIN listing_variants_media m
+                    ON m.listing_variant_id = lv.id
+
+                WHERE
+                    l.product_id = ep.product_id
+                    AND l.status = 'active'
+                    AND lv.status = 'active'
+                    AND m.media_type = 'image'
+
+                ORDER BY
+                    m.is_primary DESC,
+                    m.display_order ASC,
+                    m.created_at DESC,
+                    m.id ASC
+
+                LIMIT 1
+            ) media ON TRUE
+        )
+
+        SELECT
+            product_id,
+            product_title,
+            category_id,
+            category_title,
+            storage_key,
+            width,
+            height
+
+        FROM product_images
+
+        ORDER BY
+            priority ASC,
+            RANDOM()
+
+        LIMIT 5;
+    `;
+
+        const { rows } = await db.query(query);
+
+        return rows;
+    }
 }
 
 module.exports = MainModel;

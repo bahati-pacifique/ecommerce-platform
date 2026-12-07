@@ -112,6 +112,15 @@ class MainService {
         }
     }
 
+    static async getLandingCollageImages() {
+        try {
+            return await MainModel.getLandingCollageImages();
+        } catch (error) {
+            console.error('[getLandingCollageImages]', error);
+            return [];
+        }
+    }
+
 }
 
 module.exports = MainService;

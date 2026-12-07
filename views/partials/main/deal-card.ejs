@@ -48,14 +48,14 @@
     <% } %>
 
     <div class="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-      <span class="text-lg font-bold text-gray-900"><%= listing.currency_symbol %><%= fmt(price) %></span>
+      <span class="text-lg font-bold text-gray-900"><%= listing.currency_code %> <%= fmt(price) %></span>
       <% if (onSale) { %>
-        <span class="text-xs text-gray-400 line-through"><%= listing.currency_symbol %><%= fmt(regular) %></span>
+        <span class="text-xs text-gray-400 line-through"><%= listing.currency_code %> <%= fmt(regular) %></span>
       <% } %>
     </div>
 
     <% if (onSale) { %>
-      <p class="mt-0.5 text-[11px] font-semibold text-emerald-600">You save <%= listing.currency_symbol %><%= fmt(regular - price) %></p>
+      <p class="mt-0.5 text-[11px] font-semibold text-emerald-600">You save <%= listing.currency_code %> <%= fmt(regular - price) %></p>
     <% } %>
 
     <% if (end && promoActive) { %>

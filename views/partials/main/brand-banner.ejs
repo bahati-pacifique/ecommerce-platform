@@ -2,14 +2,14 @@
   const {
     variant        = 'default',
     brandLogoSrc   = '/images/logos/cococe.png', 
-    slogan         = 'Shop here & leave satisfied',
-    subtext        = 'Discover laptops, phones, accessories, printers & more — all in one trusted marketplace.',
+    slogan         = 'Shop here, Leave satisfied',
+    subtext        = 'Discover laptops, phones, accessories, printers & more from different stores on different prices — all in one trusted marketplace<br><br><div class="flex items-center gap-1"><span class="text-transparent font-extrabold text-2xl tracking-wide [-webkit-text-stroke:1px_#ED1B24]">COCOCE</span>—<span class="font-bold text-base tracking-wide text-transparent [-webkit-text-stroke:1px_#424242]">Your Wish is Our Priority</span></div>',
     ctaLabel       = 'Start shopping',
     ctaHref        = '/shopping',
     secondaryLabel = null,
     secondaryHref  = null,
     eyebrow        = 'Your Marketplace',
-    productImages  = [],     
+    collageImages  = [],   
     priceTag       = null,
     liveCount      = null,
     tickerItems    = null,
@@ -34,8 +34,18 @@
   ];
   const ticker = tickerItems || defaultTicker;
 
-  const imgs = (productImages || [])
-    .map(x => typeof x === 'string' ? { src: x, alt: '' } : x)
+  const imgs = (collageImages || [])
+    .map(x => {
+      if (x && typeof x['storage_key'] === 'string') {
+        return { 
+          src: x['storage_key'], 
+          alt: x['product_title'] || '',
+          width: x['width'] || null,
+          height: x['height'] || null
+        };
+      }
+      return null;
+    })
     .filter(x => x && x.src)
     .slice(0, 5);
 
@@ -46,9 +56,9 @@
 <div id="<%= uid %>" class="brand-banner group relative overflow-hidden border border-gray-200 bg-white shadow-sm transition-all duration-500 ease-out" style="
        background-color: #fafbfc;
        background-image: 
-         radial-gradient(circle at 100% 0%, rgba(237, 27, 36, 0.03) 0%, transparent 40%),
-         radial-gradient(circle at 0% 100%, rgba(237, 27, 36, 0.02) 0%, transparent 40%),
-         url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ED1B24\' fill-opacity=\'0.025\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+         radial-gradient(circle at 100% 0%, rgba(237, 27, 36, 0.06) 0%, transparent 45%),
+         radial-gradient(circle at 0% 100%, rgba(237, 27, 36, 0.04) 0%, transparent 45%),
+         url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ED1B24\' fill-opacity=\'0.06\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
      ">
 
   <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
@@ -68,22 +78,25 @@
   <% } %>
 
   <div class="relative <%= sizeClass %>">
-    <div class="<%= showCollage ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-8' : '' %>">
+    <div class="<%= showCollage ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-center lg:gap-10' : '' %>">
 
       <div>
-
         <% if (variant === 'sidebar') { %>
         <div class="flex flex-col items-start gap-3 bb-reveal">
-          <img src="<%= mascotSrc %>" alt="COCOCE Mascot" width="150" height="38" class="mb-1 h-8 w-auto" style="animation: bb-float-mascot 4s ease-in-out infinite;">
-          <div class="bb-fade-2">
-            <img src="<%= brandLogoSrc %>" alt="COCOCE Logo" class="h-16 w-auto mb-1 object-contain">
-            <p class="bb-slogan mt-1 text-sm font-semibold text-gray-600"><%= slogan %></p>
+          
+          <span class="bb-fade-1 inline-flex items-center gap-1.5 rounded-full bg-white border border-gray-200 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-gray-800 shadow-sm">
+            <span class="h-1.5 w-1.5 rounded-full bg-red-600" style="animation: bb-pulse 2s ease-in-out infinite;"></span>
+            <%= eyebrow %>
+          </span>
+
+          <div class="bb-fade-2 mt-1">
+            <p class="bb-slogan text-xl font-extrabold text-gray-900 leading-tight"><%= slogan %></p>
             <% if (subtext) { %>
-            <p class="mt-2 text-xs leading-relaxed text-gray-500"><%= subtext %></p>
+            <p class="mt-2 text-xs leading-relaxed text-gray-500"><%- subtext %></p>
             <% } %>
           </div>
 
-          <a href="<%= ctaHref %>" class="bb-cta group/btn bb-fade-3 inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg text-white px-4 text-xs font-bold shadow-sm transition hover:-translate-y-0.5 hover:shadow-md mt-1" style="background-color: var(--color-brand, #ED1B24);">
+          <a href="<%= ctaHref %>" class="bb-cta group/btn bb-fade-3 inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg text-white px-4 text-xs font-bold shadow-sm transition hover:-translate-y-0.5 hover:shadow-md mt-2" style="background-color: var(--color-brand, #ED1B24);">
             <svg class="bb-bag h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7zM9 7V5a3 3 0 016 0v2" />
             </svg>
@@ -93,15 +106,13 @@
 
         <% } else if (variant === 'compact') { %>
         <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-
-          <div class="flex items-center gap-4 bb-fade-1">
-            <img src="<%= mascotSrc %>" alt="COCOCE Mascot" width="140" height="36" class="h-8 w-auto">
-            <div>
-              <div class="mt-0.5 flex items-center gap-2">
-                <img src="<%= brandLogoSrc %>" alt="COCOCE Logo" class="h-10 w-auto object-contain">
-                <span class="bb-slogan font-semibold text-gray-600 text-lg">— <%= slogan %></span>
-              </div>
-            </div>
+          <div class="flex flex-col items-start bb-fade-1">
+            <!-- Marketing Label for Compact -->
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white border border-gray-200 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-gray-800 shadow-sm mb-1">
+              <span class="h-1.5 w-1.5 rounded-full bg-red-600"></span>
+              <%= eyebrow %>
+            </span>
+            <p class="bb-slogan text-xl font-extrabold text-gray-900"><%= slogan %></p>
           </div>
           <a href="<%= ctaHref %>" class="bb-cta group/btn bb-fade-2 inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg text-white px-5 text-xs font-bold shadow-sm transition hover:-translate-y-0.5 hover:shadow-md" style="background-color: var(--color-brand, #ED1B24);">
             <svg class="bb-bag h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -112,25 +123,33 @@
         </div>
 
         <% } else { %>
-        <div class="max-w-xl flex flex-col items-start">
-          <div class="bb-fade-1 mb-3 flex flex-wrap items-center gap-4 sm:gap-5">
-            <img src="<%= mascotSrc %>" alt="COCOCE Mascot" width="220" height="55" class="h-10 w-auto sm:h-12 object-contain drop-shadow-sm" style="animation: bb-float-mascot 4s ease-in-out infinite;">
-            <div class="h-8 w-px bg-gray-300 hidden sm:block"></div>
-            <img src="<%= brandLogoSrc %>" alt="COCOCE Logo" class="h-16 sm:h-18 w-auto object-contain">
+        
+        <div class="max-w-md flex flex-col items-start">
+
+          <div class="bb-fade-1 mb-4 inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-4 py-1.5 shadow-sm">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" style="animation: bb-ping 2s cubic-bezier(0,0,0.2,1) infinite;"></span>
+              <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-red-600"></span>
+            </span>
+            <span class="text-xs font-bold uppercase tracking-widest text-red-700"><%= eyebrow %></span>
           </div>
 
-          <p class="bb-slogan bb-fade-2 mt-3 flex flex-wrap gap-x-1.5 text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl lg:text-4xl">
-            <% slogan.split(' ').forEach((word, i) => { %>
-            <span class="bb-word" style="--i: <%= i %>;"><%= word %></span>
+          <p class="bb-slogan bb-fade-2 mt-1 flex flex-wrap gap-x-2 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl leading-[1.1]">
+            <% slogan.split(' ').forEach((word, i) => { 
+              let tColor = '';
+              // If you still want the outlined text effect on alternating words, keep this line. Otherwise, remove it.
+              if (i % 2 === 0) tColor = 'text-transparent [-webkit-text-stroke:2px_#ED1B24]';
+            %>
+            <span class="bb-word <%=tColor%>" style="--i: <%= i %>;"><%= word %></span>
             <% }) %>
           </p>
 
           <% if (subtext) { %>
-          <p class="bb-fade-2 mt-2 text-sm leading-5 text-gray-500"><%= subtext %></p>
+          <p class="bb-fade-2 mt-4 text-base leading-relaxed text-gray-600"><%- subtext %></p>
           <% } %>
 
-          <div class="bb-fade-3 mt-5 flex flex-wrap items-center gap-3">
-            <a href="<%= ctaHref %>" class="bb-cta group/btn inline-flex min-h-10 items-center justify-center gap-2 rounded-lg text-white px-5 text-sm font-bold shadow-md transition hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0" style="background-color: var(--color-brand, #ED1B24);">
+          <div class="bb-fade-3 mt-6 flex flex-wrap items-center gap-3">
+            <a href="<%= ctaHref %>" class="bb-cta group/btn inline-flex min-h-11 items-center justify-center gap-2 rounded-xl text-white px-6 text-sm font-bold shadow-md transition hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0" style="background-color: var(--color-brand, #ED1B24);">
               <svg class="bb-bag h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7zM9 7V5a3 3 0 016 0v2" />
               </svg>
@@ -141,17 +160,17 @@
             </a>
 
             <% if (secondaryLabel && secondaryHref) { %>
-            <a href="<%= secondaryHref %>" class="inline-flex min-h-10 items-center justify-center rounded-lg border border-gray-300 bg-white px-4 text-sm font-bold text-gray-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-gray-50">
+            <a href="<%= secondaryHref %>" class="inline-flex min-h-11 items-center justify-center rounded-xl border border-gray-300 bg-white px-5 text-sm font-bold text-gray-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-gray-50">
               <%= secondaryLabel %>
             </a>
             <% } %>
           </div>
 
           <% if (liveCount) { %>
-          <div class="bb-fade-3 mt-4 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-[11px] font-semibold text-gray-600 shadow-sm">
-            <span class="relative flex h-1.5 w-1.5">
+          <div class="bb-fade-3 mt-5 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-gray-600 shadow-sm">
+            <span class="relative flex h-2 w-2">
               <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" style="animation: bb-ping 2s cubic-bezier(0,0,0.2,1) infinite;"></span>
-              <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
             </span>
             <%= liveCount %> shoppers browsing now
           </div>
@@ -162,36 +181,45 @@
 
       <% if (showCollage) { %>
       <div class="bb-collage-wrap mt-6 w-full lg:mt-0 flex justify-center lg:justify-end">
-        <div class="bb-collage grid w-full max-w-[520px] gap-1.5 sm:gap-2 
-                      aspect-[4/3] lg:aspect-[16/10]
+        <div class="bb-collage grid w-full max-w-[680px] gap-2 sm:gap-2.5 
+                      aspect-[4/3] lg:aspect-[16/12]
                       grid-cols-2 grid-rows-[2fr_1.5fr_1.5fr]" style="animation: bb-collage-in 700ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;">
 
           <!-- 1. Main Hero Image -->
-          <figure class="bb-collage-tile relative overflow-hidden rounded-xl border border-gray-200 bg-gray-50 shadow-sm col-span-2 row-span-1" style="--tile-i: 0;">
-            <img src="<%= imgs[0].src %>" alt="<%= imgs[0].alt || '' %>" class="h-full w-full object-cover transition duration-500 hover:scale-105" loading="eager">
+          <figure class="bb-collage-tile relative overflow-hidden rounded-xl border border-gray-200 bg-gray-100 shadow-sm group/tile col-span-2 row-span-1" style="--tile-i: 0;">
+            <img src="https://cdn.cococe.rw/<%= imgs[0].src %>" alt="<%= imgs[0].alt %>" class="h-full w-full object-cover object-top transition duration-500 group-hover/tile:scale-105" loading="eager">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover/tile:opacity-100 flex items-end p-3">
+              <span class="text-white text-sm font-bold line-clamp-1"><%= imgs[0].alt %></span>
+            </div>
           </figure>
 
           <!-- 2. Left Tall Image -->
           <% if (collageCount >= 2) { %>
-          <figure class="bb-collage-tile relative overflow-hidden rounded-xl border border-gray-200 bg-gray-50 shadow-sm 
-                             col-start-1 row-start-2 row-span-2" style="--tile-i: 1;">
-            <img src="<%= imgs[1].src %>" alt="<%= imgs[1].alt || '' %>" class="h-full w-full object-cover transition duration-500 hover:scale-105" loading="lazy">
+          <figure class="bb-collage-tile relative overflow-hidden rounded-xl border border-gray-200 bg-gray-100 shadow-sm group/tile col-start-1 row-start-2 row-span-2" style="--tile-i: 1;">
+            <img src="https://cdn.cococe.rw/<%= imgs[1].src %>" alt="<%= imgs[1].alt %>" class="h-full w-full object-cover object-center transition duration-500 group-hover/tile:scale-105" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover/tile:opacity-100 flex items-end p-3">
+              <span class="text-white text-xs font-bold line-clamp-1"><%= imgs[1].alt %></span>
+            </div>
           </figure>
           <% } %>
 
           <!-- 3. Right Top Image -->
           <% if (collageCount >= 3) { %>
-          <figure class="bb-collage-tile relative overflow-hidden rounded-xl border border-gray-200 bg-gray-50 shadow-sm 
-                             col-start-2 row-start-2 <%= collageCount === 3 ? 'row-span-2' : '' %>" style="--tile-i: 2;">
-            <img src="<%= imgs[2].src %>" alt="<%= imgs[2].alt || '' %>" class="h-full w-full object-cover transition duration-500 hover:scale-105" loading="lazy">
+          <figure class="bb-collage-tile relative overflow-hidden rounded-xl border border-gray-200 bg-gray-100 shadow-sm group/tile col-start-2 row-start-2 <%= collageCount === 3 ? 'row-span-2' : '' %>" style="--tile-i: 2;">
+            <img src="https://cdn.cococe.rw/<%= imgs[2].src %>" alt="<%= imgs[2].alt %>" class="h-full w-full object-cover object-center transition duration-500 group-hover/tile:scale-105" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover/tile:opacity-100 flex items-end p-3">
+              <span class="text-white text-xs font-bold line-clamp-1"><%= imgs[2].alt %></span>
+            </div>
           </figure>
           <% } %>
 
           <!-- 4. Right Bottom Image -->
           <% if (collageCount >= 4) { %>
-          <figure class="bb-collage-tile relative overflow-hidden rounded-xl border border-gray-200 bg-gray-50 shadow-sm 
-                             col-start-2 row-start-3" style="--tile-i: 3;">
-            <img src="<%= imgs[3].src %>" alt="<%= imgs[3].alt || '' %>" class="h-full w-full object-cover transition duration-500 hover:scale-105" loading="lazy">
+          <figure class="bb-collage-tile relative overflow-hidden rounded-xl border border-gray-200 bg-gray-100 shadow-sm group/tile col-start-2 row-start-3" style="--tile-i: 3;">
+            <img src="https://cdn.cococe.rw/<%= imgs[3].src %>" alt="<%= imgs[3].alt %>" class="h-full w-full object-cover object-center transition duration-500 group-hover/tile:scale-105" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover/tile:opacity-100 flex items-end p-3">
+              <span class="text-white text-xs font-bold line-clamp-1"><%= imgs[3].alt %></span>
+            </div>
           </figure>
           <% } %>
 
@@ -216,11 +244,6 @@
     </div>
   </div>
   <% } %>
-
-  <span class="bb-fade-1 inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-sm absolute top-2 left-2 md:top-5 md:left-6 z-[100]" style="background-color: var(--color-brand, #ED1B24);">
-    <span class="h-1.5 w-1.5 rounded-full bg-white" style="animation: bb-pulse 2s ease-in-out infinite;"></span>
-    <%= eyebrow %>
-  </span>
 
 </div>
 
@@ -331,18 +354,6 @@
     }
   }
 
-  @keyframes bb-float-mascot {
-
-    0%,
-    100% {
-      transform: translateY(0) rotate(0deg);
-    }
-
-    50% {
-      transform: translateY(-6px) rotate(1deg);
-    }
-  }
-
   @keyframes bb-collage-in {
     from {
       opacity: 0;
@@ -355,6 +366,7 @@
     }
   }
 
+  /* ── Animations ─────────────────────────────────── */
   .bb-collage .bb-collage-tile {
     opacity: 0;
     transform: translateY(14px) scale(0.96);
