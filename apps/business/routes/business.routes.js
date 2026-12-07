@@ -79,6 +79,7 @@ router.get('/applications/:identifier', businessController.renderApplicationRevi
 router.get('/applications/', businessController.renderApplicationReview);
 
 router.get('/cataloging/product', business, businessController.renderProductCataloging);
+router.get('/catalog/product/:productId/add-variant', business, businessController.renderProductAddVariant);
 router.post('/cataloging/product', business, businessController.insertProductCatalog);
 
 router.get('/products/catalog/', business, businessController.renderProductCatalog);

@@ -1832,6 +1832,11 @@ async function renderProductCataloging(req, res) {
     return res.render('product-cataloging', { layout: false, user, protocal, domainName });
 }
 
+async function renderProductAddVariant(req, res) {
+    const user = req.user;
+    return res.render('add-product-variant', { layout: false, user, protocal, domainName });
+}
+
 async function renderProductCatalog(req, res) {
     const user = req.user;
     return res.render('product-catalog', { layout: false, user, protocal, domainName, type: 'vendor' });
@@ -2852,6 +2857,7 @@ module.exports = {
     getVendorOverviewData,
 
     renderProductCataloging,
+    renderProductAddVariant,
     renderProductCatalog,
 
     renderListingcataloging,

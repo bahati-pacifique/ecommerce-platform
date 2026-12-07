@@ -257,7 +257,7 @@ const Wizard = {
       case 'product':
         return p.title ? 'Fill in all required fields marked *' : 'All fields marked * are required';
       case 'media':
-        return `${State.media.length} of 10 images`;
+        return `${State.media.length} of 35 images`;
       case 'variants':
         return State.variants.length ?
           `${State.variants.length} variant${State.variants.length === 1 ? '' : 's'}` :
@@ -848,7 +848,7 @@ const Wizard = {
 
   async handleFiles(fileList) {
     const files = Array.from(fileList || []);
-    const remaining = 10 - State.media.length;
+    const remaining = 35 - State.media.length;
 
     if (remaining <= 0) {
       Toast.show('warning', 'You have reached the 10-image limit.');
@@ -1968,7 +1968,7 @@ const Wizard = {
       Toast.show('error', 'At least one image is required.');
       return false;
     }
-    if (State.media.length > 10) {
+    if (State.media.length > 35) {
       this.setFieldError('media', 'Maximum 10 images.');
       return false;
     }
