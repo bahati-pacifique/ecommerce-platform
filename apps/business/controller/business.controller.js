@@ -2022,10 +2022,6 @@ async function insertProductCatalog(req, res) {
         }
 
 
-        // --------------------------------------------------
-        // MEDIA
-        // --------------------------------------------------
-
         if (!media.length) {
 
             errors.push(
@@ -2034,10 +2030,10 @@ async function insertProductCatalog(req, res) {
         }
 
 
-        if (media.length > 10) {
+        if (media.length > 35) {
 
             errors.push(
-                'A maximum of 10 images is allowed'
+                'A maximum of 35 images is allowed'
             );
         }
 
