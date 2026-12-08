@@ -4585,8 +4585,14 @@
   .\[-webkit-text-stroke\:1px_\#000\] {
     -webkit-text-stroke: 1px #000;
   }
+  .\[-webkit-text-stroke\:1px_\#0000\] {
+    -webkit-text-stroke: 1px #0000;
+  }
   .\[-webkit-text-stroke\:1px_\#000000\] {
     -webkit-text-stroke: 1px #000000;
+  }
+  .\[-webkit-text-stroke\:1px_\#4\] {
+    -webkit-text-stroke: 1px #4;
   }
   .\[-webkit-text-stroke\:1px_\#424242\] {
     -webkit-text-stroke: 1px #424242;
