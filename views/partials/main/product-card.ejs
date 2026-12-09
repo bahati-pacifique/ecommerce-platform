@@ -62,7 +62,7 @@ const cardBtnTxt = (arr) => arr[Math.floor(Math.random() * arr.length)];
     <% } %>
   </div>
 
-  <a href="/l?l=<%= listing.listing_id %>" class="mt-3 w-full rounded-lg bg-brand px-2 md:px-3 py-2 text-xs font-bold text-white transition hover:bg-brand-dark sm:text-sm flex items-center gap-1 justify-center" data-id="<%= listing.listing_id %>">
+  <a href="/l?l=<%= listing.listing_id %>&t=<%= listing.listing_title %>" class="mt-3 w-full rounded-lg bg-brand px-2 md:px-3 py-2 text-xs font-bold text-white transition hover:bg-brand-dark sm:text-sm flex items-center gap-1 justify-center" data-id="<%= listing.listing_id %>">
     <%= cardBtnTxt(listingCheckBtnTxts)%>
   </a>
   </div>

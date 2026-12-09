@@ -1,3 +1,18 @@
+<%- include('./promo-full-banner', {
+  promo: {
+    title: 'Christmas Sale',
+    subtitle: 'Sale Ends: Dec 14, 09:59 (GMT+2)',
+    text: 'Discover amazing deals on electronics, laptops, and accessories before they are gone.',
+    link: '/shopping/promotions/christmas'
+  },
+  products: [
+    { title: 'Smart Watch', price: 11247, image: 'listings/images/...' },
+    { title: 'Drive Gear', price: 10845, image: 'listings/images/...' },
+    { title: 'Moto Helmet', price: 6422, image: 'listings/images/...' },
+    { title: 'Gaming Headset', price: 25000, image: 'listings/images/...' }
+  ]
+}) %>
+
 <%- include('hero', { slides: heroProducts }) %>
 
 <%- include('./recommendations', { recommendations }) %>
@@ -133,7 +148,7 @@
                               : 'https://cdn.cococe.rw/' + l.product_image.replace(/^\//, ''))
                           : null;
      const href = '/l?l=' + encodeURIComponent(l.listing_id)
-                              + '&v=' + encodeURIComponent(l.listing_variant_id);
+                              + '&v=' + encodeURIComponent(l.listing_variant_id)+'&t=encodeURIComponent(l.title)';
      const fmt = n => Number(n).toLocaleString('en-RW');
 %>
 <section id="market-sale" class="bg-gradient-to-b from-amber-50 via-white to-rose-50">
@@ -206,7 +221,7 @@
 
 
           <div class="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h2 class="text-sm font-black leading-tight tracking-tight text-white sm:text-xl lg:text-2xl">
+            <h2 class="text-sm font-black leading-tight tracking-tight text-white sm:text-sm lg:text-xl">
               ONLY AT
             </h2>
             <span class="text-4xl font-black text-white sm:text-5xl drop-shadow-lg">

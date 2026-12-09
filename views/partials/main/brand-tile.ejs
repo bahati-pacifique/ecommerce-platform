@@ -3,14 +3,14 @@
   <span class="pointer-events-none absolute inset-x-0 -top-16 h-32 bg-gradient-to-b from-brand/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
 
   <% if (brand.product_count > 0) { %>
-  <span class="absolute right-2.5 top-2.5 z-10 inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600 transition group-hover:bg-brand/10 group-hover:text-brand">
+  <span class="absolute right-2.5 top-2.5 z-10 inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600 transition group-hover:bg-brand/10 group-hover:text-brand invisible">
     <%= brand.product_count %>
     <span class="font-medium text-slate-400 group-hover:text-brand/70 flex items-center gap-1">
       <%= brand.product_count === 1 ? 'item' : 'items+' %>
     </span>
   </span>
   <% } else { %>
-  <span class="absolute right-2.5 top-2.5 z-10 inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">
+  <span class="absolute right-2.5 top-2.5 z-10 inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-400 invisible">
     Soon
   </span>
   <% } %>
