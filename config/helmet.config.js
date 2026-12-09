@@ -115,7 +115,14 @@ module.exports = {
                 "https://unpkg.com",
                 "https://fonts.googleapis.com",
                 "https://cdn.lineicons.com",
-                "https://cdn.quilljs.com"
+                "https://cdn.quilljs.com",
+                "https://jsdelivr.net",
+                "https://cloudflare.com",
+                "https://unpkg.com",
+                "https://fonts.googleapis.com",
+                "https://lineicons.com",
+                "https://quilljs.com",
+                "https://googleapis.com",
             ],
 
             "font-src": [
@@ -159,7 +166,7 @@ module.exports = {
             ],
 
             "form-action": [
-                "'self'", 
+                "'self'",
                 domain
             ],
         }

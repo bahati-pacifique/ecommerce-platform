@@ -19,7 +19,9 @@ const allowedOrigins = [
     `http://admin.localhost.com:${port}`,
     `http://auth.localhost.com:${port}`,
     `http://business.localhost.com:${port}`,
-    `http://api.localhost.com:${port}`
+    `http://api.localhost.com:${port}`,
+
+    `https://cdn.quilljs.com`
 ];
 
 module.exports = {
