@@ -121,6 +121,15 @@ class MainService {
         }
     }
 
+    static async getListing(listingId) {
+        try {
+            return await MainModel.getListingById(listingId);
+        } catch (error) {
+            console.error('[getListing]', error);
+            return null;
+        }
+    }
+
 }
 
 module.exports = MainService;

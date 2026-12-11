@@ -1,16 +1,14 @@
 <script>
   window.__LISTING__ = {
-    storeId: "<%= locals.store?.id %>",
-    listingId: "<%= locals.listingId %>",
-    baseUrl: "<%= locals.baseUrl %>",
+    storeId: "<%= locals.listing.store_id %>",
+    listingId: "<%= locals.listing.id %>",
+    data: <%- JSON.stringify(locals.listing).replace(/</g, '\\u003c') %>,
   };
   window.__APP__ = {
     protocal: "<%= locals.protocal %>",
     domainName: "<%= locals.domainName %>",
   }
 </script>
-
-<%- include('./header', {sidebarToggerVisibility: 'hidden', mobileMenuButtonVisibility: 'hidden'}) %>
 
 <main class="bg-bg-soft">
   <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 sm:py-6 lg:px-8 lg:py-10">
@@ -30,9 +28,7 @@
       <div class="grid grid-cols-1 gap-3 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_420px]">
 
         <div class="rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200 sm:p-4">
-
           <div class="aspect-square w-full rounded-xl bg-slate-200"></div>
-
           <div class="mt-3 flex gap-2 overflow-hidden pb-2">
             <div class="h-16 w-16 shrink-0 rounded-lg bg-slate-200 sm:h-20 sm:w-20"></div>
             <div class="h-16 w-16 shrink-0 rounded-lg bg-slate-200 sm:h-20 sm:w-20"></div>
@@ -43,7 +39,6 @@
         </div>
 
         <div class="min-w-0">
-
           <div class="mb-3 flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
             <div class="h-6 w-8 rounded bg-slate-200"></div>
             <div class="h-3 w-16 rounded bg-slate-200"></div>
@@ -51,25 +46,14 @@
             <div class="h-3 w-20 rounded bg-slate-200"></div>
           </div>
 
-          <div class="mb-3 flex mt-3 gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2">
-            <div class="h-6 w-8 rounded bg-slate-200"></div>
-            <div class="flex flex-col gap-1 w-full">
-              <div class="h-3 w-full rounded bg-slate-200"></div>
-              <div class="h-3 w-full rounded-full bg-slate-200"></div>
-            </div>
-          </div>
-
           <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5">
             <div class="h-5 w-full rounded bg-slate-200 sm:h-6"></div>
             <div class="mt-2 h-5 w-3/4 rounded bg-slate-200 sm:h-6"></div>
-
             <div class="mt-3 flex items-baseline gap-2 sm:mt-4">
               <div class="h-8 w-32 rounded bg-slate-200 sm:h-9"></div>
               <div class="h-4 w-16 rounded bg-slate-200"></div>
             </div>
-
             <div class="mt-3 h-6 w-28 rounded-full bg-slate-200"></div>
-
             <div class="mt-5">
               <div class="h-3 w-24 rounded bg-slate-200"></div>
               <div class="mt-2 flex gap-2 overflow-hidden">
@@ -77,16 +61,14 @@
                 <div class="h-14 w-[170px] shrink-0 rounded-lg bg-slate-200 sm:w-auto sm:flex-1"></div>
               </div>
             </div>
-
             <div class="mt-5">
               <div class="h-3 w-16 rounded bg-slate-200"></div>
               <div class="mt-1 flex items-stretch gap-2">
                 <div class="h-11 w-[124px] rounded-lg bg-slate-200"></div>
                 <div class="h-11 flex-1 rounded-lg bg-slate-200"></div>
               </div>
-              <div class="mt-2 hidden h-11 w-full rounded-lg bg-slate-200 sm:block"></div>
+              <div class="mt-2 h-11 w-full rounded-lg bg-slate-200"></div>
             </div>
-
             <div class="mt-4 grid grid-cols-3 gap-2 border-t border-slate-100 pt-4 sm:mt-5">
               <div class="flex flex-col items-center gap-1">
                 <div class="h-5 w-5 rounded-full bg-slate-200"></div>
@@ -117,22 +99,18 @@
       </div>
 
       <div class="mt-3 grid grid-cols-1 gap-3 sm:mt-6 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-
         <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-6">
           <div class="h-5 w-32 rounded bg-slate-200"></div>
-
           <div class="mt-4 space-y-2">
             <div class="h-3 w-full rounded bg-slate-200"></div>
             <div class="h-3 w-full rounded bg-slate-200"></div>
             <div class="h-3 w-5/6 rounded bg-slate-200"></div>
             <div class="h-3 w-4/6 rounded bg-slate-200"></div>
           </div>
-
           <div class="mt-4 space-y-2">
             <div class="h-3 w-full rounded bg-slate-200"></div>
             <div class="h-3 w-3/4 rounded bg-slate-200"></div>
           </div>
-
           <div class="mt-6 space-y-3">
             <div class="flex items-start gap-2">
               <div class="h-3 w-3 shrink-0 rounded-full bg-slate-200"></div>
@@ -147,7 +125,6 @@
               <div class="h-3 w-4/6 rounded bg-slate-200"></div>
             </div>
           </div>
-
           <div class="mt-6 border-t border-slate-100 pt-6">
             <div class="h-3 w-32 rounded bg-slate-200"></div>
             <div class="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
@@ -161,7 +138,6 @@
 
         <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5">
           <div class="h-3 w-28 rounded bg-slate-200"></div>
-
           <div class="mt-3 divide-y divide-slate-100">
             <div class="flex justify-between gap-3 py-2">
               <div class="h-3 w-16 rounded bg-slate-200"></div>
@@ -198,7 +174,7 @@
       <p id="listingErrorMsg" class="mt-2 text-sm text-slate-500">Something went wrong.</p>
       <div class="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
         <button type="button" id="listingRetry" class="rounded-lg bg-brand px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-dark">
-          Try again
+          Reload page
         </button>
         <a href="/" class="rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
           Go home
@@ -258,8 +234,6 @@
             <span id="familyName" class="hidden truncate text-slate-500">—</span>
           </div>
 
-          <div id="listingAlert"></div>
-
           <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5">
             <h1 id="listingTitle" class="text-lg font-bold leading-tight text-slate-950 sm:text-2xl">
               —
@@ -270,7 +244,6 @@
               <span id="priceMain" class="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">—</span>
               <span id="priceOriginal" class="hidden text-sm text-slate-400 line-through"></span>
               <span id="saleBadge" class="hidden rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold text-white">SALE</span>
-
               <span class="text-brand p-1 hidden" id="counter"></span>
             </div>
 
@@ -289,31 +262,37 @@
               </div>
             </div>
 
+            <!-- CUSTOMER ACTIONS -->
             <div class="mt-5 flex flex-col gap-2">
-              <label for="statusSelect" class="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-500">Listing status</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Quantity</label>
               <div class="flex items-stretch gap-2">
-                <div class="flex h-11 items-center rounded-lg border border-slate-200 bg-white relative">
-                  <select name="status" id="statusSelect" class="px-2 cursor-pointer">
-                    <option value="">Select status</option>
-                    <option value="draft">Draft</option>
-                    <option value="not_available">Not Available</option>
-                    <option value="active">Available</option>
-                  </select>
-                  <button id="statusConfirmBtn" type="button" class="bg-[#2B97E3] hover:bg-[#2874A6] text-white rounded-lg min-h-10 w-full absolute top-[100%] z-[1000] transition disabled:cursor-not-allowed disabled:opacity-100 cursor-pointer hidden">
-                    Save
-                  </button>
+                <div class="flex h-11 items-stretch rounded-lg border border-slate-200 bg-white">
+                  <button type="button" data-qty="-" aria-label="Decrease quantity"
+                          class="w-10 rounded-l-lg text-lg font-bold text-slate-600 transition hover:bg-slate-50">−</button>
+                  <input id="qty" type="number" min="1" max="99" value="1" inputmode="numeric"
+                         class="w-14 border-x border-slate-200 text-center text-sm font-semibold focus:outline-none" />
+                  <button type="button" data-qty="+" aria-label="Increase quantity"
+                          class="w-10 rounded-r-lg text-lg font-bold text-slate-600 transition hover:bg-slate-50">+</button>
                 </div>
-                <a id="pricingLink" target="_blank" class="h-11 flex-1 rounded-lg bg-brand px-4 flex items-center justify-center text-sm font-bold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer">
-                  Manage prices
-                </a>
+                <button id="addToCartBtn" type="button"
+                        class="h-11 flex-1 rounded-lg bg-brand px-4 text-sm font-bold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50">
+                  Add to cart
+                </button>
               </div>
-              <a href="/stores/<%=locals.store?.id%>/dashboard/inventory" target="_blank" class="mt-2 h-11 px-4 py-3 w-full flex items-center justify-center gap-2 rounded-lg border-2 border-slate-900 bg-white text-sm font-bold text-slate-900 transition hover:bg-slate-900 hover:text-white disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer">
-                Inventory
-              </a>
+
+              <button id="buyNowBtn" type="button"
+                      class="h-11 w-full rounded-lg border-2 border-slate-900 bg-white text-sm font-bold text-slate-900 transition hover:bg-slate-900 hover:text-white disabled:cursor-not-allowed disabled:opacity-50">
+                Buy now
+              </button>
+
+              <button id="wishlistBtn" type="button"
+                      class="h-11 w-full rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 flex items-center justify-center gap-2">
+                <i data-lucide="heart"></i>
+                <span id="wishlistLabel">Add to wishlist</span>
+              </button>
             </div>
 
             <div class="mt-4 grid grid-cols-3 gap-1 border-t border-slate-100 pt-4 text-center text-[10px] font-medium text-slate-600 sm:mt-5">
-
               <div class="flex flex-col items-center gap-1">
                 <i data-lucide="star"></i>
                 <span id="storeRating"></span>
@@ -322,7 +301,10 @@
                 <i data-lucide="globe"></i>
                 <a id="storeSocialNetwork" class="text-[#1e90ff] hover:underline"></a>
               </div>
-
+              <div class="flex flex-col items-center gap-1">
+                <i data-lucide="shield-check"></i>
+                <span>Verified seller</span>
+              </div>
             </div>
           </div>
 
@@ -413,17 +395,6 @@
   </div>
 </div>
 
-<%- include('../partials/footer', 
-{
-  baseUrl: `/stores/${locals.store?.id}/dashboard`, 
-  navs: [
-  {link: `/stores/${locals.store?.id}/dashboard/listings`, title: 'Listings'}, 
-  {link: `/stores/${locals.store?.id}/dashboard/inventory`, title: 'Inventory'},
-  {link: `/dashboard`, title: 'Dashboard'},
-  ]
-}) %>
-
-
 <script type="application/ld+json" id="listingJsonLd">
   {
     "@context": "https://schema.org",
@@ -432,9 +403,818 @@
   }
 </script>
 
-<script>
-  const _LISTING_ID = "<%= locals.listingId %>";
-  const _STORE_ID = "<%= locals.store?.id %>";
+<script type="module">
+  (function () {
+    'use strict';
+
+    const cfg = window.__LISTING__ || {};
+    const { storeId, listingId, data: ssrData } = cfg;
+
+    const elLoading = document.getElementById('listingLoading');
+    const elContent = document.getElementById('listingContent');
+    const elError = document.getElementById('listingError');
+    const elErrorMsg = document.getElementById('listingErrorMsg');
+    const retryBtn = document.getElementById('listingRetry');
+
+    function showContent() {
+      elLoading.classList.add('hidden');
+      elError.classList.add('hidden');
+      elContent.classList.remove('hidden');
+      elContent.classList.add('opacity-0');
+      void elContent.offsetWidth;
+      elContent.classList.remove('opacity-0');
+      elContent.classList.add('opacity-100');
+    }
+
+    function showError(msg) {
+      elLoading.classList.add('hidden');
+      elContent.classList.add('hidden');
+      elError.classList.remove('hidden');
+      elErrorMsg.textContent = msg || 'Something went wrong.';
+    }
+
+    if (!storeId || !listingId || !ssrData || !ssrData.id) {
+      console.error('[listing-show] missing SSR data', cfg);
+      showError('Listing data is missing. Please reload the page.');
+      return;
+    }
+
+    const CDN = 'https://cdn.cococe.rw/';
+
+    function imageUrl(storageKey) {
+      if (!storageKey) return null;
+      if (/^https?:\/\//i.test(storageKey)) return storageKey;
+      return CDN + storageKey.replace(/^\/+/, '');
+    }
+
+    function formatMoney(amount, currencyCode = 'USD') {
+      const numericAmount = Number(amount);
+      if (amount == null || Number.isNaN(numericAmount)) return '';
+      return new Intl.NumberFormat('en-RW', {
+        style: 'currency',
+        currency: currencyCode,
+        currencyDisplay: 'code',
+        maximumFractionDigits: 0,
+      }).format(numericAmount);
+    }
+
+    function stockLabel(inv) {
+      if (!inv) return { label: 'Unknown', tone: 'slate' };
+      switch (inv.availability_status) {
+        case 'in_stock':     return { label: 'In stock', tone: 'emerald' };
+        case 'low_stock':    return { label: `Only ${inv.available_quantity} left`, tone: 'amber' };
+        case 'out_of_stock': return { label: 'Out of stock', tone: 'rose' };
+        case 'untracked':    return { label: 'Untracked', tone: 'slate' };
+        default:             return { label: 'Unknown', tone: 'slate' };
+      }
+    }
+
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text ?? '';
+    }
+
+    function setHTML(id, html) {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = html ?? '';
+    }
+
+    function toggle(id, show) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle('hidden', !show);
+    }
+
+    function escapeAttr(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let endsAtCountdownInterval = null;
+
+    function startPriceCountdown(isOnSale, endsAt, container) {
+      if (!container) return;
+
+      if (endsAtCountdownInterval) {
+        clearInterval(endsAtCountdownInterval);
+        endsAtCountdownInterval = null;
+      }
+
+      if (!isOnSale) {
+        container.textContent = '';
+        container.classList.add('hidden');
+        return;
+      }
+
+      container.classList.remove('hidden');
+      if (!endsAt) return;
+
+      const endTime = new Date(endsAt).getTime();
+      if (Number.isNaN(endTime)) {
+        container.textContent = 'Invalid date';
+        return;
+      }
+
+      const updateCountdown = () => {
+        const remaining = endTime - Date.now();
+        if (remaining <= 0) {
+          container.textContent = 'Price period ended';
+          container.classList.add('hidden');
+          if (endsAtCountdownInterval) {
+            clearInterval(endsAtCountdownInterval);
+            endsAtCountdownInterval = null;
+          }
+          return;
+        }
+        const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((remaining / (1000 * 60)) % 60);
+        const seconds = Math.floor((remaining / 1000) % 60);
+        const pad = v => String(v).padStart(2, '0');
+        container.textContent = days > 0
+          ? `${days}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s remaining`
+          : `${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s remaining`;
+      };
+
+      updateCountdown();
+      if (endTime > Date.now()) {
+        endsAtCountdownInterval = setInterval(updateCountdown, 1000);
+      }
+    }
+
+    function specRow(label, value) {
+      return `
+        <div class="flex justify-between gap-3 py-2">
+          <dt class="text-slate-500">${escapeAttr(label)}</dt>
+          <dd class="text-right font-medium text-slate-900">${escapeAttr(String(value))}</dd>
+        </div>`;
+    }
+
+    function applyStockTone(stock) {
+      const badge = document.getElementById('stockBadge');
+      const dot = document.getElementById('stockDot');
+      if (!badge || !dot) return;
+
+      const tones = {
+        emerald: { bg: 'bg-emerald-50 text-emerald-700', dot: 'bg-emerald-600' },
+        amber:   { bg: 'bg-amber-50 text-amber-700',     dot: 'bg-amber-600' },
+        rose:    { bg: 'bg-rose-50 text-rose-700',       dot: 'bg-rose-600' },
+        slate:   { bg: 'bg-slate-100 text-slate-600',    dot: 'bg-slate-400' },
+      };
+
+      badge.className = 'mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold';
+      Object.values(tones).forEach(t => {
+        badge.classList.remove(...t.bg.split(' '));
+        dot.classList.remove(t.dot);
+      });
+
+      const t = tones[stock.tone] || tones.slate;
+      badge.classList.add(...t.bg.split(' '));
+      dot.classList.add(t.dot);
+    }
+
+    function highlightThumb(thumbsEl, activeIdx) {
+      thumbsEl.querySelectorAll('[data-thumb]').forEach(t => {
+        if (t.dataset.thumb === 'video') return;
+        const isActive = Number(t.dataset.thumb) === activeIdx;
+        t.classList.toggle('border-brand', isActive);
+        t.classList.toggle('border-transparent', !isActive);
+      });
+    }
+
+    // ---- Customer-specific state ----
+    let currentVariant = null;
+
+    function isOOS(v) {
+      return !v || v.stock.tone === 'rose';
+    }
+
+    function updateActionButtons(v) {
+      const disabled = isOOS(v);
+      ['addToCartBtn', 'buyNowBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = disabled;
+      });
+      updateWishlistLabel(v);
+    }
+
+    function isWishlisted(variantId) {
+      if (!variantId) return false;
+      try {
+        const raw = localStorage.getItem('wishlist') || '[]';
+        const list = JSON.parse(raw);
+        return Array.isArray(list) && list.includes(variantId);
+      } catch {
+        return false;
+      }
+    }
+
+    function updateWishlistLabel(v) {
+      const label = document.getElementById('wishlistLabel');
+      if (!label) return;
+      label.textContent = v && isWishlisted(v.id) ? 'In wishlist' : 'Add to wishlist';
+    }
+
+    function onVariantChange(variant, gallery, mainImg, thumbsEl) {
+      currentVariant = variant;
+
+      setText('priceMain', variant.currentPriceLabel);
+      if (variant.isOnSale && variant.salePriceLabel) {
+        toggle('priceOriginal', true);
+        toggle('saleBadge', true);
+        setText('priceOriginal', variant.priceLabel);
+      } else {
+        toggle('priceOriginal', false);
+        toggle('saleBadge', false);
+      }
+
+      applyStockTone(variant.stock);
+      setText('stockText', variant.stock.label);
+
+      if (variant.imageUrl) {
+        const idx = gallery.findIndex(g => g.url === variant.imageUrl);
+        if (idx >= 0) {
+          mainImg.src = gallery[idx].url;
+          highlightThumb(thumbsEl, idx);
+        }
+      }
+
+      startPriceCountdown(variant.isOnSale, variant.saleEndsAt, document.getElementById('counter'));
+      updateActionButtons(variant);
+    }
+
+    function hydrate(data) {
+      const currencyCode = data.base_currency?.code || 'USD';
+
+      const variants = (data.variants || []).map(v => ({
+        id: v.id,
+        sku: v.sku,
+        price: Number(v.regular_price),
+        priceLabel: formatMoney(v.regular_price, currencyCode),
+        salePrice: v.sale_price != null ? Number(v.sale_price) : null,
+        salePriceLabel: v.sale_price != null ? formatMoney(v.sale_price, currencyCode) : null,
+        isOnSale: !!v.is_on_sale,
+        currentPrice: Number(v.current_price ?? v.regular_price),
+        currentPriceLabel: formatMoney(v.current_price ?? v.regular_price, currencyCode),
+        imageUrl: imageUrl(v.image_url),
+        attributes: Array.isArray(v.attributes) ? v.attributes : [],
+        inventory: v.inventory || null,
+        stock: stockLabel(v.inventory),
+        saleStartAt: v.promotion_starts_at,
+        saleEndsAt: v.promotion_ends_at,
+      }));
+
+      const variantImages = variants
+        .filter(v => v.imageUrl)
+        .map(v => ({ url: v.imageUrl, source: 'variant', variantId: v.id }));
+
+      const productImages = (data.product_media || [])
+        .filter(m => m.media_type === 'image' && m.storage_key)
+        .map(m => ({ url: imageUrl(m.storage_key), source: 'product' }));
+
+      const seen = new Set();
+      const gallery = [...variantImages, ...productImages].filter(img => {
+        if (seen.has(img.url)) return false;
+        seen.add(img.url);
+        return true;
+      });
+
+      const videoKey = data.listing_video_storage_key || null;
+      const videoUrl = videoKey ? imageUrl(videoKey) : null;
+
+      setText('listingTitle', data.title);
+      if (data.product_title && data.product_title !== data.title) {
+        toggle('listingProductTitle', true);
+        setText('listingProductTitle', data.product_title);
+      }
+
+      const bcCat = document.getElementById('breadcrumbCategory');
+      if (bcCat) {
+        bcCat.textContent = data.category || 'Products';
+        bcCat.href = `/category/${(data.category || '').toLowerCase()}`;
+      }
+      const bcBrand = document.getElementById('breadcrumbBrand');
+      if (bcBrand) {
+        bcBrand.textContent = data.brand || 'Brand';
+        bcBrand.href = `/brand/${(data.brand || '').toLowerCase()}`;
+      }
+      setText('breadcrumbTitle', data.title);
+
+      const brandLogo = document.getElementById('brandLogo');
+      if (brandLogo && data.brand_logo_url) {
+        brandLogo.src = imageUrl(data.brand_logo_url);
+        brandLogo.alt = data.brand || '';
+        brandLogo.classList.remove('hidden');
+      }
+      setText('brandName', data.brand || 'Generic');
+      if (data.family) {
+        toggle('brandSep', true);
+        toggle('familyName', true);
+        setText('familyName', data.family);
+      }
+
+      const mainImg = document.getElementById('galleryMainImg');
+      const thumbsEl = document.getElementById('galleryThumbs');
+      thumbsEl.innerHTML = '';
+
+      if (gallery.length) {
+        mainImg.src = gallery[0].url;
+        mainImg.alt = data.title;
+      }
+
+      if (videoUrl) {
+        const videoThumb = document.createElement('button');
+        videoThumb.type = 'button';
+        videoThumb.dataset.thumb = 'video';
+        videoThumb.className =
+          'relative flex h-16 w-16 shrink-0 snap-start items-center justify-center rounded-lg border-2 border-slate-200 bg-slate-900 text-white transition hover:border-brand sm:h-20 sm:w-20';
+        videoThumb.innerHTML = `
+          <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M6.3 4.2A1 1 0 0 0 5 5.1v9.8a1 1 0 0 0 1.3.9l9.4-4.9a1 1 0 0 0 0-1.8L6.3 4.2Z"/>
+          </svg>
+          <span class="absolute bottom-1 right-1 rounded bg-black/60 px-1 text-[8px] font-bold">HD</span>
+        `;
+        thumbsEl.appendChild(videoThumb);
+      }
+
+      gallery.forEach((img, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.thumb = String(i);
+        btn.dataset.variantId = img.variantId || '';
+        btn.className =
+          `relative h-16 w-16 shrink-0 snap-start overflow-hidden rounded-lg border-2 bg-slate-100 transition sm:h-20 sm:w-20 ` +
+          (i === 0 ? 'border-brand' : 'border-transparent hover:border-slate-300');
+        btn.innerHTML = `<img src="${img.url}" alt="" class="h-full w-full object-cover" loading="lazy">`;
+        thumbsEl.appendChild(btn);
+      });
+
+      const videoEl = document.getElementById('listingVideo');
+      const videoSrc = document.getElementById('listingVideoSource');
+      const videoBadge = document.getElementById('videoOpenBadge');
+
+      if (videoUrl && videoEl && videoSrc) {
+        videoSrc.src = videoUrl;
+        if (gallery[0]?.url) videoEl.poster = gallery[0].url;
+        videoEl.load();
+        videoBadge?.classList.remove('hidden');
+
+        videoEl.addEventListener('error', () => {
+          console.warn('[listing] video failed to load:', videoUrl);
+          videoBadge?.classList.add('hidden');
+          thumbsEl.querySelector('[data-thumb="video"]')?.remove();
+        }, { once: true });
+      } else {
+        videoBadge?.classList.add('hidden');
+        thumbsEl.querySelector('[data-thumb="video"]')?.remove();
+      }
+
+      const defaultVariant = variants[0];
+      const counter = document.getElementById('counter');
+
+      if (defaultVariant) {
+        currentVariant = defaultVariant;
+        setText('priceMain', defaultVariant.currentPriceLabel);
+        if (defaultVariant.isOnSale && defaultVariant.salePriceLabel) {
+          toggle('priceOriginal', true);
+          toggle('saleBadge', true);
+          setText('priceOriginal', defaultVariant.priceLabel);
+        } else {
+          toggle('priceOriginal', false);
+          toggle('saleBadge', false);
+        }
+        applyStockTone(defaultVariant.stock);
+        setText('stockText', defaultVariant.stock.label);
+        startPriceCountdown(defaultVariant.isOnSale, defaultVariant.saleEndsAt, counter);
+      } else {
+        setText('priceMain', '—');
+        setText('stockText', 'Not available');
+        toggle('priceOriginal', false);
+        toggle('saleBadge', false);
+        counter?.classList.add('hidden');
+        if (counter) counter.textContent = '';
+      }
+
+      if (variants.length) {
+        toggle('variantSection', true);
+        setText('variantCount', `${variants.length} option${variants.length === 1 ? '' : 's'}`);
+
+        const list = document.getElementById('variantList');
+        list.innerHTML = '';
+
+        variants.forEach((v, idx) => {
+          const label = document.createElement('label');
+          label.className = 'group relative w-[170px] shrink-0 snap-start cursor-pointer sm:w-auto';
+          label.innerHTML = `
+            <input type="radio" name="variant" value="${v.id}"
+                   data-variant-radio data-variant-index="${idx}"
+                   class="peer sr-only" ${idx === 0 ? 'checked' : ''}>
+            <span class="flex items-center gap-2 rounded-lg border-2 border-slate-200 bg-white p-2 transition
+                         peer-checked:border-brand peer-checked:bg-brand-ultralight hover:border-slate-300">
+              ${v.imageUrl
+                ? `<img src="${v.imageUrl}" alt="" class="h-10 w-10 shrink-0 rounded object-cover" loading="lazy">`
+                : `<div class="h-10 w-10 shrink-0 rounded bg-slate-100"></div>`}
+              <span class="min-w-0 flex-1">
+                <span class="block truncate text-xs font-semibold text-slate-900">
+                  ${escapeAttr(v.attributes.map(a => a.value).join(' / ') || v.sku)}
+                </span>
+                <span class="block truncate text-[11px] text-slate-500">${escapeAttr(v.currentPriceLabel)}</span>
+              </span>
+              ${v.stock.tone === 'rose'
+                ? `<span class="shrink-0 rounded-full bg-rose-50 px-1.5 py-0.5 text-[9px] font-bold text-rose-700">OOS</span>`
+                : ''}
+            </span>`;
+          list.appendChild(label);
+
+          label.querySelector('input').addEventListener('change', (e) => {
+            if (!e.target.checked) return;
+            onVariantChange(v, gallery, mainImg, thumbsEl);
+          });
+        });
+      } else {
+        toggle('variantSection', false);
+      }
+
+      setHTML('listingDescription', data.description || '');
+      if (data.product_description) {
+        toggle('productDescriptionWrap', true);
+        setHTML('productDescription', data.product_description);
+      } else {
+        toggle('productDescriptionWrap', false);
+      }
+
+      if (productImages.length) {
+        toggle('productGallerySection', true);
+        const grid = document.getElementById('productGalleryGrid');
+        grid.innerHTML = '';
+        productImages.forEach(img => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.thumbOpen = img.url;
+          btn.className = 'group overflow-hidden rounded-lg bg-slate-100';
+          btn.innerHTML = `
+            <img src="${img.url}" alt=""
+                 class="aspect-square w-full object-contain transition duration-200 group-hover:scale-105"
+                 loading="lazy">`;
+          btn.addEventListener('click', () => {
+            const idx = gallery.findIndex(g => g.url === img.url);
+            if (idx >= 0) {
+              mainImg.src = gallery[idx].url;
+              highlightThumb(thumbsEl, idx);
+              document.querySelector('[data-component="listing-gallery"]')
+                ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+          grid.appendChild(btn);
+        });
+      } else {
+        toggle('productGallerySection', false);
+      }
+
+      const specs = document.getElementById('specsList');
+      const attrMap = new Map();
+      for (const v of variants) {
+        for (const a of v.attributes) {
+          if (!attrMap.has(a.name)) attrMap.set(a.name, new Set());
+          attrMap.get(a.name).add(a.value);
+        }
+      }
+
+      let specsHtml = '';
+      if (data.brand) specsHtml += specRow('Brand', data.brand);
+      if (data.family) specsHtml += specRow('Family', data.family);
+      if (data.category) specsHtml += specRow('Category', data.category);
+      attrMap.forEach((values, name) => {
+        specsHtml += specRow(name, Array.from(values).join(' / '));
+      });
+      const skuString = variants.map(v => v.sku).join('\n');
+      if (variants[0]?.sku) specsHtml += specRow('SKU', skuString);
+      specs.innerHTML = specsHtml;
+
+      const vendorName = data.vendor_name || 'COCOCE Vendor';
+      setText('vendorName', vendorName);
+      document.getElementById('storeVisitLink').href =
+        `${window.__APP__?.protocal || ''}${window.__APP__?.domainName || ''}/store/${data.store_id}`;
+
+      const socialEl = document.getElementById('storeSocialNetwork');
+      if (socialEl) {
+        const social =
+          data.store_meta?.instagram ||
+          data.store_meta?.tiktok ||
+          data.store_meta?.facebook ||
+          data.store_meta?.twitter ||
+          null;
+        if (social) {
+          socialEl.href = social;
+          socialEl.textContent = 'Store social network';
+          socialEl.classList.remove('hidden');
+        } else {
+          socialEl.removeAttribute('href');
+          socialEl.textContent = '';
+          socialEl.classList.add('hidden');
+        }
+      }
+
+      setText('vendorStatus', data.vendor_verification);
+      setText('storeRating', data.store_rating);
+      setText('vendorInitial', vendorName.charAt(0).toUpperCase());
+
+      updateJsonLd(data, variants, gallery, currencyCode);
+
+      initGalleryInteractions(gallery, mainImg, thumbsEl);
+      initLightbox(gallery, mainImg);
+
+      // Customer: reflect default variant in action buttons + wishlist state
+      updateActionButtons(currentVariant);
+    }
+
+    function initGalleryInteractions(gallery, mainImg, thumbsEl) {
+      const mainWrap = document.getElementById('galleryMain');
+      const videoModal = document.getElementById('videoModal');
+      if (!mainWrap) return;
+
+      const isTouch = window.matchMedia('(hover: none)').matches;
+      if (!isTouch) {
+        mainWrap.addEventListener('mouseenter', () => {
+          mainImg.style.transformOrigin = 'center center';
+          mainImg.style.transform = 'scale(2)';
+        });
+        mainWrap.addEventListener('mousemove', (e) => {
+          const rect = mainWrap.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          mainImg.style.transformOrigin = `${x}% ${y}%`;
+        });
+        mainWrap.addEventListener('mouseleave', () => {
+          mainImg.style.transform = '';
+          mainImg.style.transformOrigin = 'center center';
+        });
+      }
+
+      thumbsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-thumb]');
+        if (!btn) return;
+        if (btn.dataset.thumb === 'video') { openVideo(); return; }
+        const idx = Number(btn.dataset.thumb);
+        const url = gallery[idx]?.url;
+        if (!url) return;
+        mainImg.src = url;
+        highlightThumb(thumbsEl, idx);
+      });
+
+      function openVideo() {
+        videoModal?.classList.remove('hidden');
+        videoModal?.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeVideo() {
+        videoModal?.classList.add('hidden');
+        videoModal?.classList.remove('flex');
+        document.body.style.overflow = '';
+        const v = document.getElementById('listingVideo');
+        if (v) { v.pause(); v.currentTime = 0; }
+      }
+
+      document.querySelectorAll('[data-open-video]').forEach(b =>
+        b.addEventListener('click', openVideo));
+      document.querySelectorAll('[data-close-video]').forEach(b =>
+        b.addEventListener('click', closeVideo));
+      videoModal?.addEventListener('click', (e) => {
+        if (e.target === videoModal) closeVideo();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !videoModal?.classList.contains('hidden')) closeVideo();
+      });
+
+      // Quantity stepper
+      const qty = document.getElementById('qty');
+      document.querySelectorAll('[data-qty]').forEach(b => {
+        b.addEventListener('click', () => {
+          if (!qty) return;
+          const cur = Number(qty.value) || 1;
+          const next = b.dataset.qty === '+' ? cur + 1 : cur - 1;
+          qty.value = Math.min(99, Math.max(1, next));
+        });
+      });
+    }
+
+    function initLightbox(gallery, mainImg) {
+      const lightbox = document.getElementById('imageLightbox');
+      const strip = document.getElementById('lightboxStrip');
+      const counter = document.getElementById('lightboxCounter');
+      const closeBtn = document.getElementById('lightboxClose');
+      const prevBtn = document.getElementById('lightboxPrev');
+      const nextBtn = document.getElementById('lightboxNext');
+      const mainWrap = document.getElementById('galleryMain');
+
+      if (!lightbox || !strip || !mainWrap) return;
+
+      let currentIndex = 0;
+
+      function buildSlides() {
+        strip.innerHTML = gallery.map(img => `
+          <div class="flex h-full w-full shrink-0 snap-center items-center justify-center p-4">
+            <img src="${img.url}" alt="" class="max-h-full max-w-full object-contain" loading="lazy">
+          </div>`).join('');
+      }
+
+      function updateCounter() {
+        if (counter) counter.textContent = `${currentIndex + 1} / ${gallery.length}`;
+      }
+
+      function open(index) {
+        if (!gallery.length) return;
+        currentIndex = Math.max(0, Math.min(gallery.length - 1, index));
+        buildSlides();
+        requestAnimationFrame(() => {
+          strip.scrollLeft = currentIndex * strip.clientWidth;
+          updateCounter();
+        });
+        lightbox.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => closeBtn?.focus(), 50);
+      }
+
+      function close() {
+        lightbox.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      function goTo(idx) {
+        currentIndex = Math.max(0, Math.min(gallery.length - 1, idx));
+        strip.scrollTo({ left: currentIndex * strip.clientWidth, behavior: 'smooth' });
+        updateCounter();
+      }
+
+      mainWrap.addEventListener('click', (e) => {
+        if (e.target.closest('[data-open-video]')) return;
+        const idx = gallery.findIndex(g => g.url === mainImg.src);
+        open(idx >= 0 ? idx : 0);
+      });
+
+      mainWrap.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const idx = gallery.findIndex(g => g.url === mainImg.src);
+          open(idx >= 0 ? idx : 0);
+        }
+      });
+
+      closeBtn?.addEventListener('click', close);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) close();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowRight') goTo(currentIndex + 1);
+        if (e.key === 'ArrowLeft') goTo(currentIndex - 1);
+      });
+
+      prevBtn?.addEventListener('click', () => goTo(currentIndex - 1));
+      nextBtn?.addEventListener('click', () => goTo(currentIndex + 1));
+
+      strip.addEventListener('scroll', () => {
+        if (!strip.clientWidth) return;
+        const i = Math.round(strip.scrollLeft / strip.clientWidth);
+        if (i !== currentIndex && i >= 0 && i < gallery.length) {
+          currentIndex = i;
+          updateCounter();
+        }
+      });
+    }
+
+    function updateJsonLd(data, variants, gallery, currencyCode) {
+      const el = document.getElementById('listingJsonLd');
+      if (!el) return;
+
+      const schema = {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: data.title,
+        description: (data.description || '').slice(0, 500),
+        image: gallery.slice(0, 5).map(g => g.url),
+        brand: { '@type': 'Brand', name: data.brand || 'COCOCE' },
+        sku: variants[0]?.sku || '',
+      };
+
+      if (variants.length === 1) {
+        schema.offers = {
+          '@type': 'Offer',
+          priceCurrency: currencyCode,
+          price: String(variants[0].currentPrice),
+          availability:
+            variants[0].stock.tone === 'rose' ? 'https://schema.org/OutOfStock'
+            : variants[0].stock.tone === 'amber' ? 'https://schema.org/LimitedAvailability'
+            : 'https://schema.org/InStock',
+        };
+      } else if (variants.length > 1) {
+        const prices = variants.map(v => v.currentPrice);
+        schema.offers = {
+          '@type': 'AggregateOffer',
+          priceCurrency: currencyCode,
+          lowPrice: String(Math.min(...prices)),
+          highPrice: String(Math.max(...prices)),
+          offerCount: variants.length,
+        };
+      }
+
+      el.textContent = JSON.stringify(schema);
+    }
+
+    // ----- Boot: hydrate directly from SSR, no network call -----
+    try {
+      hydrate(ssrData);
+      showContent();
+      document.title = `${ssrData.title} — COCOCE`;
+    } catch (err) {
+      console.error('[listing-show] hydrate failed:', err);
+      showError(err.message || 'Could not render this listing.');
+    }
+
+    retryBtn?.addEventListener('click', () => location.reload());
+
+    lucide?.createIcons();
+
+    // ---------- Customer actions ----------
+
+    function currentQty() {
+      const el = document.getElementById('qty');
+      const n = Number(el?.value);
+      return Number.isFinite(n) && n > 0 ? Math.min(99, Math.floor(n)) : 1;
+    }
+
+    function addToCart() {
+      if (!currentVariant || isOOS(currentVariant)) return;
+      // Swap this for your real cart endpoint:
+      return axios.post('/cart/items', {
+        listing_id: listingId,
+        variant_id: currentVariant.id,
+        quantity: currentQty(),
+      }, { withCredentials: true });
+    }
+
+    document.getElementById('addToCartBtn')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      const original = btn.textContent;
+      btn.textContent = 'Adding…';
+      try {
+        await addToCart();
+        Notification?.showNotification?.({ type: 'success', message: 'Added to cart' });
+        // If you have a global cart badge: document.dispatchEvent(new CustomEvent('cart:updated'));
+      } catch (err) {
+        console.error('[cart]', err);
+        Notification?.showNotification?.({
+          type: 'error',
+          message: err.response?.data?.message || 'Could not add to cart',
+        });
+      } finally {
+        btn.textContent = original;
+        btn.disabled = isOOS(currentVariant);
+      }
+    });
+
+    document.getElementById('buyNowBtn')?.addEventListener('click', async (e) => {
+      if (!currentVariant || isOOS(currentVariant)) return;
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      const original = btn.textContent;
+      btn.textContent = 'Redirecting…';
+      try {
+        await addToCart();
+        location.href = '/checkout';
+      } catch (err) {
+        console.error('[buy-now]', err);
+        Notification?.showNotification?.({
+          type: 'error',
+          message: err.response?.data?.message || 'Could not start checkout',
+        });
+        btn.textContent = original;
+        btn.disabled = isOOS(currentVariant);
+      }
+    });
+
+    document.getElementById('wishlistBtn')?.addEventListener('click', () => {
+      if (!currentVariant) return;
+      try {
+        const raw = localStorage.getItem('wishlist') || '[]';
+        let list = JSON.parse(raw);
+        if (!Array.isArray(list)) list = [];
+        const i = list.indexOf(currentVariant.id);
+        if (i >= 0) list.splice(i, 1);
+        else list.push(currentVariant.id);
+        localStorage.setItem('wishlist', JSON.stringify(list));
+        updateWishlistLabel(currentVariant);
+        // If you have a real wishlist API, call it here instead.
+      } catch (err) {
+        console.error('[wishlist]', err);
+      }
+    });
+  })();
 </script>
-<script src="/scripts/shell.js" type="module"></script>
-<script src="/scripts/pages/l.js" type="module"></script>

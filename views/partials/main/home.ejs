@@ -1,11 +1,13 @@
+
 <%- include('./promo-full-banner', {
   promo: {
     title: 'Christmas Sale',
     subtitle: 'Sale Ends: Dec 14, 09:59 (GMT+2)',
     text: 'Discover amazing deals on electronics, laptops, and accessories before they are gone.',
+    image: 'https://uxwing.com/wp-content/themes/uxwing/download/festival-culture-religion/christmas-tree-color-icon.png', // The Christmas Tree
     link: '/shopping/promotions/christmas'
   },
-  products: [
+   products: [
     { title: 'Smart Watch', price: 11247, image: 'listings/images/...' },
     { title: 'Drive Gear', price: 10845, image: 'listings/images/...' },
     { title: 'Moto Helmet', price: 6422, image: 'listings/images/...' },
@@ -147,8 +149,7 @@
                               ? l.product_image
                               : 'https://cdn.cococe.rw/' + l.product_image.replace(/^\//, ''))
                           : null;
-     const href = '/l?l=' + encodeURIComponent(l.listing_id)
-                              + '&v=' + encodeURIComponent(l.listing_variant_id)+'&t=encodeURIComponent(l.title)';
+     const href = `/l/${l.listing_id}?v=${encodeURIComponent(l.listing_variant_id)}&t=${encodeURIComponent(l.listing_title)}`;
      const fmt = n => Number(n).toLocaleString('en-RW');
 %>
 <section id="market-sale" class="bg-gradient-to-b from-amber-50 via-white to-rose-50">

@@ -5,12 +5,13 @@ const mainController = require('../controller/main.controller');
 const { session } = require('../../../middlewares/authGuards');
 
 router.get('/', session, mainController.renderMain);
+router.get('/l/:listingId', session, mainController.renderListingPage);
 router.post('/logout', mainController.signout);
 
 router.post('/upload', mainController.uploadProductImage);
 
 router.get('/upload', (req, res) => {
-    res.render('test-upload')
+    res.render('test-upload');
 });
 
 router.get('/docs/cookie-terms', session, mainController.renderCookieTerms);

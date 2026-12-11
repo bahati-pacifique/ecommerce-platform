@@ -8,13 +8,12 @@
                             ? item.image_url
                             : 'https://cdn.cococe.rw/' + item.image_url.replace(/^\//, ''))
                         : null;
-  const href  = `/l?l=${encodeURIComponent(item.listing_id)}&v=${encodeURIComponent(item.listing_variant_id)}&t=${encodeURIComponent(item.product_title)}`;
+  const href  = `/l/${item.listing_id}?v=${encodeURIComponent(item.listing_variant_id)}&t=${encodeURIComponent(item.product_title)}`;
   const fmt = n => Number(n).toLocaleString('en-RW');
 %>
 
 <a href="<%= href %>" class="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition duration-300 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md" aria-label="<%= title %>">
 
-  <!-- Image -->
   <div class="relative aspect-square overflow-hidden bg-gray-100">
     <% if (imageSrc) { %>
     <img src="<%= imageSrc %>" alt="<%= title %>" class="h-full w-full object-contain transition duration-500 group-hover:scale-105" loading="lazy" decoding="async">

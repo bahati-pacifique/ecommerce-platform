@@ -949,6 +949,322 @@ class MainModel {
 
         return rows;
     }
+
+    static async getListingById(listingId) {
+        const { rows } = await db.query(`
+        SELECT
+
+        -- Vendor
+        v.id AS vendor_id,
+        v.business_name AS vendor_name,
+        v.verification_status AS vendor_verification,
+
+        -- Store
+        s.id AS store_id,
+        s.name AS store_name,
+        s.rating AS store_rating,
+        s.meta AS store_meta,
+
+        -- Listing
+        l.id,
+        l.title,
+        l.description,
+        l.status,
+        l.created_at,
+        l.updated_at,
+        l.store_id,
+
+        -- Product
+        p.id AS product_id,
+        p.title AS product_title,
+        p.description AS product_description,
+
+        -- Brand
+        br.title AS brand,
+        br.logo_url AS brand_logo_url,
+
+        -- Family
+        fm.title AS family,
+
+        -- Category
+        ct.title AS category,
+
+        CONCAT(
+            'listings/videos/',
+            l.id,
+            '/',
+            l.id,
+            '.mp4'
+        ) AS listing_video_storage_key,
+
+        -- Base currency
+        COALESCE(
+            (
+                SELECT jsonb_build_object(
+                    'id', c.id,
+                    'code', c.code,
+                    'symbol', c.symbol,
+                    'name', c.name
+                )
+                FROM currencies c
+                WHERE c.is_base
+                LIMIT 1
+            ),
+            '{}'::jsonb
+        ) AS base_currency,
+
+        -- Listing variants
+        COALESCE((
+            SELECT jsonb_agg(
+                jsonb_build_object(
+                    'id', lv.id,
+                    'product_variant_id', pv.id,
+                    'sku', pv.sku,
+                    'status', lv.status,
+
+                    -- Pricing
+                    'base_price_id', lcp.base_price_id,
+                    'regular_price', lcp.regular_price,
+
+                    'promotion_id', lcp.promotion_id,
+                    'sale_price', lcp.sale_price,
+
+                    'current_price', lcp.current_price,
+                    'currency_id', lcp.currency_id,
+
+                    'is_on_sale',
+                        COALESCE(lcp.is_on_sale, FALSE),
+
+                    'discount_percentage',
+                        COALESCE(lcp.discount_percentage, 0),
+
+                    -- Regular price validity
+                    'regular_price_starts_at',
+                        lcp.regular_price_starts_at,
+
+                    'regular_price_ends_at',
+                        lcp.regular_price_ends_at,
+
+                    -- Promotion validity
+                    'promotion_starts_at',
+                        lcp.promotion_starts_at,
+
+                    'promotion_ends_at',
+                        lcp.promotion_ends_at,
+
+                    -- Inventory availability
+                    'inventory', jsonb_build_object(
+                        'available_quantity',
+                            COALESCE(
+                                inventory_data.available_quantity,
+                                0
+                            ),
+
+                        'reserved_quantity',
+                            COALESCE(
+                                inventory_data.reserved_quantity,
+                                0
+                            ),
+
+                        'inventory_records',
+                            COALESCE(
+                                inventory_data.inventory_records,
+                                0
+                            ),
+
+                        'availability_status',
+                            CASE
+                                WHEN COALESCE(
+                                    inventory_data.inventory_records,
+                                    0
+                                ) = 0
+                                    THEN 'untracked'
+
+                                WHEN COALESCE(
+                                    inventory_data.available_quantity,
+                                    0
+                                ) = 0
+                                    THEN 'out_of_stock'
+
+                                WHEN inventory_data.available_quantity <= 5
+                                    THEN 'low_stock'
+
+                                ELSE 'in_stock'
+                            END
+                    ),
+
+                    -- Attributes
+                    'attributes', COALESCE(
+                        (
+                            SELECT jsonb_agg(
+                                jsonb_build_object(
+                                    'id', a.id,
+                                    'name', a.title,
+                                    'value_id', av.id,
+                                    'value', av.value
+                                )
+                                ORDER BY a.title
+                            )
+                            FROM variant_attribute_values vav
+
+                            JOIN attribute_values av
+                                ON av.id = vav.attribute_value_id
+
+                            JOIN attributes a
+                                ON a.id = av.attribute_id
+
+                            WHERE vav.variant_id = pv.id
+                        ),
+                        '[]'::jsonb
+                    ),
+
+                    -- Primary image
+                    'image_url', (
+                        SELECT lvm.storage_key
+                        FROM listing_variants_media lvm
+                        WHERE lvm.listing_variant_id = lv.id
+                          AND lvm.is_primary = TRUE
+                        ORDER BY lvm.id
+                        LIMIT 1
+                    )
+                )
+                ORDER BY lv.id
+            )
+
+            FROM listing_variants lv
+
+            JOIN product_variants pv
+                ON pv.id = lv.product_variant_id
+
+            -- Current pricing in base currency only
+            LEFT JOIN listing_variant_current_prices lcp
+                ON lcp.listing_variant_id = lv.id
+                AND lcp.currency_id = (
+                    SELECT id
+                    FROM currencies
+                    WHERE is_base
+                    LIMIT 1
+                )
+
+            -- Inventory aggregation
+            LEFT JOIN LATERAL (
+                SELECT
+                    COUNT(ii.id)::int AS inventory_records,
+
+                    COALESCE(
+                        SUM(
+                            CASE
+                                WHEN ii.tracking_mode = 'bulk'
+                                    THEN GREATEST(
+                                        ii.quantity - ii.reserved,
+                                        0
+                                    )
+
+                                WHEN ii.tracking_mode = 'serialized'
+                                    THEN COALESCE(
+                                        unit_stock.available_units,
+                                        0
+                                    )
+
+                                ELSE 0
+                            END
+                        ),
+                        0
+                    )::int AS available_quantity,
+
+                    COALESCE(
+                        SUM(
+                            CASE
+                                WHEN ii.tracking_mode = 'bulk'
+                                    THEN ii.reserved
+
+                                WHEN ii.tracking_mode = 'serialized'
+                                    THEN COALESCE(
+                                        unit_stock.reserved_units,
+                                        0
+                                    )
+
+                                ELSE 0
+                            END
+                        ),
+                        0
+                    )::int AS reserved_quantity
+
+                FROM inventory_items ii
+
+                JOIN inventories inv
+                    ON inv.id = ii.inventory_id
+                   AND inv.store_id = l.store_id
+
+                LEFT JOIN LATERAL (
+                    SELECT
+                        COUNT(*) FILTER (
+                            WHERE iu.status = 'available'
+                        )::int AS available_units,
+
+                        COUNT(*) FILTER (
+                            WHERE iu.status = 'reserved'
+                        )::int AS reserved_units
+
+                    FROM inventory_units iu
+                    WHERE iu.inventory_item_id = ii.id
+                ) unit_stock ON TRUE
+
+                WHERE ii.listing_variant_id = lv.id
+
+            ) inventory_data ON TRUE
+
+            WHERE lv.listing_id = l.id
+
+        ), '[]'::jsonb) AS variants,
+
+        -- Product media
+        COALESCE(
+            (
+                SELECT jsonb_agg(
+                    jsonb_build_object(
+                        'id', pm.id,
+                        'media_type', pm.media_type,
+                        'width', pm.width,
+                        'height', pm.height,
+                        'storage_key', pm.storage_key,
+                        'url', pm.url
+                    )
+                    ORDER BY pm.id
+                )
+                FROM product_media pm
+                WHERE pm.product_id = p.id
+            ),
+            '[]'::jsonb
+        ) AS product_media
+
+        FROM listings l
+
+        LEFT JOIN products p
+            ON p.id = l.product_id
+
+        LEFT JOIN brands br
+            ON br.id = p.brand_id
+
+        LEFT JOIN families fm
+            ON fm.id = p.family_id
+
+        LEFT JOIN categories ct
+            ON ct.id = fm.category_id
+
+        LEFT JOIN stores s
+            ON s.id = l.store_id
+
+        LEFT JOIN vendors v
+            ON v.id = s.vendor_id
+
+        WHERE l.id = $1
+
+        LIMIT 1
+    `, [listingId]);
+
+        return rows[0] ?? null;
+    }
 }
 
 module.exports = MainModel;

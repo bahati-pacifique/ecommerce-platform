@@ -2,10 +2,8 @@ const path = require('path');
 
 const storage = require('../../../src/configs/storage.config');
 const { logout } = require('../../../src/services/auth.services');
-const { clearAuthentication, acceptsHtml } = require('../../../util/helpers');
+const { clearAuthentication, acceptsHtml, getCustomerLatestSearches } = require('../../../util/helpers');
 const authServices = require('../../../src/services/auth.services');
-
-const { getCustomerLatestSearches } = require('../../../util/helpers');
 const { clientHash } = require('../../../util/authTokens');
 
 const MainService = require('../service/main.services');
@@ -19,6 +17,7 @@ const {
     brands,
     benefits
 } = require('../../../src/configs/mockups-data');
+const { title } = require('process');
 
 const heroMessages = [
     {
@@ -162,6 +161,39 @@ async function renderMain(req, res) {
     });
 }
 
+async function renderListingPage(req, res) {
+    try {
+        const listingId = req.params.listingId;
+        const listing = await MainService.getListing(listingId);
+        const categories = await MainService.getCategories();
+
+        console.log(listing);
+
+        return res.render('partials/main/listing', {
+            layout: 'main',
+            title: listing.title,
+            listing,
+            cartCount: 0,
+            categories,
+            protocal,
+            domainName,
+           
+        })
+    } catch (error) {
+        console.log('[renderListingPage]', error);
+        return res.render('partials/main/listing', {
+            layout: 'main',
+            title: null,
+            listing,
+            cartCount: 0,
+            categories: [],
+            protocal,
+            domainName,
+            
+        })
+    }
+}
+
 function renderCookieTerms(req, res) {
     res.render('cookie-terms', { layout: false, protocal, domainName });
 }
@@ -230,6 +262,7 @@ module.exports = {
     renderMarketplacePolicy,
     renderCookieTerms,
     renderMain,
+    renderListingPage,
     renderFaqs,
     uploadProductImage,
     signout
