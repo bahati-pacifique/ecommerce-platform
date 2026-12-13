@@ -162,35 +162,53 @@ async function renderMain(req, res) {
 }
 
 async function renderListingPage(req, res) {
+    const viewDefaults = {
+        layout: 'main',
+        cartCount: 0,
+        protocal,
+        domainName,
+    };
+
     try {
-        const listingId = req.params.listingId;
-        const listing = await MainService.getListing(listingId);
-        const categories = await MainService.getCategories();
+        const { listingId } = req.params;
 
-        console.log(listing);
+        // Fetch independent data concurrently
+        const [listing, categories] = await Promise.all([
+            MainService.getListing(listingId),
+            MainService.getCategories(),
+        ]);
 
-        return res.render('partials/main/listing', {
-            layout: 'main',
+        const isAvailable = ['active', 'available'].includes(listing?.status);
+
+        if (!listing || !isAvailable) {
+            return res.status(404).render('partials/main/listing', {
+                ...viewDefaults,
+                title: 'Listing Unavailable',
+                listing: null,
+                category: listing.category,
+                family: listing.family,
+                message: 'This item is currently not available',
+                categories,
+            });
+        }
+
+        return res.status(200).render('partials/main/listing', {
+            ...viewDefaults,
             title: listing.title,
             listing,
-            cartCount: 0,
+            message: '',
             categories,
-            protocal,
-            domainName,
-           
-        })
+        });
     } catch (error) {
-        console.log('[renderListingPage]', error);
-        return res.render('partials/main/listing', {
-            layout: 'main',
-            title: null,
-            listing,
-            cartCount: 0,
+        console.error('[renderListingPage]', error);
+
+        return res.status(500).render('partials/main/listing', {
+            ...viewDefaults,
+            title: 'Error',
+            listing: null,
+            message: 'Something went wrong while loading this listing.',
             categories: [],
-            protocal,
-            domainName,
-            
-        })
+        });
     }
 }
 
@@ -243,7 +261,7 @@ const signout = async (req, res) => {
             })
         }
     } catch (error) {
-        console.log(error);
+        console.error(error);
         clearAuthentication(res);
         if (acceptsHtml(req)) {
             req.session.message = 'Something went wrong';

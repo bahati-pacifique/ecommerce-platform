@@ -1,4 +1,5 @@
 const MainModel = require('../model/main.model');
+const { updateListingViewCount } = require('../../../src/models/listing.model');
 
 class MainService {
     /**
@@ -43,6 +44,8 @@ class MainService {
             return [];
         }
     }
+
+
 
     static async getLandingListingsPaginated({ page, limit }) {
         try {
@@ -123,7 +126,14 @@ class MainService {
 
     static async getListing(listingId) {
         try {
-            return await MainModel.getListingById(listingId);
+            const listing = await MainModel.getListingById(listingId);
+
+            if (listing.status === 'active' || listing.status === 'available') {
+                updateListingViewCount(1, listing.id);
+            }
+
+            console.log('getListing', listing)
+            return listing; 
         } catch (error) {
             console.error('[getListing]', error);
             return null;

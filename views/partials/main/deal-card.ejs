@@ -17,7 +17,7 @@
   const start = listing.promotion_starts_at ? new Date(listing.promotion_starts_at).getTime() : null;
   const end   = listing.promotion_ends_at   ? new Date(listing.promotion_ends_at).getTime()   : null;
   const promoActive = (!start || start <= now) && (!end || end > now);
-  const ctaHref   = `/l?l=${encodeURIComponent(listing.listing_id)}&v=${encodeURIComponent(listing.listing_variant_id)}`;
+  const ctaHref   = `/l/${encodeURIComponent(listing.listing_id)}?v=${encodeURIComponent(listing.listing_variant_id)}`;
 %>
 
 <div class="deal-card group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition duration-300 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md">

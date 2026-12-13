@@ -2002,6 +2002,7 @@ class InventoryModel {
     static async adjustInventoryItemQuantity(itemId, delta, { inventoryId = null } = {}) {
         const params = [delta, itemId];
         let inventoryGuard = '';
+        
         if (inventoryId) {
             params.push(inventoryId);
             inventoryGuard = `AND inventory_id = $${params.length}`;

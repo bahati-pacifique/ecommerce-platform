@@ -701,12 +701,12 @@ class ListingModel {
             return `$${params.length}`;
         };
 
-        
+
         const storeIdParam = addParam(storeId);
 
         let statusCondition = '';
 
-        if (status && [ 'active', 'inactive', 'not_available', 'draft', 'suspended', 'deleted'].includes(status)) {
+        if (status && ['active', 'inactive', 'not_available', 'draft', 'suspended', 'deleted'].includes(status)) {
             const statusParam = addParam(status);
             statusCondition = `AND l.status = ${statusParam}::listing_status`;
         }
@@ -2465,6 +2465,26 @@ class ListingModel {
         return rows[0] || null;
     }
 
+    static async updateListingViewCount(delta, listingId) {
+        if (!Number.isInteger(delta) || delta <= 0) {
+            throw new Error('Invalid view delta: must be a positive integer');
+        }
+
+        if (!listingId) {
+            throw new Error('Listing ID is required');
+        }
+
+        const { rows } = await db.query(
+            `UPDATE listings
+            SET view_count = COALESCE(view_count, 0) + $1,
+            updated_at = NOW() 
+            WHERE id = $2
+            RETURNING *;`,
+            [delta, listingId]
+        );
+
+        return rows[0] ?? null;
+    }
 
 
     static async findCurrentPriceForVariant(variantId) {
