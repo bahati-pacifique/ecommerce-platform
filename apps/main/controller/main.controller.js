@@ -113,52 +113,101 @@ function renderLaunchPage(req, res) {
 }
 
 async function renderMain(req, res) {
+    const user = req.user;
+    
+    // Parse and cap query parameters to prevent abuse
+    const parsePositiveInt = (val, fallback, max = 100) => {
+        const parsed = parseInt(val, 10);
+        if (Number.isNaN(parsed) || parsed < 1) return fallback;
+        return Math.min(parsed, max);
+    };
 
-    const { listingPage = 1, listingLimit = 100, brandsPage = 1, brandsLimit = 21, onSalePage = 1, onSaleLimit = 35 } = req.query;
+    const listingPage = parsePositiveInt(req.query.listingPage, 1, 1000);
+    const listingLimit = parsePositiveInt(req.query.listingLimit, 100, 100);
+    const brandsPage = parsePositiveInt(req.query.brandsPage, 1, 1000);
+    const brandsLimit = parsePositiveInt(req.query.brandsLimit, 21, 50);
+    const onSalePage = parsePositiveInt(req.query.onSalePage, 1, 1000);
+    const onSaleLimit = parsePositiveInt(req.query.onSaleLimit, 35, 50);
 
-    const categories = await MainService.getCategories();
-    const heroProducts = await MainService.getLatestHeroProductCatalog();
-    const productCategoriesImages = await MainService.getProductCategoryImages();
-    const homeListings = await MainService.getLandingListingsPaginated({ page: listingPage, limit: listingLimit });
-    const homeBrands = await MainService.getLandingPaginatedBrands({ page: brandsPage, limit: brandsLimit });
-    const homeListingsOnSale = await MainService.getHomeListingsOnSale({ page: onSalePage, limit: onSaleLimit });
-    const mostListing = await MainService.getMostListing();
-    const families = await MainService.getLandingFamilies();
+    try {
+        const uHash = clientHash(req, res);
 
-    const customerSearchHistory = getCustomerLatestSearches(req);
-    const uHash = clientHash(req, res);
-    const personalizedListings = await MainService.getPersonalizedListings({userId: req.user?.userId, visitorHash: uHash});
-    const collageImages = await MainService.getLandingCollageImages();
+        // Run all independent data fetches in parallel
+        const [
+            categories,
+            heroProducts,
+            productCategoriesImages,
+            homeListings,
+            homeBrands,
+            homeListingsOnSale,
+            mostListing,
+            families,
+            personalizedListings,
+            collageImages,
+        ] = await Promise.all([
+            MainService.getCategories(),
+            MainService.getLatestHeroProductCatalog(),
+            MainService.getProductCategoryImages(),
+            MainService.getLandingListingsPaginated({ page: listingPage, limit: listingLimit }),
+            MainService.getLandingPaginatedBrands({ page: brandsPage, limit: brandsLimit }),
+            MainService.getHomeListingsOnSale({ page: onSalePage, limit: onSaleLimit }),
+            MainService.getMostListing(),
+            MainService.getLandingFamilies(),
+            MainService.getPersonalizedListings({ userId: req.user?.userId, visitorHash: uHash }),
+            MainService.getLandingCollageImages(),
+        ]);
 
-    let clientId;
-    if (!req.user) {
-        clientId = clientHash(req, res);
-        console.log(clientId);
+        return res.status(200).render('partials/main/home', {
+            layout: 'main',
+            title: 'COCOCE — Technology for the Way You Live, Number 1 Digital Market in Rwanda',
+            description: 'Shop laptops, computers, gaming products, accessories and more at COCOCE.',
+            heroMessages,
+            cartCount: 0,
+            categories,
+            families,
+            productCategoriesImages,
+            recommendationSubtitle: 'Based on your recent interests',
+            recommendations: personalizedListings,
+            collageImages,
+            heroProducts,
+            homeListings,
+            homeListingsOnSale,
+            mostListing,
+            dealProducts,
+            homeBrands,
+            benefits,
+            pageScripts: ['/scripts/main/hero.js', '/scripts/main/products.js', '/scripts/main/deals.js'],
+            protocal,
+            domainName,
+            user,
+        });
+    } catch (error) {
+        console.error('[renderMain]', error);
+
+        return res.status(500).render('partials/main/home', {
+            layout: 'main',
+            title: 'COCOCE — Digital Market in Rwanda',
+            description: 'Shop laptops, computers, gaming products, accessories and more at COCOCE.',
+            heroMessages: [],
+            cartCount: 0,
+            categories: [],
+            families: [],
+            productCategoriesImages: [],
+            recommendationSubtitle: '',
+            recommendations: [],
+            collageImages: [],
+            heroProducts: [],
+            homeListings: [],
+            homeListingsOnSale: [],
+            mostListing: [],
+            dealProducts: [],
+            homeBrands: [],
+            benefits: [],
+            pageScripts: [],
+            protocal,
+            domainName,
+        });
     }
-
-    return res.render('partials/main/home', {
-        layout: 'main',
-        title: 'COCOCE — Technology for the Way You Live, Number 1 Digital Market in Rwanda',
-        description: 'Shop laptops, computers, gaming products, accessories and more at COCOCE.',
-        heroMessages,
-        cartCount: 0,
-        categories,
-        families,
-        productCategoriesImages,
-        recommendationSubtitle: 'Based on your recent interests ',
-        recommendations: personalizedListings,
-        collageImages,
-        heroProducts,
-        homeListings,
-        homeListingsOnSale,
-        mostListing,
-        dealProducts,
-        homeBrands,
-        benefits,
-        pageScripts: ['/scripts/main/hero.js', '/scripts/main/products.js', '/scripts/main/deals.js'],
-        protocal,
-        domainName
-    });
 }
 
 async function renderListingPage(req, res) {

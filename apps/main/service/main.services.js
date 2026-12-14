@@ -132,8 +132,7 @@ class MainService {
                 updateListingViewCount(1, listing.id);
             }
 
-            console.log('getListing', listing)
-            return listing; 
+            return listing;
         } catch (error) {
             console.error('[getListing]', error);
             return null;

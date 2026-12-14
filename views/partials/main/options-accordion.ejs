@@ -1,0 +1,22 @@
+<% if (typeof options !== 'undefined' && options && Object.keys(options).length > 0) { %>
+<div class="w-full bg-white border border-gray-200 rounded-lg overflow-hidden" data-accordion-group>
+  <!-- Single Card Header / Accordion Button -->
+  <button type="button" class="accordion-btn flex items-center justify-between w-full p-4 text-left font-medium text-gray-900 hover:bg-gray-50 transition-colors" aria-expanded="false">
+    <span>Details</span>
+    <svg class="accordion-icon w-4 h-4 text-gray-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+    </svg>
+  </button>
+
+  <div class="accordion-panel hidden px-4 pb-2 border-t border-gray-100 bg-gray-50/50">
+    <dl class="divide-y divide-gray-200 text-sm">
+      <% Object.entries(options).forEach(([key, value]) => { %>
+      <div class="py-3 flex items-center justify-between gap-4">
+        <dt class="font-medium text-gray-500"><%= key %></dt>
+        <dd class="font-medium text-gray-900 text-right"><%= value %></dd>
+      </div>
+      <% }) %>
+    </dl>
+  </div>
+</div>
+<% } %>

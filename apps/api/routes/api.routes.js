@@ -91,4 +91,7 @@ router.put('/business/profile', business, apiController.updateVendorProfile);
 router.get('/catalog/s', session, catalogController.searchCatalogByKey);
 router.post('/catalog/s', session, catalogController.searchCatatlogByImage);
 
+/**View routes */
+router.get('/listings/:listingId/similar', apiController.getSimilarListings);
+
 module.exports = router;

@@ -712,6 +712,9 @@
   .z-\[80\] {
     z-index: 80;
   }
+  .z-\[90\] {
+    z-index: 90;
+  }
   .z-\[100\] {
     z-index: 100;
   }
@@ -1516,8 +1519,17 @@
   .max-w-7xl {
     max-width: var(--container-7xl);
   }
+  .max-w-\[10px\] {
+    max-width: 10px;
+  }
   .max-w-\[25ch\] {
     max-width: 25ch;
+  }
+  .max-w-\[50\] {
+    max-width: 50;
+  }
+  .max-w-\[50px\] {
+    max-width: 50px;
   }
   .max-w-\[60\%\] {
     max-width: 60%;
@@ -1533,6 +1545,9 @@
   }
   .max-w-\[92px\] {
     max-width: 92px;
+  }
+  .max-w-\[92vw\] {
+    max-width: 92vw;
   }
   .max-w-\[95\%\] {
     max-width: 95%;
@@ -1702,6 +1717,10 @@
     --tw-translate-y: calc(var(--spacing) * 0);
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
+  .translate-y-2 {
+    --tw-translate-y: calc(var(--spacing) * 2);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
   .translate-y-full {
     --tw-translate-y: 100%;
     translate: var(--tw-translate-x) var(--tw-translate-y);
@@ -1712,6 +1731,9 @@
     --tw-scale-z: 95%;
     scale: var(--tw-scale-x) var(--tw-scale-y);
   }
+  .-rotate-40 {
+    rotate: calc(40deg * -1);
+  }
   .-rotate-180 {
     rotate: calc(180deg * -1);
   }
@@ -1720,6 +1742,12 @@
   }
   .rotate-12 {
     rotate: 12deg;
+  }
+  .rotate-40 {
+    rotate: 40deg;
+  }
+  .rotate-60 {
+    rotate: 60deg;
   }
   .rotate-180 {
     rotate: 180deg;
@@ -5875,6 +5903,11 @@
   .sm\:right-5 {
     @media (width >= 40rem) {
       right: calc(var(--spacing) * 5);
+    }
+  }
+  .sm\:bottom-6 {
+    @media (width >= 40rem) {
+      bottom: calc(var(--spacing) * 6);
     }
   }
   .sm\:left-5 {

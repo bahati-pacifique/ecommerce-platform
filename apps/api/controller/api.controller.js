@@ -5,6 +5,8 @@ const VendorServices = require('../../../src/services/vendor.services');
 const UserServices = require('../../../src/services/user.services');
 const FileServices = require('../../../src/services/file.service');
 
+const ApiService = require('../../../src/services/api.service');
+
 const { convertToWebp } = require('../../../src/services/media.service');
 
 //const qs = require('qs');
@@ -564,8 +566,24 @@ async function removeUserProfileImage(req, res) {
         return res.json({ success: false, message: 'Failed — Internal Server Error' })
 
     } catch (error) {
-        console.log('removeUserProfileImage():', error);
+        console.error('[removeUserProfileImage]', error);
         res.status(500).json({ message: 'Failed — Internal Server Error' });
+    }
+}
+
+async function getSimilarListings(req, res) {
+    try {
+        const listingId = req.params.listingId;
+        const { category, family } = req.query;
+
+        const listings = await ApiService.getListingInSameCategoryOrderedByFamily(category, family, listingId);
+
+        console.log('Similar: ', listings)
+
+        return res.json(listings);
+    } catch (error) {
+        console.error('[getSimilarListings]', error);
+        return res.status(500).json({message: 'Unable to get listings — Internal error'})
     }
 }
 
@@ -1204,5 +1222,7 @@ module.exports = {
     approveBusinessApplication,
     uploadUserProfileAvatar,
     updateVendorProfile,
-    removeUserProfileImage
+    removeUserProfileImage,
+
+    getSimilarListings,
 }

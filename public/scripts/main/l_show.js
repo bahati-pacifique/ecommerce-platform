@@ -4,12 +4,31 @@
     const cfg = window.__LISTING__ || {};
     const { storeId, listingId, data: ssrData, message, category, family } = cfg;
 
+    const editorListing = new Quill('#listingDescription', {
+        readOnly: true,
+        theme: 'snow',
+        modules: {
+            toolbar: false
+        }
+    });
+
+    const editorProduct = new Quill('#productDescription', {
+        readOnly: true,
+        theme: 'snow',
+        modules: {
+            toolbar: false
+        }
+    });
+
     const elLoading = document.getElementById('listingLoading');
     const elContent = document.getElementById('listingContent');
     const elError = document.getElementById('listingError');
     const elErrorMsg = document.getElementById('listingErrorMsg');
     const elErrorHeader = document.getElementById('errorHeader');
     const retryBtn = document.getElementById('listingRetry');
+    const qtyEl = document.getElementById('qty');
+
+    let max = 1000;
 
     function showContent() {
         elLoading.classList.add('hidden');
@@ -214,9 +233,8 @@
         const wishlistBtn = document.getElementById('wishlistBtn');
         if (wishlistBtn) wishlistBtn.disabled = !v;
 
-        const qtyEl = document.getElementById('qty');
         if (qtyEl) {
-            const max = Math.min(99, Math.max(1, Number(v?.availableQuantity) || 1));
+            max = Math.min(99, Math.max(1, Number(v?.availableQuantity) || 1));
             qtyEl.max = String(max);
             if (Number(qtyEl.value) > max) qtyEl.value = String(max);
         }
@@ -279,6 +297,96 @@
 
         startPriceCountdown(variant.isOnSale, variant.saleEndsAt, document.getElementById('counter'));
         updateActionButtons(variant);
+    }
+
+    let relatedLoaded = false;
+    let relatedObserver = null;
+
+    function showRelatedSkeleton() {
+        document.getElementById('relatedSkeleton')?.classList.remove('hidden');
+    }
+
+    function hideRelatedSkeleton() {
+        document.getElementById('relatedSkeleton')?.classList.add('hidden');
+    }
+
+    async function loadRelatedListings(listingId, family, category) {
+        const root = document.getElementById('relatedListings');
+        if (!root) return;
+
+        if (relatedLoaded) return;
+        relatedLoaded = true;
+        root.dataset.state = 'loading';
+        showRelatedSkeleton();
+
+        // Nothing to compare against — short-circuit
+        if (!listingId) {
+            hideRelatedSkeleton();
+            document.getElementById('relatedEmpty')?.classList.remove('hidden');
+            root.dataset.state = 'empty';
+            return;
+        }
+
+        try {
+            const base = `${window.__APP__?.protocal || 'https://'}api.${window.__APP__?.domainName || 'cococe.rw'}`;
+            const res = await axios.get(`${base}/listings/${listingId}/similar`, {
+                params: { family: family || '', category: category || '' },
+                withCredentials: true,
+            });
+
+            const raw = res.data;
+            const items =
+                Array.isArray(raw) ? raw :
+                    Array.isArray(raw?.data) ? raw.data :
+                        Array.isArray(raw?.result) ? raw.result : [];
+
+            const filtered = items.filter(x => x.listing_id !== listingId);
+
+            renderRelatedCards(filtered);
+            root.dataset.state = filtered.length ? 'ready' : 'empty';
+        } catch (err) {
+            console.error('[related] fetch failed:', err);
+            hideRelatedSkeleton();
+            document.getElementById('relatedEmpty')?.classList.remove('hidden');
+            root.dataset.state = 'error';
+        }
+    }
+
+    function initRelatedObserver(id, family, category) {
+        const root = document.getElementById('relatedListings');
+        if (!root) return;
+
+        // Fallback for very old browsers — just load immediately
+        if (!('IntersectionObserver' in window)) {
+            loadRelatedListings(id, family, category);
+            return;
+        }
+
+        // If the section is already in view on first paint (e.g. tall screens,
+        // or user navigated via anchor), load right away.
+        const preCheck = root.getBoundingClientRect();
+        if (preCheck.top < window.innerHeight && preCheck.bottom > 0) {
+            loadRelatedListings(id, family, category);
+            return;
+        }
+
+        relatedObserver = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    loadRelatedListings(id, family, category);
+                    relatedObserver?.disconnect();
+                    relatedObserver = null;
+                    break;
+                }
+            }
+        }, {
+            // Start loading slightly before the section fully enters view —
+            // gives the request a head start so the skeleton isn't visible long.
+            rootMargin: '200px 0px',
+            threshold: 0.01,
+        });
+
+        relatedObserver.observe(root);
     }
 
     function hydrate(data) {
@@ -391,27 +499,46 @@
             thumbsEl.appendChild(btn);
         });
 
-        const videoEl = document.getElementById('listingVideo');
-        const videoSrc = document.getElementById('listingVideoSource');
-        const videoBadge = document.getElementById('videoOpenBadge');
+        if (videoUrl) {
+            isVideoAvailable(videoUrl).then((ok) => {
+                if (!ok) {
+                    console.warn('[listing] video unavailable, hiding UI:', videoUrl);
+                    hideVideoUi();
+                    return;
+                }
 
-        if (videoUrl && videoEl && videoSrc) {
-            videoSrc.src = videoUrl;
-            if (gallery[0]?.url) videoEl.poster = gallery[0].url;
-            videoEl.load();
-            videoBadge?.classList.remove('hidden');
+                const videoEl = document.getElementById('listingVideo');
+                const videoSrc = document.getElementById('listingVideoSource');
+                const videoBadge = document.getElementById('videoOpenBadge');
 
-            videoEl.addEventListener('error', () => {
-                console.warn('[listing] video failed to load:', videoUrl);
-                videoBadge?.classList.add('hidden');
-                thumbsEl.querySelector('[data-thumb="video"]')?.remove();
-            }, { once: true });
+                if (!videoEl || !videoSrc) return;
+                videoSrc.src = videoUrl;
+                if (gallery[0]?.url) videoEl.poster = gallery[0].url;
+                videoEl.load();
+                videoBadge?.classList.remove('hidden');
+
+                videoEl.addEventListener('error', () => {
+                    console.warn('[listing] video failed after probe:', videoUrl);
+                    hideVideoUi();
+                }, { once: true });
+            });
         } else {
-            videoBadge?.classList.add('hidden');
-            thumbsEl.querySelector('[data-thumb="video"]')?.remove();
+            hideVideoUi();
         }
 
-        // Prefer first purchasable variant as default; else fall back to first
+        function hideVideoUi() {
+            document.getElementById('videoOpenBadge')?.classList.add('hidden');
+            document.getElementById('galleryThumbs')
+                ?.querySelector('[data-thumb="video"]')?.remove();
+            const videoEl = document.getElementById('listingVideo');
+            if (videoEl) {
+                videoEl.pause?.();
+                videoEl.removeAttribute('src');
+                videoEl.querySelectorAll('source').forEach(s => s.removeAttribute('src'));
+                videoEl.load?.();
+            }
+        }
+
         const firstPurchasableIdx = variants.findIndex(v => isPurchasable(v));
         const defaultIdx = firstPurchasableIdx >= 0 ? firstPurchasableIdx : 0;
         const defaultVariant = variants[defaultIdx] || null;
@@ -489,13 +616,30 @@
             toggle('variantSection', false);
         }
 
-        setHTML('listingDescription', data.description || '');
-        if (data.product_description) {
-            toggle('productDescriptionWrap', true);
-            setHTML('productDescription', data.product_description);
+        //setHTML('listingDescription', data.description || '');
+        const dsc = editorListing.clipboard.convert({ html: data.description });
+
+        if (dsc) {
+            editorListing.setContents(dsc, 'api');
         } else {
+            editorListing.setContents('<em class="text-ink-400">No description</em>');
+        }
+
+        const p_dsc = editorProduct.clipboard.convert({ html: data.product_description });
+        if (p_dsc) {
+            toggle('productDescriptionWrap', true);
+            editorProduct.setContents(p_dsc, 'api');
+        } else {
+            editorProduct.setContents('<em class="text-ink-400">No description</em>');
             toggle('productDescriptionWrap', false);
         }
+
+        // if (data.product_description) {
+        //     toggle('productDescriptionWrap', true);
+        //     setHTML('productDescription', data.product_description);
+        // } else {
+        //     toggle('productDescriptionWrap', false);
+        // }
 
         if (productImages.length) {
             toggle('productGallerySection', true);
@@ -577,6 +721,58 @@
         initLightbox(gallery, mainImg);
 
         updateActionButtons(currentVariant);
+    }
+
+    function renderRelatedCards(items) {
+        const gridEl = document.getElementById('relatedGrid');
+        const skeletonEl = document.getElementById('relatedSkeleton');
+        const emptyEl = document.getElementById('relatedEmpty');
+        if (!gridEl || !skeletonEl || !emptyEl) return;
+
+        if (!Array.isArray(items) || items.length === 0) {
+            skeletonEl.classList.add('hidden');
+            gridEl.classList.add('hidden');
+            emptyEl.classList.remove('hidden');
+            return;
+        }
+
+        const currency = items[0].currency_code || ssrData?.base_currency?.code || 'RWF';
+
+        gridEl.innerHTML = items.map(item => {
+            const price = formatMoney(item.current_price, currency);
+            const original = item.is_on_sale ? formatMoney(item.regular_price, currency) : null;
+            const saleBadge = item.is_on_sale
+                ? `<span class="rounded-full bg-brand px-1.5 py-0.5 text-[9px] font-bold text-white">-${Math.round(Number(item.discount_percentage) || 0)}%</span>`
+                : '';
+            const img = imageUrl(item.image_url);
+            const title = escapeAttr(item.listing_title || item.product_title || 'Listing');
+
+            return `
+                <a href="/l/${encodeURIComponent(item.listing_id)}?t=${item.listing_title}"
+                    class="group flex flex-col overflow-hidden rounded-2xl bg-white p-3 shadow-sm transition hover:shadow-md"
+                    title="${title}">
+                    <div class="aspect-square w-full overflow-hidden rounded-xl bg-slate-100">
+                    ${img ? `<img src="${img}" alt="${title}" loading="lazy"
+                                    class="h-full w-full object-contain transition duration-200 group-hover:scale-105">`
+                    : `<div class="h-full w-full"></div>`}
+                    </div>
+                    <div class="mt-2.5 line-clamp-2 min-h-[2.5rem] text-sm font-semibold text-slate-900">${title}</div>
+                    <div class="mt-1 flex items-baseline flex-wrap gap-1.5">
+                    <span class="text-sm font-extrabold text-slate-950">${price}</span>
+                    ${original ? `<span class="text-[11px] text-slate-400 line-through">${original}</span>` : ''}
+                    ${saleBadge}
+                    </div>
+                    ${item.product_title ? `<p class="mt-1 truncate text-[11px] text-slate-500">${escapeAttr(item.product_title)}</p>` : ''}
+                </a>`;
+        }).join('');
+
+        skeletonEl.classList.add('hidden');
+        emptyEl.classList.add('hidden');
+        gridEl.classList.remove('hidden');
+        gridEl.classList.add('opacity-0');
+        void gridEl.offsetWidth;
+        gridEl.classList.remove('opacity-0');
+        gridEl.classList.add('opacity-100');
     }
 
     function initGalleryInteractions(gallery, mainImg, thumbsEl) {
@@ -862,13 +1058,14 @@
             hydrate(ssrData);
             showContent();
             lucide?.createIcons();
+            initRelatedObserver(ssrData.id, ssrData.f_id, ssrData.c_id);
         }
     } catch (err) {
         console.error('[listing-show] hydrate failed:', err);
         showError(err.message || 'Could not render this listing.');
     }
 
-    if (ssrData.view_count && Number(ssrData.view_count) > 1){
+    if (ssrData.view_count && Number(ssrData.view_count) > 1) {
         document.getElementById('viewNote').classList.remove('hidden');
         document.getElementById('viewNote').innerHTML = `<i data-lucide="eye" class="w-4 h-4"></i>${ssrData.view_count}+</i>`;
         lucide?.createIcons();
@@ -876,5 +1073,97 @@
         document.getElementById('viewNote').classList.add('hidden');
         document.getElementById('viewNote').innerHTML = ``;
     }
-    
+
+    document.getElementById('shareBtn')?.addEventListener('click', async () => {
+        const shareUrl = window.location.href;
+        const shareTitle = ssrData?.title || document.title;
+
+        if (navigator.share) {
+            try {
+                await navigator.share({ title: shareTitle, url: shareUrl });
+                return; // user completed or dismissed the sheet — no toast needed
+            } catch (err) {
+                // AbortError = user cancelled, just bail silently
+                if (err?.name === 'AbortError') return;
+                // otherwise fall through to clipboard copy
+            }
+        }
+
+        // Fallback: clipboard
+        try {
+            if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(shareUrl);
+            } else {
+                // legacy fallback (older Safari / non-HTTPS)
+                const ta = document.createElement('textarea');
+                ta.value = shareUrl;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+            }
+            window.Toast?.success('Link copied to clipboard');
+        } catch (err) {
+            console.error('[share] copy failed', err);
+            window.Toast?.error('Could not copy link');
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-accordion-group] .accordion-btn');
+        if (!btn) return;
+
+        const panel = btn.nextElementSibling;
+        const icon = btn.querySelector('.accordion-icon');
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+        btn.setAttribute('aria-expanded', !isExpanded);
+        panel.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+    });
+
+    qtyEl.addEventListener('keyup', (e) => {
+        if (Number(qtyEl.value) > max) qtyEl.value = max;
+    });
+
+    async function getSimilarListings(id, family = '', category = '') {
+        try {
+            const response = await axios.get(`${__APP__.protocal}api.${__APP__.domainName}/listings/${id}/similar`,
+                {
+                    params: {
+                        family,
+                        category
+                    },
+                    withCredentials: true
+                }
+            );
+            console.log(response.data);
+        } catch (error) {
+            console.error(error);
+
+        }
+    }
+
+    async function isVideoAvailable(url) {
+        if (!url) return false;
+        try {
+            // HEAD avoids downloading the file body — server just returns status + headers.
+            const res = await fetch(url, {
+                method: 'HEAD',
+                mode: 'cors',
+                credentials: 'omit',
+                cache: 'no-store',
+            });
+            // Some CDNs reject HEAD — treat 2xx as ok
+            return res.ok || res.status === 206;
+        } catch (err) {
+            // Network error, CORS failure, timeout → treat as unavailable
+            console.warn('[video] HEAD probe failed:', err);
+            return false;
+        }
+    }
+
 })();

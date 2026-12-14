@@ -1,0 +1,73 @@
+<div id="toastRoot" class="pointer-events-none fixed inset-x-0 bottom-4 z-[90] flex flex-col items-center gap-2 px-4 sm:bottom-6">
+</div>
+<script type="module">
+  (function() {
+    'use strict';
+
+    const ICONS = {
+      success: `<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`,
+      error: `<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 18 6M6 6l12 12"/></svg>`,
+      info: `<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/></svg>`,
+      warning: `<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>`,
+    };
+    const TONES = {
+      success: 'bg-emerald-600 text-white',
+      error: 'bg-rose-600 text-white',
+      info: 'bg-slate-900 text-white',
+      warning: 'bg-amber-500 text-white',
+    };
+
+    function getRoot() {
+      let root = document.getElementById('toastRoot');
+      if (!root) {
+        root = document.createElement('div');
+        root.id = 'toastRoot';
+        root.className = 'pointer-events-none fixed inset-x-0 bottom-4 z-[90] flex flex-col items-center gap-2 px-4 sm:bottom-6';
+        document.body.appendChild(root);
+      }
+      return root;
+    }
+
+    function showToast(message, opts = {}) {
+      const {
+        type = 'info', duration = 2500
+      } = opts;
+      const root = getRoot();
+
+      const el = document.createElement('div');
+      el.className =
+        `pointer-events-auto flex max-w-[92vw] items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold shadow-lg ` +
+        (TONES[type] || TONES.info) +
+        ' translate-y-2 opacity-0 transition-all duration-200';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      el.innerHTML = `<span class="shrink-0">${ICONS[type] || ICONS.info}</span><span class="min-w-0 truncate"></span>`;
+      el.querySelector('span:last-child').textContent = message; // safe text
+      root.appendChild(el);
+
+      requestAnimationFrame(() => {
+        el.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      const hide = () => {
+        el.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => el.remove(), 250);
+      };
+      const timer = setTimeout(hide, duration);
+      el.addEventListener('click', () => {
+        clearTimeout(timer);
+        hide();
+      });
+    }
+
+    window.Toast = {
+      show: showToast,
+      success: m => showToast(m, {
+        type: 'success'
+      }),
+      error: m => showToast(m, {
+        type: 'error'
+      })
+    };
+  })();
+</script>
