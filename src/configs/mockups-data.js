@@ -6,14 +6,14 @@
 
 // ─── Navigation ───────────────────────────────────────────────
 const navLinks = [
-  { label: 'Laptops',     href: '/category/laptops',     active: false },
-  { label: 'Computers',   href: '/category/computers',   active: false },
-  { label: 'Gaming',      href: '/category/gaming',      active: false },
-  { label: 'Monitors',    href: '/category/monitors',    active: false },
+  { label: 'Laptops', href: '/category/laptops', active: false },
+  { label: 'Computers', href: '/category/computers', active: false },
+  { label: 'Gaming', href: '/category/gaming', active: false },
+  { label: 'Monitors', href: '/category/monitors', active: false },
   { label: 'Accessories', href: '/category/accessories', active: false },
-  { label: 'Networking',  href: '/category/networking',  active: false },
-  { label: 'Storage',     href: '/category/storage',     active: false },
-  { label: '🔥 Deals',    href: '/deals',                active: true  }
+  { label: 'Networking', href: '/category/networking', active: false },
+  { label: 'Storage', href: '/category/storage', active: false },
+  { label: '🔥 Deals', href: '/deals', active: true }
 ];
 
 // ─── Hero carousel slides ─────────────────────────────────────
@@ -242,6 +242,41 @@ const dealProducts = [
   }
 ];
 
+const heroCollages = {
+  "1": {
+    title: 'Laptops & Desktop& AI & machines',
+    images: [`https://cdn.cococe.rw/show-offs/heros/images/col-1-1.jpg`,
+    `https://cdn.cococe.rw/show-offs/heros/images/col-1-2.jpg`,
+    `https://cdn.cococe.rw/show-offs/heros/images/col-1-3.jpg`,
+    `https://cdn.cococe.rw/show-offs/heros/images/col-1-4.jpg`,
+    ]
+  },
+  "2": {
+    title: 'Monitors & Gaming',
+    images: [`https://cdn.cococe.rw/show-offs/heros/images/col-2-1.jpg`,
+    `https://cdn.cococe.rw/show-offs/heros/images/col-2-2.jpg`,
+    `https://cdn.cococe.rw/show-offs/heros/images/col-2-3.jpg`,
+    `https://cdn.cococe.rw/show-offs/heros/images/col-2-4.jpg`
+    ]
+  },
+  "3": {
+    title: 'Office & Consoles',
+    images: [`https://cdn.cococe.rw/show-offs/heros/images/col-3-1.jpg`,
+    `https://cdn.cococe.rw/show-offs/heros/images/col-3-2.jpg`,
+    `https://cdn.cococe.rw/show-offs/heros/images/col-3-3.jpg`,
+    `https://cdn.cococe.rw/show-offs/heros/images/col-3-4.jpg`
+    ]
+  },
+  "4": {
+    title: 'Printers & Inks',
+    images: [`https://cdn.cococe.rw/show-offs/heros/images/col-4-1.jpg`,
+    `https://cdn.cococe.rw/show-offs/heros/images/col-4-2.jpg`,
+    `https://cdn.cococe.rw/show-offs/heros/images/col-4-3.jpg`,
+    `https://cdn.cococe.rw/show-offs/heros/images/col-4-4.jpg`
+    ]
+  }
+}
+
 // ─── Brands ───────────────────────────────────────────────────
 const brands = ['Lenovo', 'HP', 'Dell', 'ASUS', 'Samsung', 'Sony'];
 
@@ -265,8 +300,9 @@ const benefits = [
   }
 ];
 
-// ─── Exports (CommonJS) ───────────────────────────────────────
+
 module.exports = {
+  heroCollages,
   navLinks,
   heroSlides,
   categories,

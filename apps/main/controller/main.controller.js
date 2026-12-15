@@ -15,7 +15,8 @@ const {
     featuredProducts,
     dealProducts,
     brands,
-    benefits
+    benefits,
+    heroCollages
 } = require('../../../src/configs/mockups-data');
 const { title } = require('process');
 
@@ -161,6 +162,7 @@ async function renderMain(req, res) {
             layout: 'main',
             title: 'COCOCE — Technology for the Way You Live, Number 1 Digital Market in Rwanda',
             description: 'Shop laptops, computers, gaming products, accessories and more at COCOCE.',
+            heroCollages,
             heroMessages,
             cartCount: 0,
             categories,
