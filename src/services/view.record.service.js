@@ -13,28 +13,34 @@ class ViewRecordService {
         status = 'found',
         note = null
     }) {
-        if (!product_id && !listing_id) {
-            throw new Error('A product or listing is required.');
+        try {
+            if (!product_id && !listing_id) {
+                throw new Error('A product or listing is required.');
+            }
+
+            if (!user_id && !visitor_hash) {
+                throw new Error('A user or visitor identifier is required.');
+            }
+
+            const validStatuses = ['found', 'not_found', 'interested'];
+
+            if (!validStatuses.includes(status)) {
+                throw new Error('Invalid view record status.');
+            }
+
+            return await ViewRecordModel.create({
+                product_id,
+                listing_id,
+                user_id,
+                visitor_hash,
+                status,
+                note
+            });
+        } catch (error) {
+            console.error('[createViewRecord]', error);
+            return null;
         }
 
-        if (!user_id && !visitor_hash) {
-            throw new Error('A user or visitor identifier is required.');
-        }
-
-        const validStatuses = ['found', 'not_found', 'interested'];
-
-        if (!validStatuses.includes(status)) {
-            throw new Error('Invalid view record status.');
-        }
-
-        return await ViewRecordModel.create({
-            product_id,
-            listing_id,
-            user_id,
-            visitor_hash,
-            status,
-            note
-        });
     }
 
     /**

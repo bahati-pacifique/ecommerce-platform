@@ -398,7 +398,8 @@
           <div id="vendorInitial" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-light text-sm font-bold text-brand">—</div>
           <div class="min-w-0 flex-1">
             <p id="vendorName" class="truncate text-sm font-semibold text-slate-900">—</p>
-            <p class="text-[11px] text-slate-500"><span id="vendorStatus" class="capitalize">Verified</span> vendor</p>
+            <p class="text-[11px] text-slate-500">
+              <span id="vendorStatus" class="capitalize">Verified</span></p>
           </div>
           <a id="storeVisitLink" target="_blank" class="flex items-center gap-2 shrink-0 text-sm font-semibold text-brand border border-brand hover:border-brand-dark rounded px-3 py-2 hover:text-brand-dark">
             Visit store <i data-lucide="move-right"></i>
@@ -406,6 +407,15 @@
         </div>
       </div>
       <%- include('./item-listing-related') %>
+      <div class="flex flex-col gap-2 mt-5">
+        <div class="flex items-center gap-4">
+          <div class="h-px flex-1 bg-gray-300"></div>
+          <h2 class="text-lg font-semibold text-gray-500">
+            Recent Interests
+          </h2>
+        </div>
+
+      </div>
       <div class="flex flex-col gap-2 mt-5">
         <div class="flex items-center gap-4">
           <h2 class="text-lg font-semibold text-gray-900">

@@ -129,8 +129,8 @@
       const discount     = Number(item.discount_percentage) || 0;
       const regular      = item.regular_price;
       const href         = item.listing_id
-        ? `/l?l=${encodeURIComponent(item.listing_id)}`
-        : (item.id ? `/l?l=${encodeURIComponent(item.id)}` : '#');
+        ? `/l/${encodeURIComponent(item.listing_id)}?t=${item.title || item.listing_title || item.product_title}`
+        : (item.id ? `/l/${encodeURIComponent(item.id)}?t=${item.title || item.listing_title || item.product_title}` : '#');
       const productTitle = item.product_title || item.family_title || '';
       const condition    = item.condition || '';
 

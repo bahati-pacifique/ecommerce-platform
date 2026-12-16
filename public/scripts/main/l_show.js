@@ -711,7 +711,7 @@
             }
         }
 
-        setText('vendorStatus', data.vendor_verification);
+        setHTML('vendorStatus', `<span class="flex items-center gap-1"><i data-lucide="circle-check-big" class="w-4 h-4 text-brand"></i>${data.vendor_verification} vendor</span>`);
         setText('storeRating', data.store_rating);
         setText('vendorInitial', vendorName.charAt(0).toUpperCase());
 
@@ -1165,5 +1165,7 @@
             return false;
         }
     }
+
+    window.lucide?.createIcons();
 
 })();

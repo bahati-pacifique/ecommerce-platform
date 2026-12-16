@@ -64,7 +64,7 @@
         <div class="flex flex-col items-center text-center md:items-start md:text-left z-10">
           <div class="mb-3 flex items-center gap-2">
             <span class="flex h-2 w-2 rounded-full bg-red-500 animate-pulse"></span>
-            <span class="text-xs font-bold uppercase tracking-[0.1em]" style="color: <%= theme.text %>; opacity: 0.9;"><%= promo.subtitle %></span>
+            <pre class="text-xs font-bold uppercase tracking-[0.1em] whitespace-pre-wrap text-center" style="color: <%= theme.text %>; opacity: 0.9;"><%= promo.subtitle %></pre>
           </div>
 
           <a href="<%= promo.link %>" class="group inline-flex items-center gap-3 md:gap-4">
@@ -78,7 +78,7 @@
             </div>
           </a>
 
-          <p class="mt-3 max-w-md text-sm text-white/80 sm:text-base"><%= promo.text %></p>
+          <pre class="mt-3 max-w-md text-sm text-white/80 sm:text-base whitespace-pre-wrap text-center"><%= promo.text %></pre>
         </div>
       </div>
 
@@ -87,7 +87,7 @@
 
         <div class="mb-3 md:mb-4 flex items-center gap-2">
           <span class="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span class="text-xs font-bold uppercase tracking-[0.1em]" style="color: <%= theme.text %>; opacity: 0.9;">Top Picks on Sale Right Now</span>
+          <pre class="text-xs font-bold uppercase tracking-[0.1em] whitespace-pre-wrap text-center" style="color: <%= theme.text %>; opacity: 0.9;">Top Picks on Sale Right Now</pre>
         </div>
 
         <div class="flex w-full max-w-5xl items-center justify-center gap-2 sm:gap-3 md:gap-4 overflow-hidden py-2">

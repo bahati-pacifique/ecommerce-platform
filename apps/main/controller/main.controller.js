@@ -248,8 +248,9 @@ async function renderListingPage(req, res) {
 
         try {
             const user = req.user;
+            const userId = user?.userId || user.id || user.user_id;
             const uHash = clientHash(req, res);
-            createViewRecord({ listing_id: listing.id, ...(user ? { user_id: user.id } : { visitor_hash: uHash }), ...(isAvailable ? { status: 'found' } : { status: 'not_found' }) });
+            createViewRecord({ listing_id: listing.id, ...(user ? { user_id: userId } : { visitor_hash: uHash }), ...(isAvailable ? { status: 'found' } : { status: 'not_found' }) });
         } catch (error) {
             console.error('Error saving view record', error);
         }
