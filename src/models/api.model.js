@@ -1,6 +1,6 @@
 const db = require('../configs/db');
 
-class ApiModel{
+class ApiModel {
     /**
      * Returns active listings in the same category, prioritizing
      * listings belonging to the targeted family.
@@ -127,6 +127,96 @@ class ApiModel{
         const { rows } = await db.query(query, params);
 
         return rows;
+    }
+
+    static async getListingsPaginated({
+        page = 1,
+        limit = 20,
+        excludeListingId = null,
+    } = {}) {
+        page = Math.max(1, Number.parseInt(page, 10) || 1);
+        limit = Math.min(100, Math.max(1, Number.parseInt(limit, 10) || 20));
+
+        const offset = (page - 1) * limit;
+
+        const params = [];
+        const where = [
+            `l.status = 'active'`,
+            `lv.status = 'active'`,
+            `p.status = 'active'`,
+        ];
+
+        let paramIdx = 1;
+
+        if (excludeListingId) {
+            where.push(`l.id <> $${paramIdx++}`);
+            params.push(excludeListingId);
+        }
+
+        const query = `
+    SELECT
+      l.id AS listing_id,
+      COALESCE(l.title, p.title) AS listing_title,
+      l.condition,
+      p.id AS product_id,
+      p.title AS product_title,
+      f.id AS family_id,
+      f.title AS family_title,
+      lv.id AS listing_variant_id,
+      lv.sku,
+      lv.options AS variant_options,
+      c.id AS currency_id,
+      c.code AS currency_code,
+      c.symbol AS currency_symbol,
+      cp.regular_price,
+      cp.current_price,
+      cp.is_on_sale,
+      cp.discount_percentage,
+      media.storage_key AS media_key
+    FROM listings l
+    JOIN products p ON p.id = l.product_id
+    JOIN families f ON f.id = p.family_id
+    JOIN listing_variants lv ON lv.listing_id = l.id
+    JOIN currencies c
+      ON c.is_base = TRUE AND c.status = 'active'
+    JOIN listing_variant_current_prices cp
+      ON cp.listing_variant_id = lv.id AND cp.currency_id = c.id
+    LEFT JOIN LATERAL (
+      SELECT m.storage_key
+      FROM listing_variants_media m
+      WHERE m.listing_variant_id = lv.id
+        AND m.media_type = 'image'
+        AND m.is_primary = TRUE
+      ORDER BY m.created_at DESC, m.id DESC
+      LIMIT 1
+    ) media ON TRUE
+    WHERE ${where.join(' AND ')}
+    ORDER BY
+      f.title ASC,
+      cp.current_price ASC,
+      p.title ASC,
+      lv.id
+    LIMIT $${paramIdx++}
+    OFFSET $${paramIdx++}
+  `;
+
+        params.push(limit + 1, offset);
+
+        const { rows } = await db.query(query, params);
+
+        const hasNextPage = rows.length > limit;
+        if (hasNextPage) rows.pop();
+
+        return {
+            listings: rows,
+            pagination: {
+                page,
+                limit,
+                hasMore: hasNextPage,
+                hasNextPage,
+                hasPrevPage: page > 1,
+            },
+        };
     }
 }
 

@@ -406,6 +406,17 @@
         </div>
       </div>
       <%- include('./item-listing-related') %>
+      <div class="flex flex-col gap-2 mt-5">
+        <div class="flex items-center gap-4">
+          <h2 class="text-lg font-semibold text-gray-900">
+            More to pick
+          </h2>
+          <div class="h-px flex-1 bg-gray-300"></div>
+        </div>
+
+        <%- include('./items-feed', {excludeListingId: locals.listing?.id }) %>
+
+      </div>
     </div>
   </div>
 </main>
@@ -460,5 +471,4 @@
   }
 </script>
 
-<script type="module" src="/scripts/main/l_show.js">
-</script>
+<script type="module" src="/scripts/main/l_show.js"></script>

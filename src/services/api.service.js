@@ -10,6 +10,16 @@ class ApiService {
             return [];
         }
     }
+
+    static async getListingsPaginated({ page, limit, excludeListingId }) {
+        try {
+            const listings = await ApiModel.getListingsPaginated({ page, limit, excludeListingId });
+            return listings;
+        } catch (error) {
+            console.log('[getListingsPaginated]', error);
+            return [];
+        }
+    }
 }
 
 module.exports = ApiService;

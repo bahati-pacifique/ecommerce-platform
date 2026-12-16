@@ -1,0 +1,361 @@
+<%
+  // First page rendered server-side (optional but recommended for SEO/first paint).
+  // Pass `listings` and `pagination` from the controller.
+  const {
+    listings = [],
+    pagination = { page: 1, limit: 5, hasMore: true },
+    apiPath = '/items/',
+    emptyTitle = 'No listings found',
+    emptyText = 'Try adjusting your search or filters.',
+    gridCols = 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5',
+    excludeListingId = '',
+  } = locals;
+  const uid = 'feed' + Math.random().toString(36).slice(2, 8);
+%>
+
+<section id="<%= uid %>"
+         class="listing-feed relative w-full"
+         data-listing-feed
+         data-api-path="<%= apiPath %>"
+         data-page="<%= pagination.page || 1 %>"
+         data-limit="<%= pagination.limit || 20 %>"
+         data-has-more="<%= pagination.hasMore ? 'true' : 'false' %>"
+         data-exclude-listing-id="<%= excludeListingId %>">
+
+  <!-- Grid -->
+  <div data-feed-grid class="grid <%= gridCols %> gap-3 sm:gap-4"></div>
+
+  <!-- Skeleton (shown while loading a page) -->
+  <div data-feed-skeleton class="hidden grid <%= gridCols %> gap-3 sm:gap-4 mt-3 sm:mt-4">
+    <% for (let i = 0; i < 5; i++) { %>
+      <div class="animate-pulse rounded-2xl bg-white p-3 shadow-sm">
+        <div class="aspect-square w-full rounded-xl bg-slate-200"></div>
+        <div class="mt-3 h-3 w-3/4 rounded bg-slate-200"></div>
+        <div class="mt-1.5 h-3 w-1/2 rounded bg-slate-200"></div>
+        <div class="mt-2.5 h-4 w-24 rounded bg-slate-200"></div>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- Empty state -->
+  <div data-feed-empty class="hidden rounded-2xl bg-white p-10 text-center shadow-sm">
+    <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-slate-100">
+      <svg class="h-6 w-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" />
+      </svg>
+    </div>
+    <h2 class="mt-4 text-base font-bold text-slate-900"><%= emptyTitle %></h2>
+    <p class="mt-1 text-sm text-slate-500"><%= emptyText %></p>
+  </div>
+
+  <!-- Error state -->
+  <div data-feed-error class="hidden mt-4 rounded-2xl border border-rose-200 bg-white p-6 text-center shadow-sm">
+    <p class="text-sm font-semibold text-rose-700" data-feed-error-msg>Could not load more listings.</p>
+    <button type="button" data-feed-retry
+            class="mt-3 rounded-lg bg-brand px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-dark">
+      Try again
+    </button>
+  </div>
+
+  <!-- Sentinel: observer watches this to know when to fetch the next page -->
+  <div data-feed-sentinel aria-hidden="true" class="h-1"></div>
+
+  <div data-feed-end class="hidden mt-6 text-center text-xs font-semibold uppercase tracking-wider text-slate-400">
+    That's it
+  </div>
+</section>
+
+<script type="module">
+  (function() {
+    'use strict';
+
+    const root = document.getElementById('<%= uid %>');
+    if (!root) return;
+
+    const gridEl      = root.querySelector('[data-feed-grid]');
+    const skeletonEl  = root.querySelector('[data-feed-skeleton]');
+    const emptyEl     = root.querySelector('[data-feed-empty]');
+    const errorEl     = root.querySelector('[data-feed-error]');
+    const errorMsgEl  = root.querySelector('[data-feed-error-msg]');
+    const retryBtn    = root.querySelector('[data-feed-retry]');
+    const sentinel    = root.querySelector('[data-feed-sentinel]');
+    const endEl       = root.querySelector('[data-feed-end]');
+
+    const CDN      = 'https://cdn.cococe.rw/';
+    const API_BASE = `${window.__APP__?.protocal || 'https://'}api.${window.__APP__?.domainName || 'cococe.rw'}`;
+
+    const EXCLUDE_ID = root.dataset.excludeListingId || '';
+
+    const state = {
+      page: Number(root.dataset.page) || 1,
+      limit: Number(root.dataset.limit) || 20,
+      hasMore: root.dataset.hasMore === 'true',
+      loading: false,
+      error: false,
+    };
+
+    const seen = new Set();
+
+    // ── Helpers ────────────────────────────────────────────────────
+    function imgUrl(key) {
+      if (!key) return '';
+      return /^https?:\/\//i.test(key) ? key : CDN + String(key).replace(/^\/+/, '');
+    }
+
+    function money(v) {
+      const n = Number(v);
+      if (!Number.isFinite(n)) return '';
+      return 'FRw ' + n.toLocaleString('en-RW');
+    }
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function cardKey(item) {
+      return item.listing_id || item.id || '';
+    }
+
+    function renderCard(item) {
+      const title        = item.title || item.listing_title || item.product_title || 'Listing';
+      const img          = imgUrl(item.media_key || item.image || item.image_url || item.primary_image || item.storage_key);
+      const price        = item.current_price ?? item.price ?? item.regular_price;
+      const isSale       = !!item.is_on_sale;
+      const discount     = Number(item.discount_percentage) || 0;
+      const regular      = item.regular_price;
+      const href         = item.listing_id
+        ? `/l?l=${encodeURIComponent(item.listing_id)}`
+        : (item.id ? `/l?l=${encodeURIComponent(item.id)}` : '#');
+      const productTitle = item.product_title || item.family_title || '';
+      const condition    = item.condition || '';
+
+      return `
+        <a href="${href}"
+           class="group flex flex-col overflow-hidden rounded-2xl bg-white p-3 shadow-sm transition hover:shadow-md">
+          <div class="aspect-square w-full overflow-hidden rounded-xl bg-slate-100">
+            ${img
+              ? `<img src="${img}" alt="${esc(title)}" loading="lazy" decoding="async"
+                      class="h-full w-full object-contain transition duration-200 group-hover:scale-105">`
+              : `<div class="h-full w-full flex items-center justify-center text-slate-300">
+                   <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                           d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2m2-2 3-3a2 2 0 0 1 3 0l3 3m0 0 2-2a2 2 0 0 1 3 0l1 1"/>
+                   </svg>
+                 </div>`}
+          </div>
+
+          <div class="mt-2.5 line-clamp-2 min-h-[2.5rem] text-sm font-semibold text-slate-900">
+            ${esc(title)}
+          </div>
+
+          ${productTitle ? `<p class="mt-0.5 truncate text-[11px] text-slate-500">${esc(productTitle)}</p>` : ''}
+
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span class="text-sm font-extrabold text-slate-950">${money(price)}</span>
+            ${isSale && regular
+              ? `<span class="text-[11px] text-slate-400 line-through">${money(regular)}</span>` : ''}
+            ${isSale && discount > 0
+              ? `<span class="rounded-full bg-brand px-1.5 py-0.5 text-[9px] font-bold text-white">-${Math.round(discount)}%</span>`
+              : ''}
+          </div>
+
+          ${condition
+            ? `<span class="mt-1.5 inline-flex w-max rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold capitalize text-slate-600">${esc(condition)}</span>`
+            : ''}
+        </a>`;
+    }
+
+    // ── State rendering ───────────────────────────────────────────
+    function setLoading(on) {
+      state.loading = on;
+      skeletonEl.classList.toggle('hidden', !on);
+      if (on) {
+        errorEl.classList.add('hidden');
+        // Skeleton goes *below* existing grid content so it reads as "more coming"
+        gridEl.after(skeletonEl);
+      }
+    }
+
+    function showError(msg) {
+      state.error = true;
+      errorMsgEl.textContent = msg || 'Could not load more listings.';
+      errorEl.classList.remove('hidden');
+      endEl.classList.add('hidden');
+    }
+
+    function hideError() {
+      state.error = false;
+      errorEl.classList.add('hidden');
+    }
+
+    function appendCards(items) {
+      const fresh = items.filter(it => {
+        const id = cardKey(it);
+        if (!id) return false;
+        if (id === EXCLUDE_ID) return false;   // belt-and-braces
+        if (seen.has(id)) return false;
+        seen.add(id);
+        return true;
+      });
+      if (!fresh.length) return;
+
+      const html = fresh.map(renderCard).join('');
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      while (tmp.firstChild) gridEl.appendChild(tmp.firstChild);
+    }
+
+    function showEmptyIfNeeded() {
+      if (gridEl.children.length === 0) {
+        emptyEl.classList.remove('hidden');
+        endEl.classList.add('hidden');
+      }
+    }
+
+    function showEnd() {
+      endEl.classList.remove('hidden');
+      sentinel.style.display = 'none';
+    }
+
+    // ── Hydrate preloaded items (SSR) ─────────────────────────────
+    const preloaded = window.__LISTINGS_PRELOAD__;
+    if (Array.isArray(preloaded) && preloaded.length) {
+      preloaded.forEach(it => {
+        const id = cardKey(it);
+        if (id) seen.add(id);
+      });
+      appendCards(preloaded);
+    }
+
+    // ── Sentinel visibility helper ────────────────────────────────
+    function sentinelNearViewport(buffer = 400) {
+      if (!sentinel || sentinel.style.display === 'none') return false;
+      const r = sentinel.getBoundingClientRect();
+      return r.top < window.innerHeight + buffer;
+    }
+
+    // ── Fetching ──────────────────────────────────────────────────
+    let abortCtrl = null;
+
+    async function loadMore() {
+      if (state.loading || !state.hasMore || state.error) return;
+
+      state.page += 1;
+      setLoading(true);
+      hideError();
+
+      if (abortCtrl) abortCtrl.abort();
+      abortCtrl = new AbortController();
+
+      try {
+        const res = await axios.get(`${API_BASE}${root.dataset.apiPath}`, {
+          params: {
+            page: state.page,
+            limit: state.limit,
+            excludeListingId: EXCLUDE_ID,
+          },
+          withCredentials: true,
+          signal: abortCtrl.signal,
+        });
+
+        const raw = res.data;
+        const items =
+          Array.isArray(raw) ? raw :
+          Array.isArray(raw?.data) ? raw.data :
+          Array.isArray(raw?.result) ? raw.result :
+          Array.isArray(raw?.listings) ? raw.listings : [];
+
+        const meta = raw?.meta || raw?.pagination || {};
+        const hasMore =
+          typeof meta.hasMore === 'boolean' ? meta.hasMore :
+          typeof meta.has_more === 'boolean' ? meta.has_more :
+          items.length >= state.limit;
+
+        appendCards(items);
+        state.hasMore = hasMore && items.length > 0;
+
+        if (!state.hasMore) showEnd();
+        showEmptyIfNeeded();
+      } catch (err) {
+        if (err.name === 'CanceledError' || err.code === 'ERR_CANCELED') return;
+        console.error('[listing-feed]', err);
+        // Roll back so retry re-fetches the same page
+        state.page -= 1;
+        showError(err.response?.data?.message || 'Could not load more listings.');
+      } finally {
+        setLoading(false);
+
+        // KEY FIX: keep filling the viewport if the sentinel is still visible.
+        // Runs on a frame boundary so layout reflects the newly appended cards.
+        if (state.hasMore && !state.error) {
+          requestAnimationFrame(() => {
+            if (sentinelNearViewport()) loadMore();
+          });
+        }
+      }
+    }
+
+    // ── IntersectionObserver on the sentinel ──────────────────────
+    function init() {
+      if (!state.hasMore) {
+        showEnd();
+        showEmptyIfNeeded();
+        return;
+      }
+
+      if (!('IntersectionObserver' in window)) {
+        // Fallback: scroll listener
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            ticking = false;
+            if (sentinelNearViewport(200)) loadMore();
+          });
+        }, { passive: true });
+
+        // Also try to fill the initial viewport
+        requestAnimationFrame(() => {
+          if (sentinelNearViewport()) loadMore();
+        });
+        return;
+      }
+
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            loadMore();
+            break;
+          }
+        }
+      }, {
+        rootMargin: '400px 0px',
+        threshold: 0,
+      });
+
+      io.observe(sentinel);
+
+      // Clean up when the section leaves the DOM
+      const mo = new MutationObserver(() => {
+        if (!document.body.contains(sentinel)) {
+          io.disconnect();
+          mo.disconnect();
+        }
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+
+    retryBtn?.addEventListener('click', () => {
+      state.error = false;
+      loadMore();
+    });
+
+    init();
+  })();
+</script>

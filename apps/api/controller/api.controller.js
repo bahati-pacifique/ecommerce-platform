@@ -571,6 +571,20 @@ async function removeUserProfileImage(req, res) {
     }
 }
 
+async function getListingsPaginated(req, res) {
+    const user = req.user;
+
+    try {
+        const { page, limit, excludeListingId } = req.query;
+        const listings = await ApiService.getListingsPaginated({page, limit, excludeListingId});
+
+        return res.json(listings)
+    } catch (error) {
+        console.log(`[getListingPaginated]`, error);
+        return [];
+    }
+}
+
 async function getSimilarListings(req, res) {
     try {
         const listingId = req.params.listingId;
@@ -583,7 +597,7 @@ async function getSimilarListings(req, res) {
         return res.json(listings);
     } catch (error) {
         console.error('[getSimilarListings]', error);
-        return res.status(500).json({message: 'Unable to get listings — Internal error'})
+        return res.status(500).json({ message: 'Unable to get listings — Internal error' })
     }
 }
 
@@ -1224,5 +1238,6 @@ module.exports = {
     updateVendorProfile,
     removeUserProfileImage,
 
+    getListingsPaginated,
     getSimilarListings,
 }

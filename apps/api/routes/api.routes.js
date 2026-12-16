@@ -86,12 +86,13 @@ router.get('/vendor/data/overview/', business, BusinessController.getVendorOverv
 
 router.put('/business/profile', business, apiController.updateVendorProfile);
 
-/** Catalog routes —————————————————————————————— */
+/* Catalog routes —————————————————————————————— */
 
 router.get('/catalog/s', session, catalogController.searchCatalogByKey);
 router.post('/catalog/s', session, catalogController.searchCatatlogByImage);
 
-/**View routes */
-router.get('/listings/:listingId/similar', apiController.getSimilarListings);
+/* View data routes */
+router.get('/items/', session, apiController.getListingsPaginated);
+router.get('/listings/:listingId/similar', session, apiController.getSimilarListings);
 
 module.exports = router;
