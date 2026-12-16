@@ -6,6 +6,8 @@ const { clearAuthentication, acceptsHtml, getCustomerLatestSearches } = require(
 const authServices = require('../../../src/services/auth.services');
 const { clientHash } = require('../../../util/authTokens');
 
+const { createViewRecord } = require('../../../src/services/view.record.service');
+
 const MainService = require('../service/main.services');
 
 const {
@@ -115,7 +117,7 @@ function renderLaunchPage(req, res) {
 
 async function renderMain(req, res) {
     const user = req.user;
-    
+
     // Parse and cap query parameters to prevent abuse
     const parsePositiveInt = (val, fallback, max = 100) => {
         const parsed = parseInt(val, 10);
@@ -221,6 +223,7 @@ async function renderListingPage(req, res) {
     };
 
     try {
+
         const { listingId } = req.params;
 
         // Fetch independent data concurrently
@@ -241,6 +244,14 @@ async function renderListingPage(req, res) {
                 message: 'This item is currently not available',
                 categories,
             });
+        }
+
+        try {
+            const user = req.user;
+            const uHash = clientHash(req, res);
+            createViewRecord({ listing_id: listing.id, ...(user ? { user_id: user.id } : { visitor_hash: uHash }), ...(isAvailable ? { status: 'found' } : { status: 'not_found' }) });
+        } catch (error) {
+            console.error('Error saving view record', error);
         }
 
         return res.status(200).render('partials/main/listing', {

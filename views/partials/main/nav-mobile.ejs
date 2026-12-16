@@ -1,5 +1,81 @@
 <div id="mobile-menu" class="hidden border-b border-gray-200 bg-white md:hidden">
   <nav class="mx-auto max-w-cococe px-4 py-4">
+
+    <!-- ═══════════ ACCOUNT ACTIONS ═══════════ -->
+    <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-gray-500">Account</p>
+
+    <div class="mb-4 grid grid-cols-2 gap-2">
+      <a href="/auth/signin"
+         class="rounded-lg bg-brand px-3 py-2.5 text-center text-sm font-bold text-white transition hover:bg-brand-dark">
+        Sign in
+      </a>
+      <a href="/auth/register"
+         class="rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-center text-sm font-semibold text-gray-800 transition hover:bg-gray-50">
+        Register
+      </a>
+    </div>
+
+    <ul class="mb-5 divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white text-sm">
+      <li>
+        <a href="/messages" target="_blank"
+           class="flex items-center gap-3 px-4 py-3 text-gray-700 transition hover:bg-brand-light hover:text-brand">
+          <i data-lucide="message-square" class="h-4 w-4 shrink-0 text-gray-400"></i>
+          <span class="flex-1 truncate">Message center</span>
+          <span class="rounded-full bg-brand px-1.5 py-0.5 text-[10px] font-bold text-white">3</span>
+        </a>
+      </li>
+      <li>
+        <a href="/wishlist" target="_blank"
+           class="flex items-center gap-3 px-4 py-3 text-gray-700 transition hover:bg-brand-light hover:text-brand">
+          <i data-lucide="heart" class="h-4 w-4 shrink-0 text-gray-400"></i>
+          <span class="flex-1 truncate">Wishlist</span>
+        </a>
+      </li>
+      <li>
+        <a href="/orders" target="_blank"
+           class="flex items-center gap-3 px-4 py-3 text-gray-700 transition hover:bg-brand-light hover:text-brand">
+          <i data-lucide="package-check" class="h-4 w-4 shrink-0 text-gray-400"></i>
+          <span class="flex-1 truncate">Orders</span>
+        </a>
+      </li>
+      <li>
+        <a href="/watched-history" target="_blank"
+           class="flex items-center gap-3 px-4 py-3 text-gray-700 transition hover:bg-brand-light hover:text-brand">
+          <i data-lucide="rotate-cw-clock" class="h-4 w-4 shrink-0 text-gray-400 group-hover/item:text-brand"></i>
+          <span class="flex-1 truncate">History</span>
+        </a>
+      </li>
+      <li>
+        <a href="/become-a-vendor"
+           class="flex items-center gap-3 px-4 py-3 text-gray-700 transition hover:bg-brand-light hover:text-brand">
+          <i data-lucide="store" class="h-4 w-4 shrink-0 text-gray-400"></i>
+          <span class="flex-1 truncate">Become a vendor</span>
+        </a>
+      </li>
+      <li>
+        <a href="/resell"
+           class="flex items-center gap-3 px-4 py-3 text-gray-700 transition hover:bg-brand-light hover:text-brand">
+          <i data-lucide="repeat" class="h-4 w-4 shrink-0 text-gray-400"></i>
+          <span class="flex-1 truncate">Resell</span>
+        </a>
+      </li>
+      <li>
+        <a href="/help"
+           class="flex items-center gap-3 px-4 py-3 text-gray-700 transition hover:bg-brand-light hover:text-brand">
+          <i data-lucide="headset" class="h-4 w-4 shrink-0 text-gray-400"></i>
+          <span class="flex-1 truncate">Help center</span>
+        </a>
+      </li>
+      <li>
+        <a href="/issues-reports"
+           class="flex items-center gap-3 px-4 py-3 text-gray-700 transition hover:bg-brand-light hover:text-brand">
+          <i data-lucide="message-circle-question-mark" class="h-4 w-4 shrink-0 text-gray-400"></i>
+          <span class="flex-1 truncate">Report an issue</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- ═══════════ SHOP BY CATEGORY ═══════════ -->
     <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-gray-500">Shop</p>
     <div class="grid grid-cols-2 gap-2">
       <% categories.forEach(cat => { %>
