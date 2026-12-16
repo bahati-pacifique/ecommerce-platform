@@ -399,29 +399,31 @@
           <div class="min-w-0 flex-1">
             <p id="vendorName" class="truncate text-sm font-semibold text-slate-900">—</p>
             <p class="text-[11px] text-slate-500">
-              <span id="vendorStatus" class="capitalize">Verified</span></p>
+              <span id="vendorStatus" class="capitalize">Verified</span>
+            </p>
           </div>
           <a id="storeVisitLink" target="_blank" class="flex items-center gap-2 shrink-0 text-sm font-semibold text-brand border border-brand hover:border-brand-dark rounded px-3 py-2 hover:text-brand-dark">
             Visit store <i data-lucide="move-right"></i>
           </a>
         </div>
       </div>
-      <%- include('./item-listing-related') %>
+      <%- include('./item-listing-related', {category:locals.listing?.category, id: locals.listing?.c_id}) %>
       <div class="flex flex-col gap-2 mt-5">
-        <div class="flex items-center gap-4">
-          <div class="h-px flex-1 bg-gray-300"></div>
-          <h2 class="text-lg font-semibold text-gray-500">
+        <div class="flex items-center gap-3">
+          <hr class="flex-1 border-t border-gray-200" />
+          <h2 class="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-brand bg-brand/10 border border-brand/20 rounded-full shadow-xs">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
             Recent Interests
           </h2>
         </div>
-
       </div>
+
       <div class="flex flex-col gap-2 mt-5">
         <div class="flex items-center gap-4">
-          <h2 class="text-lg font-semibold text-gray-900">
+          <h2 class="text-lg font-semibold text-brand/70">
             More to pick
           </h2>
-          <div class="h-px flex-1 bg-gray-300"></div>
+          <hr class="border-t flex-1 border-gray-300">
         </div>
 
         <%- include('./items-feed', {excludeListingId: locals.listing?.id }) %>

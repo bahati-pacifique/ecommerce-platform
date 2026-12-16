@@ -335,6 +335,11 @@
             });
 
             const raw = res.data;
+
+            if (Array.isArray(raw) && raw.length <= 0) {
+                root.classList.add('hidden')
+            }
+
             const items =
                 Array.isArray(raw) ? raw :
                     Array.isArray(raw?.data) ? raw.data :

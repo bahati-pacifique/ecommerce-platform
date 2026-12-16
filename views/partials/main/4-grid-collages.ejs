@@ -13,7 +13,7 @@
       <%= collage.title || 'Explore more' %>
     </h3>
 
-    <div class="grid grid-cols-2 gap-2">
+    <div class="grid grid-cols-2 gap-3">
       <% collage.images?.forEach((url) => { %>
       <img loading="lazy" src="<%= url %>" class="w-full aspect-square object-cover rounded-lg" />
       <% }) %>

@@ -1,7 +1,93 @@
 const db = require('../configs/db');
 
 class ListingModel {
-    
+
+    static async searchListingByStore(storeId, query, { limit = 5 } = {}) {
+        const { rows } = await db.query(`
+            SELECT
+            l.id,
+            l.title,
+            l.description,
+
+            (
+                SELECT pv.sku
+                FROM listing_variants lv
+                JOIN product_variants pv
+                    ON pv.id = lv.product_variant_id
+                WHERE lv.listing_id = l.id
+                ORDER BY lv.id
+                LIMIT 1
+            ) AS sku,
+
+            (
+                SELECT lvm.storage_key
+                FROM listing_variants_media lvm
+                JOIN listing_variants lv
+                    ON lv.id = lvm.listing_variant_id
+                WHERE lv.listing_id = l.id
+                  AND lvm.is_primary = TRUE
+                ORDER BY lvm.id
+                LIMIT 1
+            ) AS image_url,
+
+            COALESCE((
+                SELECT jsonb_agg(
+                    jsonb_build_object(
+                        'id', lv.id,
+                        'product_variant_id', pv.id,
+                        'sku', pv.sku,
+                        'attributes', COALESCE(
+                            (
+                                SELECT jsonb_agg(
+                                    jsonb_build_object(
+                                        'id', a.id,
+                                        'name', a.title,
+                                        'value_id', av.id,
+                                        'value', av.value
+                                    )
+                                    ORDER BY a.title
+                                )
+                                FROM variant_attribute_values vav
+                                JOIN attribute_values av
+                                    ON av.id = vav.attribute_value_id
+                                JOIN attributes a
+                                    ON a.id = av.attribute_id
+                                WHERE vav.variant_id = pv.id
+                            ),
+                            '[]'::jsonb
+                        ),
+                        'image_url', (
+                            SELECT lvm.storage_key
+                            FROM listing_variants_media lvm
+                            WHERE lvm.listing_variant_id = lv.id
+                            AND lvm.is_primary = TRUE
+                            ORDER BY lvm.id
+                            LIMIT 1
+                        )
+                    )
+                    ORDER BY lv.id
+                )
+                FROM listing_variants lv
+                JOIN product_variants pv
+                    ON pv.id = lv.product_variant_id
+                WHERE lv.listing_id = l.id
+            ), '[]'::jsonb) AS variants
+
+            FROM listings l
+
+            WHERE l.store_id = $1
+            AND l.status = 'active'
+            AND (
+                l.title ILIKE $2
+                OR l.search_vector @@ plainto_tsquery('english', $3)
+            )
+
+            ORDER BY l.title ASC
+            LIMIT $4;
+    `, [storeId, `%${query}%`, query, limit]);
+
+        return rows;
+    }
 
     static async getListingsByStore(storeId, {
         page = 1,

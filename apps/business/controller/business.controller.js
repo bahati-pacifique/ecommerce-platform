@@ -1038,7 +1038,7 @@ async function searchUnit(req, res) {
 async function searchListingByStore(req, res) {
     const storeId = req.params.storeId;
     try {
-        const { query, limit } = req.query;
+        const { query, limit = 7 } = req.query;
         const result = await ListingService.searchListingByStore(storeId, query, { limit });
         return res.json(result);
     } catch (error) {
