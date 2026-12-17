@@ -329,7 +329,7 @@
 
         try {
             const base = `${window.__APP__?.protocal || 'https://'}api.${window.__APP__?.domainName || 'cococe.rw'}`;
-            const res = await axios.get(`${base}/listings/${listingId}/similar`, {
+            const res = await axios.get(`${base}/items/${listingId}/similar`, {
                 params: { family: family || '', category: category || '' },
                 withCredentials: true,
             });
@@ -1134,38 +1134,20 @@
         if (Number(qtyEl.value) > max) qtyEl.value = max;
     });
 
-    async function getSimilarListings(id, family = '', category = '') {
-        try {
-            const response = await axios.get(`${__APP__.protocal}api.${__APP__.domainName}/listings/${id}/similar`,
-                {
-                    params: {
-                        family,
-                        category
-                    },
-                    withCredentials: true
-                }
-            );
-            console.log(response.data);
-        } catch (error) {
-            console.error(error);
-
-        }
-    }
-
     async function isVideoAvailable(url) {
         if (!url) return false;
         try {
-            // HEAD avoids downloading the file body — server just returns status + headers.
+
             const res = await fetch(url, {
                 method: 'HEAD',
                 mode: 'cors',
                 credentials: 'omit',
                 cache: 'no-store',
             });
-            // Some CDNs reject HEAD — treat 2xx as ok
+
             return res.ok || res.status === 206;
         } catch (err) {
-            // Network error, CORS failure, timeout → treat as unavailable
+
             console.warn('[video] HEAD probe failed:', err);
             return false;
         }

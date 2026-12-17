@@ -7,7 +7,9 @@ const FileServices = require('../../../src/services/file.service');
 
 const ApiService = require('../../../src/services/api.service');
 
-const { convertToWebp } = require('../../../src/services/media.service');
+//const { convertToWebp } = require('../../../src/services/media.service');
+const { clientHash } = require('../../../util/authTokens')
+
 
 //const qs = require('qs');
 
@@ -576,12 +578,33 @@ async function getListingsPaginated(req, res) {
 
     try {
         const { page, limit, excludeListingId } = req.query;
-        const listings = await ApiService.getListingsPaginated({page, limit, excludeListingId});
+        const listings = await ApiService.getListingsPaginated({ page, limit, excludeListingId });
 
         return res.json(listings)
     } catch (error) {
         console.log(`[getListingPaginated]`, error);
-        return [];
+        return res.status(500).json({
+            message: 'Unable to get items — Internal Error',
+        });
+    }
+}
+
+async function getPersonalizedListings(req, res) {
+    try {
+        const user = req.user;
+        const userId = user?.userId || user?.user_id || user?.id;
+        const visitorHash = clientHash(req, res);
+
+        const exclude = req.query.exclude;
+        
+        const items = await ApiService.getPersonalizedListings({ userId, visitorHash, excludeListingIds: [exclude] });
+
+        return res.json(items);
+    } catch (error) {
+        console.log('[getPersonalizedListings]', error);
+        return res.status(500).json({
+            message: 'Unable to get items — Internal Error',
+        });
     }
 }
 
@@ -591,8 +614,6 @@ async function getSimilarListings(req, res) {
         const { category, family } = req.query;
 
         const listings = await ApiService.getListingInSameCategoryOrderedByFamily(category, family, listingId);
-
-        console.log('Similar: ', listings)
 
         return res.json(listings);
     } catch (error) {
@@ -1240,4 +1261,5 @@ module.exports = {
 
     getListingsPaginated,
     getSimilarListings,
+    getPersonalizedListings,
 }

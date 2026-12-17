@@ -135,6 +135,8 @@ async function renderMain(req, res) {
     try {
         const uHash = clientHash(req, res);
 
+        console.log(uHash);
+
         // Run all independent data fetches in parallel
         const [
             categories,
@@ -239,7 +241,7 @@ async function renderListingPage(req, res) {
                 ...viewDefaults,
                 title: 'Listing Unavailable',
                 listing: null,
-                category: listing.category,
+                category: listing?.category,
                 family: listing.family,
                 message: 'This item is currently not available',
                 categories,
@@ -248,7 +250,7 @@ async function renderListingPage(req, res) {
 
         try {
             const user = req.user;
-            const userId = user?.userId || user.id || user.user_id;
+            const userId = user?.userId || user?.id || user?.user_id;
             const uHash = clientHash(req, res);
             createViewRecord({ listing_id: listing.id, ...(user ? { user_id: userId } : { visitor_hash: uHash }), ...(isAvailable ? { status: 'found' } : { status: 'not_found' }) });
         } catch (error) {

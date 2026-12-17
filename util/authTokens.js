@@ -329,7 +329,7 @@ function attachRequestSearchQueries(searchKey, req, res) {
  * @param {import('express').Request} req HTTP request
  * @returns {string[]} Array of search queries
  */
-function getCustomerLatestSearches(req) {
+function getLatestSearches(req) {
     const cookieName = 'recent_searches';
 
     try {
@@ -389,6 +389,8 @@ module.exports = {
     allowRedirect,
     sameNetwork,
 
+    getLatestSearches,
+    
     encryptCookieData,
     decryptCookieData,
 

@@ -93,6 +93,7 @@ router.post('/catalog/s', session, catalogController.searchCatatlogByImage);
 
 /* View data routes */
 router.get('/items/', session, apiController.getListingsPaginated);
-router.get('/listings/:listingId/similar', session, apiController.getSimilarListings);
+router.get('/items/:listingId/similar', session, apiController.getSimilarListings);
+router.get('/items/personalized', session, apiController.getPersonalizedListings);
 
 module.exports = router;

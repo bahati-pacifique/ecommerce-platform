@@ -28,7 +28,8 @@ class ViewRecordService {
                 throw new Error('Invalid view record status.');
             }
 
-            return await ViewRecordModel.create({
+            
+            const record = await ViewRecordModel.create({
                 product_id,
                 listing_id,
                 user_id,
@@ -36,6 +37,11 @@ class ViewRecordService {
                 status,
                 note
             });
+
+            console.log('Record created');
+
+            return record;
+            
         } catch (error) {
             console.error('[createViewRecord]', error);
             return null;

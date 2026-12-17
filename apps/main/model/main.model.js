@@ -607,9 +607,9 @@ class MainModel {
     }
 
     /**
- * Returns personalized active listings based on a visitor's
- * recent search and product engagement history.
- */
+     * Returns personalized active listings based on a visitor's
+     * recent search and product engagement history.
+     */
     static async getPersonalizedListings({
         userId = null,
         visitorHash = null,
