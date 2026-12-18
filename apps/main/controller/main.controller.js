@@ -135,8 +135,6 @@ async function renderMain(req, res) {
     try {
         const uHash = clientHash(req, res);
 
-        console.log(uHash);
-
         // Run all independent data fetches in parallel
         const [
             categories,
@@ -216,6 +214,9 @@ async function renderMain(req, res) {
     }
 }
 
+const { buildListingHeadPayload } = require('../../../util/listingHead');
+const { generateOgCard, fetchMediaBuffer } = require('../../../util/ogImage');
+
 async function renderListingPage(req, res) {
     const viewDefaults = {
         layout: 'main',
@@ -224,11 +225,12 @@ async function renderListingPage(req, res) {
         domainName,
     };
 
-    try {
+    const baseUrl = `${protocal}${domainName}`;
+    const mediaBaseUrl = process.env.MEDIA_BASE_URL || baseUrl;
 
+    try {
         const { listingId } = req.params;
 
-        // Fetch independent data concurrently
         const [listing, categories] = await Promise.all([
             MainService.getListing(listingId),
             MainService.getCategories(),
@@ -236,29 +238,79 @@ async function renderListingPage(req, res) {
 
         const isAvailable = ['active', 'available'].includes(listing?.status);
 
+        /* ---- 404 / unavailable ---- */
         if (!listing || !isAvailable) {
+            const head = buildListingHeadPayload(null, {
+                baseUrl,
+                mediaBaseUrl,
+                canonicalPath: `/l/${listingId}`,
+            });
+
             return res.status(404).render('partials/main/listing', {
                 ...viewDefaults,
+                ...head,
                 title: 'Listing Unavailable',
                 listing: null,
                 category: listing?.category,
-                family: listing.family,
+                family: listing?.family,
                 message: 'This item is currently not available',
                 categories,
             });
         }
 
+        /* ---- Generate OG card (optional; degrades gracefully) ---- */
+        let ogImageOverride;
+        const primaryMedia = listing.product_media?.[0];
+        if (primaryMedia?.storage_key) {
+            try {
+                const sourceBuffer = await fetchMediaBuffer(
+                    primaryMedia.storage_key,
+                    mediaBaseUrl
+                );
+                const card = await generateOgCard({
+                    sourceBuffer,
+                    sourceKey: primaryMedia.storage_key,
+                    bgColor: '#0f172a',
+                    format: 'jpg',
+                });
+                ogImageOverride = `${baseUrl}${card.url}`;
+            } catch (err) {
+                console.error('[og-card] generation failed, falling back:', err.message);
+            }
+        }
+
+        /* ---- Head payload ---- */
+        const head = buildListingHeadPayload(listing, {
+            baseUrl,
+            mediaBaseUrl,
+            canonicalPath: `/l/${listing.id || listing.product_id}`,
+            ogImageOverride,
+            // Add locales only for languages you actually serve:
+            locales: [{ code: 'en-RW', lang: 'en' }],
+            hreflangMode: 'query',
+            // Wire these only if those routes exist:
+            // categoryUrl: (c) => `${baseUrl}/categories/${encodeURIComponent(c.toLowerCase())}`,
+            // familyUrl: (f) => `${baseUrl}/families/${encodeURIComponent(f.toLowerCase().replace(/\s+/g, '-'))}`,
+        });
+
+        /* ---- View record (fire-and-forget) ---- */
         try {
             const user = req.user;
             const userId = user?.userId || user?.id || user?.user_id;
             const uHash = clientHash(req, res);
-            createViewRecord({ listing_id: listing.id, ...(user ? { user_id: userId } : { visitor_hash: uHash }), ...(isAvailable ? { status: 'found' } : { status: 'not_found' }) });
+            createViewRecord({
+                listing_id: listing.id,
+                ...(user ? { user_id: userId } : { visitor_hash: uHash }),
+                status: 'found',
+            });
         } catch (error) {
             console.error('Error saving view record', error);
         }
 
+        /* ---- 200 ---- */
         return res.status(200).render('partials/main/listing', {
             ...viewDefaults,
+            ...head,
             title: listing.title,
             listing,
             message: '',
@@ -267,8 +319,15 @@ async function renderListingPage(req, res) {
     } catch (error) {
         console.error('[renderListingPage]', error);
 
+        const head = buildListingHeadPayload(null, {
+            baseUrl,
+            mediaBaseUrl,
+            canonicalPath: req.originalUrl,
+        });
+
         return res.status(500).render('partials/main/listing', {
             ...viewDefaults,
+            ...head,
             title: 'Error',
             listing: null,
             message: 'Something went wrong while loading this listing.',

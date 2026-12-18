@@ -308,7 +308,6 @@
               </div>
             </div>
 
-            <!-- CUSTOMER ACTIONS -->
             <div class="mt-5 flex flex-col gap-2">
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Quantity</label>
               <div class="flex items-stretch gap-2">
@@ -368,7 +367,7 @@
           <div>
             <%- include('./options-accordion', { options: listing?.options || {} }) %>
           </div>
-          <h2 class="text-base font-bold text-slate-950 sm:text-2xl mt-2">Descriptions</h2>
+          <h2 class="text-base font-bold text-slate-950 sm:text-2xl mt-2 mb-1"></h2>
           <div id="listingDescription" class="prose prose-sm mt-3 max-w-none text-slate-700
                       prose-headings:font-bold prose-headings:text-slate-900
                       prose-a:text-brand prose-a:no-underline hover:prose-a:underline
@@ -402,22 +401,15 @@
               <span id="vendorStatus" class="capitalize">Verified</span>
             </p>
           </div>
+          <button id="messageVendor" target="_blank" class="flex items-center gap-2 shrink-0 text-sm font-semibold text-gray-700 border border-gray-700 hover:border-gray-800 hover:text-gray-800 rounded px-3 py-2 hover:text-brand-dark">
+            <i data-lucide="mail-pen"></i> <span class="hidden md:block">Message Seller</span>
+          </button>
           <a id="storeVisitLink" target="_blank" class="flex items-center gap-2 shrink-0 text-sm font-semibold text-brand border border-brand hover:border-brand-dark rounded px-3 py-2 hover:text-brand-dark">
-            Visit store <i data-lucide="move-right"></i>
+            <span class="hidden md:block">Visit store</span> <i data-lucide="move-right"></i>
           </a>
         </div>
       </div>
       <%- include('./item-listing-related', {category:locals.listing?.category, id: locals.listing?.c_id}) %>
-
-      <!-- <div class="flex flex-col gap-2 mt-5">
-        <div class="flex items-center gap-3">
-          <hr class="flex-1 border-t border-gray-200" />
-          <h2 class="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-brand bg-brand/10 border border-brand/20 rounded-full shadow-xs">
-            <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
-            Recent Interests
-          </h2>
-        </div>
-      </div> -->
 
       <%- include('./personalized-items', { locals, exclude: locals.listing?.id }) %>
 

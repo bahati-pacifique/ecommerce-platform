@@ -8,3 +8,4 @@ node_modules/
 *.sqlite3
 fcm.json
 dist/
+public/og-cache/

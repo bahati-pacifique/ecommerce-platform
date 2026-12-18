@@ -1,4 +1,3 @@
-/* HTML: <div class="loader"></div> */
 .d-spinner {
     width: 50px;
     aspect-ratio: 1;
@@ -32,7 +31,6 @@
     }
 }
 
-/*================ C-loader ========================*/
 .c-loader {
     fill: transparent;
     stroke: var(--color-brand);

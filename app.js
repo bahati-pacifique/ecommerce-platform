@@ -97,4 +97,12 @@ if (!isProduction) {
     app.use('/admin', adminRoutes)
 }
 
+app.use(
+  '/og-cache',
+  express.static(path.join(process.cwd(), 'public', 'og-cache'), {
+    maxAge: '30d',
+    immutable: true,
+  })
+);
+
 module.exports = app;

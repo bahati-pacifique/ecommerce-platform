@@ -1,74 +1,136 @@
 <%
-  // ── All values come from res.locals — set in server middleware ──
-  const baseUrl   = locals.baseUrl   || 'https://cococe.rw';
-  const cleanPath = locals.currentPath || '/';
+  // ── Base URL ──────────────────────────────────────────────────────
+  const _base = (typeof baseUrl !== 'undefined' && baseUrl)
+    ? String(baseUrl).replace(/\/+$/, '')
+    : 'https://cococe.rw';
 
-  // Per-page override wins; otherwise derive from current request path
-  const canonicalHref = (typeof canonicalUrl !== 'undefined' && canonicalUrl)
-    ? canonicalUrl
-    : baseUrl + cleanPath;
+  const _cleanPath = (locals.currentPath && locals.currentPath !== '/')
+    ? locals.currentPath
+    : '';
 
-  // ── Page-level SEO values (with sensible defaults) ─────────────
-  const pageTitle = (typeof title !== 'undefined' && title)
-    ? title
-    : 'COCOCE — Laptops, Printers & Electronics in Kigali';
+  // ── Pull incoming values into _-prefixed names (no self-reference) ─
+  const _canonicalUrl  = (typeof canonicalUrl  !== 'undefined') ? canonicalUrl  : null;
+  const _canonicalHref = (typeof canonicalHref !== 'undefined') ? canonicalHref : null;
+  const _pageTitle     = (typeof pageTitle     !== 'undefined') ? pageTitle     : null;
+  const _pageDesc      = (typeof pageDesc      !== 'undefined') ? pageDesc      : null;
+  const _pageImage     = (typeof pageImage     !== 'undefined') ? pageImage     : null;
+  const _ogImage       = (typeof ogImage       !== 'undefined') ? ogImage       : null;
+  const _pageType      = (typeof pageType      !== 'undefined') ? pageType      : null;
+  const _ogType        = (typeof ogType        !== 'undefined') ? ogType        : null;
+  const _pageLocale    = (typeof pageLocale    !== 'undefined') ? pageLocale    : null;
+  const _ogLocale      = (typeof ogLocale      !== 'undefined') ? ogLocale      : null;
+  const _title         = (typeof title         !== 'undefined') ? title         : null;
+  const _description   = (typeof description   !== 'undefined') ? description   : null;
 
-  const pageDesc = (typeof description !== 'undefined' && description)
-    ? description
-    : 'Shop laptops, desktops, printers and accessories from top brands. Fast delivery across Kigali.';
+  // ── Resolve final values ──────────────────────────────────────────
+  const canonicalHrefFinal = (
+    _canonicalUrl ||
+    _canonicalHref ||
+    (_base + _cleanPath) ||
+    (_base + '/')
+  );
 
-  const pageImage = (typeof ogImage !== 'undefined' && ogImage)
-    ? ogImage
-    : 'https://cdn.cococe.rw/meta/cococe.png';
+  const pageTitleFinal = (
+    _pageTitle ||
+    _title ||
+    'COCOCE — Laptops, Printers & Electronics in Kigali'
+  );
 
-  const pageType = (typeof ogType !== 'undefined' && ogType)
-    ? ogType
-    : 'website';
+  const pageDescFinal = (
+    _pageDesc ||
+    _description ||
+    'Shop laptops, desktops, printers and accessories from top brands. Fast delivery across Kigali.'
+  );
 
-  const pageLocale = (typeof ogLocale !== 'undefined' && ogLocale)
-    ? ogLocale
-    : 'en_RW';
+  const DEFAULT_IMG = 'https://cdn.cococe.rw/meta/cococe.png';
+  const pageImageFinal = (_pageImage || _ogImage || DEFAULT_IMG);
+
+  const pageImageWidthFinal  = (typeof pageImageWidth  !== 'undefined' && pageImageWidth)  ? pageImageWidth  : 1200;
+  const pageImageHeightFinal = (typeof pageImageHeight !== 'undefined' && pageImageHeight) ? pageImageHeight : 630;
+  const pageImageAltFinal    = (typeof pageImageAlt    !== 'undefined' && pageImageAlt)    ? pageImageAlt    : pageTitleFinal;
+
+  const pageTypeFinal   = (_pageType   || _ogType   || 'website');
+  const pageLocaleFinal = (_pageLocale || _ogLocale || 'en_RW');
+  const robotsFinal     = (typeof robots   !== 'undefined' && robots)   ? robots   : 'index,follow';
+  const keywordsFinal   = (typeof keywords !== 'undefined' && keywords) ? keywords : '';
+
+  const jsonLdFinal         = (typeof jsonLd         !== 'undefined' && jsonLd)         ? jsonLd         : null;
+  const breadcrumbJsonLdFinal = (typeof breadcrumbJsonLd !== 'undefined' && breadcrumbJsonLd) ? breadcrumbJsonLd : null;
+  const hreflangFinal = (typeof hreflangAlternates !== 'undefined' && Array.isArray(hreflangAlternates))
+    ? hreflangAlternates
+    : [];
+
+  const ogFinal = (typeof og !== 'undefined' && og) ? og : null;
 %>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><%= pageTitle %></title>
-<meta name="description" content="<%= pageDesc %>">
-<link rel="canonical" href="<%= canonicalHref %>">
+<meta name="theme-color" content="#ED1B24">
+
+<title><%= pageTitleFinal %></title>
+<meta name="description" content="<%= pageDescFinal %>">
+<% if (keywordsFinal) { %>
+<meta name="keywords" content="<%= keywordsFinal %>">
+<% } %>
+<meta name="robots" content="<%= robotsFinal %>">
+<link rel="canonical" href="<%= canonicalHrefFinal %>">
 <meta name="author" content="COCOCE RW">
 
-<meta property="og:type" content="<%= pageType %>">
-<meta property="og:site_name" content="COCOCE">
-<meta property="og:locale" content="<%= pageLocale %>">
-<meta property="og:title" content="<%= pageTitle %>">
-<meta property="og:description" content="<%= pageDesc %>">
-<meta property="og:url" content="<%= canonicalHref %>">
-<meta property="og:image" content="<%= pageImage %>">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="<%= pageTitle %>">
+<% if (hreflangFinal.length) { %>
+<% hreflangFinal.forEach(({ hreflang, href }) => { %>
+<link rel="alternate" hreflang="<%= hreflang %>" href="<%= href %>">
+<% }) %>
+<% } %>
+
+<meta property="og:type" content="<%= pageTypeFinal %>">
+<meta property="og:site_name" content="<%= (ogFinal && ogFinal.site_name) || 'COCOCE' %>">
+<meta property="og:locale" content="<%= pageLocaleFinal %>">
+<meta property="og:title" content="<%= pageTitleFinal %>">
+<meta property="og:description" content="<%= pageDescFinal %>">
+<meta property="og:url" content="<%= canonicalHrefFinal %>">
+<% if (pageImageFinal) { %>
+<meta property="og:image" content="<%= pageImageFinal %>">
+<meta property="og:image:width" content="<%= pageImageWidthFinal %>">
+<meta property="og:image:height" content="<%= pageImageHeightFinal %>">
+<meta property="og:image:alt" content="<%= pageImageAltFinal %>">
+<% } %>
+
+<% if (ogFinal && ogFinal['product:price:amount']) { %>
+<meta property="product:price:amount" content="<%= ogFinal['product:price:amount'] %>">
+<meta property="product:price:currency" content="<%= ogFinal['product:price:currency'] %>">
+<meta property="product:availability" content="<%= ogFinal['product:availability'] %>">
+<meta property="product:brand" content="<%= ogFinal['product:brand'] %>">
+<meta property="product:condition" content="<%= ogFinal['product:condition'] %>">
+<% } %>
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="<%= pageTitle %>">
-<meta name="twitter:description" content="<%= pageDesc %>">
-<meta name="twitter:image" content="<%= pageImage %>">
-<%# Uncomment when you have a handle: %>
-<%# <meta name="twitter:site" content="@cococe_rw"> %>
+<meta name="twitter:site" content="@cococe_rw">
+<meta name="twitter:title" content="<%= pageTitleFinal %>">
+<meta name="twitter:description" content="<%= pageDescFinal %>">
+<% if (pageImageFinal) { %>
+<meta name="twitter:image" content="<%= pageImageFinal %>">
+<meta name="twitter:image:alt" content="<%= pageImageAltFinal %>">
+<% } %>
+
+<% if (jsonLdFinal) { %>
+<script type="application/ld+json"><%- JSON.stringify(jsonLdFinal) %></script>
+<% } %>
+<% if (breadcrumbJsonLdFinal) { %>
+<script type="application/ld+json"><%- JSON.stringify(breadcrumbJsonLdFinal) %></script>
+<% } %>
 
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/logos/fav.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/images/logos/fav.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/logos/fav.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#ED1B24">
+<%#<link rel="manifest" href="/site.webmanifest">%>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.11.0/axios.min.js" integrity="sha512-h9644v03pHqrIHThkvXhB2PJ8zf5E9IyVnrSfZg8Yj8k4RsO4zldcQc4Bi9iVLUCCsqNY0b4WXVV4UB+wbWENA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.11.0/axios.min.js" integrity="sha512-h9644v03pHqrIHThkvXhB2PJ8zf5E9IyVnrSfZg8Yj8k4RsO4zldcQc4Bi9iVLUCCsqNY0b4WXVV4UB+wbWENA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
 <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<script defer src="https://unpkg.com/lucide@latest"></script>
 
 <link rel="stylesheet" href="/styles/components/notification.css">
 <link rel="stylesheet" href="/styles/components/main-snackbar.css">

@@ -20,15 +20,11 @@
     <div class="mx-auto w-full max-w-cococe px-4 sm:px-6 lg:px-8">
       <div class="flex min-h-[72px] items-center gap-3">
 
-        <button id="mobile-menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-gray-700 transition hover:bg-brand-light hover:text-brand md:hidden">
-          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-
         <a href="/" class="shrink-0">
-          <img src="/images/logos/cococe.png" alt="COCOCE" class="max-w-[120px]">
+          <img src="/images/logos/cococe.png" alt="COCOCE" class="max-w-[120px] max-md:h-10">
         </a>
+
+
 
         <div class="relative ml-auto hidden min-w-0 flex-1 md:block md:max-w-3xl lg:mx-6" data-search-wrapper="desktop">
           <label for="desktop-search" class="sr-only">Search products</label>
@@ -47,8 +43,8 @@
           <input type="file" data-image-search-input accept="image/*" class="hidden">
         </div>
 
-        <!-- Account -->
-        <!-- Account (hover dropdown) -->
+        <%# Account %>
+        <%# Account (hover dropdown) %>
         <div class="group relative hidden shrink-0 lg:block">
           <button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="account-menu" class="flex items-center gap-2 rounded-lg px-3 py-2 text-gray-800 transition hover:bg-brand-light hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40">
             <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -60,13 +56,13 @@
             </svg>
           </button>
 
-          <!-- Dropdown -->
+          <%# Dropdown %>
           <div id="account-menu" role="menu" class="invisible absolute right-0 top-full z-[80] w-64 translate-y-1 pt-3 opacity-0
               transition-all duration-150 ease-out
               group-hover:visible group-hover:translate-y-0 group-hover:opacity-100
               group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
 
-            <!-- Arrow -->
+            <%# Arrow %>
             <span class="pointer-events-none absolute right-6 top-[6px] h-3 w-3 rotate-45 border-l border-t border-gray-200 bg-white"></span>
 
             <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl">
@@ -77,7 +73,7 @@
                 </div>
               </div>
 
-              <!-- Auth buttons -->
+              <%# Auth buttons %>
               <div class="grid grid-cols-2 gap-2 px-3 py-3">
                 <a href="/auth/signin" class="rounded-lg bg-brand px-3 py-2 text-center text-xs font-bold text-white transition hover:bg-brand-dark">
                   Sign in
@@ -87,7 +83,7 @@
                 </a>
               </div>
 
-              <!-- Links -->
+              <%# Links %>
               <ul class="border-t border-gray-100 py-1.5 text-sm">
                 <li>
                   <a href="/messages" role="menuitem" class="group/item flex items-center gap-3 px-4 py-2 text-gray-700 transition hover:bg-brand-light hover:text-brand">
@@ -158,9 +154,15 @@
           <span class="hidden text-sm transition sm:inline">Cart</span>
         </a>
 
+        <button id="mobile-menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-gray-700 transition hover:bg-brand-light hover:text-brand md:hidden ml-auto">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
       </div>
 
-      <!-- Mobile search -->
+      <%# --------- Mobile search ------------ %>
       <div class="pb-3 md:hidden" data-search-wrapper="mobile">
         <label for="mobile-search" class="sr-only">Search products</label>
         <div class="flex h-11 w-full overflow-hidden rounded-lg border border-gray-200 bg-white transition
@@ -247,7 +249,6 @@
     const wrappers = Array.from(document.querySelectorAll('[data-search-wrapper]'));
     if (!panel || wrappers.length === 0) return;
 
-    // ── State ───────────────────────────────────────────────
     let activeWrapper = null;
     let activeInput = null;
     let activeQuery = '';
@@ -257,7 +258,6 @@
 
     const imgUrl = (p) => !p ? '' : (/^https?:\/\//i.test(p) ? p : CDN + p.replace(/^\//, ''));
 
-    // ── Positioning (mobile = full bleed, desktop = input-width) ──
     function positionPanel() {
       if (!activeWrapper) return;
 
@@ -298,7 +298,6 @@
       panel.style.borderRightWidth = '';
     }
 
-    // ── Panel visibility (single source of truth) ───────────
     function showPanel() {
       panel.classList.remove('hidden');
       panel.classList.add('flex');
@@ -322,7 +321,6 @@
       if (listEl) listEl.scrollTop = 0;
     }
 
-    // ── State rendering ────────────────────────────────────
     function hideAll() {
       [loadingEl, emptyEl, errorEl, listEl, seeAllEl].forEach(el => {
         if (!el) return;
@@ -374,7 +372,6 @@
       showPanel();
     }
 
-    // ── Similarity tiers ───────────────────────────────────
     function getSimilarityTier(similarity) {
       if (typeof similarity !== 'number' || isNaN(similarity)) return null;
       const s = similarity > 1 ? similarity / 100 : similarity;
@@ -406,7 +403,6 @@
       return null;
     }
 
-    // ── Render one result row ──────────────────────────────
     function renderItem(p) {
       const src = imgUrl(p.primary_image || p.product_image || p.media_key);
       const title = p.title || p.listing_title || p.product_title || 'Product';
@@ -461,7 +457,6 @@
       return d.innerHTML;
     }
 
-    // ── Wire inputs ────────────────────────────────────────
     wrappers.forEach(wrapper => {
       const input = wrapper.querySelector('input[type="search"]');
       const submitBtn = wrapper.querySelector('[data-search-submit]');
@@ -532,7 +527,6 @@
       });
     });
 
-    // ── Text search ────────────────────────────────────────
     async function searchText(q) {
       if (abortCtrl) abortCtrl.abort();
       abortCtrl = new AbortController();
@@ -556,7 +550,6 @@
       }
     }
 
-    // ── Image search ───────────────────────────────────────
     async function searchImage(file) {
       try {
         const fd = new FormData();
@@ -583,7 +576,6 @@
       }
     }
 
-    // ── Dismiss ────────────────────────────────────────────
     document.addEventListener('click', (e) => {
       if (panel.contains(e.target)) return;
       if (wrappers.some(w => w.contains(e.target))) return;
@@ -600,7 +592,6 @@
 
     scrim?.addEventListener('click', hidePanel);
 
-    // ── Reposition on resize/scroll ───────────────────────
     const reposition = () => {
       if (!panel.classList.contains('hidden')) positionPanel();
     };
@@ -612,10 +603,8 @@
     });
     window.addEventListener('orientationchange', () => setTimeout(reposition, 200));
 
-    // ── Result click closes panel ─────────────────────────
     listEl?.addEventListener('click', () => hidePanel());
 
-    // ── Account dropdown (click-to-toggle + Escape) ─────────
     const accountBtn = document.querySelector('[aria-controls="account-menu"]');
     const accountMenu = document.getElementById('account-menu');
     if (accountBtn && accountMenu) {
@@ -649,7 +638,6 @@
       });
     }
 
-    // ── Init icons ────────────────────────────────────────
     window.lucide?.createIcons();
   })();
 </script>

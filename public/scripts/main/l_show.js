@@ -507,7 +507,6 @@
         if (videoUrl) {
             isVideoAvailable(videoUrl).then((ok) => {
                 if (!ok) {
-                    console.warn('[listing] video unavailable, hiding UI:', videoUrl);
                     hideVideoUi();
                     return;
                 }
